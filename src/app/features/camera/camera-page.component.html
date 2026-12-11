@@ -1,0 +1,81 @@
+<main class="camera-page">
+  <p class="eyebrow">{{ 'camera.eyebrow' | transloco }}</p>
+  <h1>{{ 'camera.title' | transloco }}</h1>
+  <p>{{ 'camera.description' | transloco }}</p>
+  <p class="privacy-note">{{ 'camera.privacy' | transloco }}</p>
+  <section class="controls" [attr.aria-label]="'camera.controls' | transloco">
+    <label
+      >{{ 'camera.device' | transloco
+      }}<select [value]="selectedDevice()" (change)="selectDevice($event)">
+        <option value="">{{ 'camera.defaultDevice' | transloco }}</option>
+        @for (device of devices(); track device.deviceId) {
+          <option [value]="device.deviceId">{{ device.label }}</option>
+        }
+      </select></label
+    >
+    <label
+      >{{ 'camera.resolution' | transloco
+      }}<select [value]="width() + 'x' + height()" (change)="setResolution($event)">
+        <option value="640x480">640 × 480</option>
+        <option value="1280x720">1280 × 720</option>
+        <option value="1920x1080">1920 × 1080</option>
+      </select></label
+    >
+    <label
+      >{{ 'camera.frameRate' | transloco
+      }}<select [value]="frameRate()" (change)="setFrameRate($event)">
+        <option value="15">15 FPS</option>
+        <option value="30">30 FPS</option>
+        <option value="60">60 FPS</option>
+      </select></label
+    >
+  </section>
+  <div class="actions">
+    <button type="button" (click)="enumerateDevices()">
+      {{ 'camera.listDevices' | transloco }}
+    </button>
+    <button
+      type="button"
+      [disabled]="state() === 'requesting' || state() === 'active'"
+      (click)="startCamera()"
+    >
+      {{ 'camera.start' | transloco }}
+    </button>
+    <button type="button" [disabled]="state() !== 'active'" (click)="stopCamera()">
+      {{ 'camera.stop' | transloco }}
+    </button>
+    <button
+      type="button"
+      [disabled]="state() !== 'active'"
+      [attr.aria-pressed]="mirrorPreview()"
+      (click)="toggleMirror()"
+    >
+      {{ 'camera.mirror' | transloco }}
+    </button>
+  </div>
+  <p class="state" role="status" [attr.data-camera-state]="state()">
+    {{ 'camera.state.' + state() | transloco }}
+  </p>
+  @if (message()) {
+    <p role="alert">{{ message() | transloco }}</p>
+  }
+  <div class="preview" [class.is-active]="state() === 'active'">
+    <video
+      #preview
+      playsinline
+      muted
+      [hidden]="state() !== 'active'"
+      [class.mirrored]="mirrorPreview()"
+      [attr.aria-label]="'camera.preview' | transloco"
+    ></video>
+    @if (state() !== 'active') {
+      <p>{{ 'camera.previewPlaceholder' | transloco }}</p>
+    }
+  </div>
+  @if (latestFrame(); as frame) {
+    <p class="frame-info">
+      {{ frame.width }} × {{ frame.height }} · {{ 'camera.lastTimestamp' | transloco }}
+      {{ frame.timestamp | number: '1.0-0' }} ms
+    </p>
+  }
+</main>

@@ -1,0 +1,84 @@
+<main class="creator">
+  <p class="eyebrow">{{ 'creator.eyebrow' | transloco }}</p>
+  <h1>{{ 'creator.title' | transloco }}</h1>
+  <p>{{ 'creator.description' | transloco }}</p>
+  <section class="actions" [attr.aria-label]="'creator.history' | transloco">
+    <button type="button" (click)="undo()">{{ 'creator.undo' | transloco }}</button
+    ><button type="button" (click)="redo()">{{ 'creator.redo' | transloco }}</button
+    ><button type="button" (click)="reset()">{{ 'creator.reset' | transloco }}</button>
+    <button type="button" (click)="exportJson()">{{ 'creator.export' | transloco }}</button
+    ><button type="button" (click)="exportModel()">{{ 'creator.exportGlb' | transloco }}</button
+    ><label class="file-button"
+      >{{ 'creator.importModel' | transloco
+      }}<input
+        type="file"
+        accept=".glb,.vrm,model/gltf-binary"
+        (change)="importModel($event)" /></label
+    ><label class="file-button"
+      >{{ 'creator.import' | transloco
+      }}<input type="file" accept="application/json,.json" (change)="importFile($event)" /></label
+    ><button type="button" [disabled]="isBusy()" (click)="save()">
+      {{ 'creator.save' | transloco }}
+    </button>
+  </section>
+  <section class="parameters" [attr.aria-label]="'creator.parameters' | transloco">
+    <label
+      >{{ 'creator.name' | transloco
+      }}<input [value]="recipe().name" maxlength="100" (input)="updateText('name', $event)"
+    /></label>
+    <label
+      >{{ 'creator.height' | transloco }} <output>{{ recipe().heightMeters }} m</output
+      ><input
+        type="range"
+        aria-label="{{ 'creator.height' | transloco }}"
+        min="1.3"
+        max="2.2"
+        step="0.01"
+        [value]="recipe().heightMeters"
+        (input)="updateNumber('heightMeters', $event)"
+    /></label>
+    <label
+      >{{ 'creator.shoulders' | transloco }} <output>{{ recipe().shoulderWidthMeters }} m</output
+      ><input
+        type="range"
+        aria-label="{{ 'creator.shoulders' | transloco }}"
+        min="0.3"
+        max="0.9"
+        step="0.01"
+        [value]="recipe().shoulderWidthMeters"
+        (input)="updateNumber('shoulderWidthMeters', $event)"
+    /></label>
+    <label
+      >{{ 'creator.headScale' | transloco }} <output>{{ recipe().headScale }}</output
+      ><input
+        type="range"
+        aria-label="{{ 'creator.headScale' | transloco }}"
+        min="0.75"
+        max="1.3"
+        step="0.01"
+        [value]="recipe().headScale"
+        (input)="updateNumber('headScale', $event)"
+    /></label>
+    <label
+      >{{ 'creator.seed' | transloco
+      }}<input type="number" [value]="recipe().seed" (change)="updateNumber('seed', $event)"
+    /></label>
+    @for (field of colorFields; track field.key) {
+      <label
+        >{{ 'creator.' + field.key | transloco
+        }}<input type="color" [value]="recipe()[field.key]" (input)="updateText(field.key, $event)"
+      /></label>
+    }
+  </section>
+  @if (message()) {
+    <p role="status">{{ message() | transloco }}</p>
+  }
+  @if (modelInfo(); as model) {
+    <p class="model-info" role="status">
+      {{ model.fileName }} · {{ model.meshCount }} {{ 'creator.meshes' | transloco }} ·
+      {{ model.boneCount }} {{ 'creator.bones' | transloco }} ·
+      {{ model.kind === 'vrm' ? 'VRM' : 'GLB' }}
+    </p>
+  }
+  <p class="note">{{ 'creator.previewLimitation' | transloco }}</p>
+</main>

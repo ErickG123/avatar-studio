@@ -1,0 +1,171 @@
+<main class="face-lab">
+  <p class="eyebrow">{{ 'faceLab.eyebrow' | transloco }}</p>
+  <h1>{{ 'faceLab.title' | transloco }}</h1>
+  <p>{{ 'faceLab.description' | transloco }}</p>
+  <div class="face-workspace">
+    <section class="tracking-panel" [attr.aria-label]="'faceLab.tracking' | transloco">
+      <div class="tracking-actions">
+        <button
+          type="button"
+          [disabled]="inferenceState() === 'loading' || cameraState() === 'active'"
+          (click)="startTracking()"
+        >
+          {{ 'faceLab.startTracking' | transloco }}
+        </button>
+        <button
+          type="button"
+          [disabled]="cameraState() !== 'active' && inferenceState() !== 'loading'"
+          (click)="stopTracking()"
+        >
+          {{ 'faceLab.stopTracking' | transloco }}
+        </button>
+        <button type="button" [disabled]="faceCount() === 0" (click)="calibrateNeutral()">
+          {{ 'faceLab.calibrateNeutral' | transloco }}
+        </button>
+      </div>
+      <p role="status" [attr.data-face-inference-state]="inferenceState()">
+        {{ 'faceLab.inference.' + inferenceState() | transloco }} ·
+        {{ 'camera.state.' + cameraState() | transloco }} ·
+        {{ 'faceLab.state.' + poseState() | transloco }}
+      </p>
+      @if (message()) {
+        <p role="alert">{{ message() | transloco }}</p>
+      }
+      <div class="camera-stage">
+        <video
+          #cameraPreview
+          playsinline
+          muted
+          [hidden]="cameraState() !== 'active'"
+          [attr.aria-label]="'faceLab.cameraPreview' | transloco"
+        ></video>
+        @if (cameraState() !== 'active') {
+          <p>{{ 'faceLab.cameraPlaceholder' | transloco }}</p>
+        }
+      </div>
+      <p class="inference-metrics">
+        {{ faceCount() }} {{ 'faceLab.facesDetected' | transloco }} ·
+        {{ inferenceMs() | number: '1.1-1' }} ms
+      </p>
+      <p>
+        {{
+          calibrated() ? ('faceLab.calibrated' | transloco) : ('faceLab.notCalibrated' | transloco)
+        }}
+      </p>
+      <section class="sensitivity-controls" [attr.aria-label]="'faceLab.sensitivity' | transloco">
+        <label
+          >{{ 'faceLab.expressionSensitivity' | transloco }}
+          <output>{{ sensitivity().expressions | number: '1.1-1' }}</output>
+          <input
+            type="range"
+            min="0"
+            max="2"
+            step="0.1"
+            [value]="sensitivity().expressions"
+            [attr.aria-label]="'faceLab.expressionSensitivity' | transloco"
+            (input)="setSensitivity('expressions', $event)"
+          />
+        </label>
+        <label
+          >{{ 'faceLab.headSensitivity' | transloco }}
+          <output>{{ sensitivity().headRotation | number: '1.1-1' }}</output>
+          <input
+            type="range"
+            min="0"
+            max="2"
+            step="0.1"
+            [value]="sensitivity().headRotation"
+            [attr.aria-label]="'faceLab.headSensitivity' | transloco"
+            (input)="setSensitivity('headRotation', $event)"
+          />
+        </label>
+        <label
+          >{{ 'faceLab.smoothing' | transloco }}
+          <output>{{ sensitivity().smoothingSeconds | number: '1.2-2' }} s</output>
+          <input
+            type="range"
+            min="0.01"
+            max="0.5"
+            step="0.01"
+            [value]="sensitivity().smoothingSeconds"
+            [attr.aria-label]="'faceLab.smoothing' | transloco"
+            (input)="setSensitivity('smoothingSeconds', $event)"
+          />
+        </label>
+        <label
+          >{{ 'faceLab.hold' | transloco }}
+          <output>{{ sensitivity().holdSeconds | number: '1.2-2' }} s</output>
+          <input
+            type="range"
+            min="0.05"
+            max="0.5"
+            step="0.01"
+            [value]="sensitivity().holdSeconds"
+            [attr.aria-label]="'faceLab.hold' | transloco"
+            (input)="setSensitivity('holdSeconds', $event)"
+          />
+        </label>
+      </section>
+    </section>
+    <section class="avatar-panel" [attr.aria-label]="'faceLab.avatarPreview' | transloco">
+      <h2>{{ 'faceLab.avatarPreview' | transloco }}</h2>
+      <div class="avatar-stage" [attr.data-render-state]="avatarStatus()">
+        <canvas #avatarCanvas [attr.aria-label]="'faceLab.avatarPreview' | transloco"></canvas>
+        @if (avatarStatus() === 'unavailable') {
+          <p role="status">{{ 'viewport.webglHelp' | transloco }}</p>
+        }
+      </div>
+      <p>{{ 'faceLab.headTrackingApproximation' | transloco }}</p>
+    </section>
+  </div>
+  <section class="presets" [attr.aria-label]="'faceLab.presets' | transloco">
+    @for (preset of presets; track preset) {
+      <button type="button" (click)="setPreset(preset)">
+        {{ 'faceLab.' + preset | transloco }}
+      </button>
+    }
+  </section>
+  <section class="controls" [attr.aria-label]="'faceLab.expressions' | transloco">
+    @for (channel of channels; track channel) {
+      <label
+        ><span
+          >{{ 'faceLab.' + channel | transloco }} <output>{{ value(channel) }}%</output></span
+        >
+        <input
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          [value]="value(channel)"
+          [attr.aria-label]="'faceLab.' + channel | transloco"
+          (input)="update(channel, $event)"
+        />
+      </label>
+    }
+  </section>
+  <section class="look-controls" [attr.aria-label]="'faceLab.lookAt' | transloco">
+    <label
+      >{{ 'faceLab.yaw' | transloco }}
+      <input
+        type="range"
+        min="-27"
+        max="27"
+        step="1"
+        [value]="yawDegrees"
+        [attr.aria-label]="'faceLab.yaw' | transloco"
+        (input)="updateLook('yaw', $event)"
+    /></label>
+    <label
+      >{{ 'faceLab.pitch' | transloco }}
+      <input
+        type="range"
+        min="-18"
+        max="18"
+        step="1"
+        [value]="pitchDegrees"
+        [attr.aria-label]="'faceLab.pitch' | transloco"
+        (input)="updateLook('pitch', $event)"
+    /></label>
+  </section>
+  <p class="note" role="status">{{ 'faceLab.localOnly' | transloco }}</p>
+</main>

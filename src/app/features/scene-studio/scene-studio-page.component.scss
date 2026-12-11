@@ -1,0 +1,151 @@
+.scene-page {
+  display: grid;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.5rem;
+  color: var(--text-primary);
+  overflow: auto;
+}
+header {
+  max-width: 760px;
+}
+h1 {
+  margin: 0.2rem 0;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+select,
+input[type='color'],
+button,
+.upload {
+  min-height: 38px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: inherit;
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  background: var(--accent);
+  color: #111;
+  font-weight: 650;
+}
+button.secondary,
+.upload {
+  background: var(--surface-raised);
+  color: inherit;
+}
+.upload {
+  cursor: pointer;
+}
+.upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.renderer-status,
+.note {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+.stage {
+  position: relative;
+  min-height: 380px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  isolation: isolate;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+}
+.stage.aura::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 10%;
+  background: radial-gradient(ellipse, #bd73ff66, transparent 70%);
+  animation: aura-pulse 2.4s ease-in-out infinite alternate;
+}
+.stage.particles::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(#d9faff 1px, transparent 1px), radial-gradient(#9dd6ff 1px, transparent 1px);
+  background-size:
+    53px 53px,
+    87px 87px;
+  animation: particle-drift 18s linear infinite;
+}
+.exit-presentation {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+}
+.is-presenting {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: block;
+  padding: 0;
+  background: #090c12;
+}
+.is-presenting .stage {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border-radius: 0;
+}
+.is-presenting canvas {
+  height: 100%;
+}
+.message {
+  color: #ffb4a8;
+}
+@keyframes aura-pulse {
+  to {
+    transform: scale(1.12);
+    opacity: 0.7;
+  }
+}
+@keyframes particle-drift {
+  to {
+    background-position:
+      106px -106px,
+      -174px 174px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,221 @@
+.hand-lab {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 2rem;
+  color: var(--text-primary);
+}
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0.35rem 0 0.75rem;
+}
+.selectors,
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.2rem 0;
+}
+button {
+  min-height: 40px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.finger-controls {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface-raised);
+}
+label span {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.note {
+  margin-top: 1.25rem;
+  color: var(--text-secondary);
+}
+.tracking-panel {
+  margin: 1.2rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface-raised);
+}
+.hand-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  align-items: start;
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+.tracking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.tracking-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.video-stage {
+  position: relative;
+  display: grid;
+  width: min(100%, 680px);
+  margin: 0;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #080c12;
+}
+.video-stage video,
+.landmark-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.video-stage video {
+  object-fit: fill;
+}
+.video-stage video.mirrored,
+.landmark-overlay.is-mirrored {
+  transform: scaleX(-1);
+}
+.landmark-overlay {
+  pointer-events: none;
+}
+.landmark-overlay line {
+  stroke: #46e6c2;
+  stroke-width: 3;
+}
+.landmark-overlay circle {
+  fill: #ffce62;
+  stroke: #182334;
+  stroke-width: 1.5;
+}
+.landmark-overlay .hand-label {
+  fill: white;
+  stroke: #0b1120;
+  stroke-width: 4px;
+  paint-order: stroke;
+  font-size: 22px;
+  font-weight: 700;
+}
+.video-placeholder {
+  padding: 1.5rem;
+  text-align: center;
+}
+.tracking-metrics {
+  font-variant-numeric: tabular-nums;
+}
+.threshold-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.threshold-controls label {
+  display: grid;
+  gap: 0.4rem;
+}
+.threshold-controls input {
+  width: 100%;
+}
+.retargeting-panel {
+  min-width: 0;
+  margin: 1.2rem 0;
+  padding: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface-raised);
+}
+.retargeting-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.retargeting-heading h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.retargeted-hands {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.retargeted-hand {
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+}
+.retargeted-hand h3,
+.retargeted-hand p {
+  margin: 0 0 0.55rem;
+}
+.retargeted-hand dl {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+}
+.retargeted-hand dl div {
+  display: grid;
+  gap: 0.2rem;
+}
+.retargeted-hand dt {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+.retargeted-hand dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.retargeting-sensitivity {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+.retargeting-sensitivity label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+}
+@media (max-width: 900px) {
+  .hand-workspace {
+    grid-template-columns: 1fr;
+  }
+  .threshold-controls,
+  .retargeting-sensitivity {
+    grid-template-columns: 1fr;
+  }
+  .retargeted-hands {
+    grid-template-columns: 1fr;
+  }
+  .retargeted-hand dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

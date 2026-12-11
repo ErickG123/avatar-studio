@@ -1,0 +1,246 @@
+﻿<div class="studio-shell" [class.sidebar-is-collapsed]="sidebarCollapsed()">
+  <aside class="sidebar" [attr.aria-label]="'shell.navigation' | transloco">
+    <a class="brand" routerLink="/dashboard">
+      <span class="brand-mark">AF</span>
+      <span class="brand-name">AvatarForge</span>
+    </a>
+
+    <button
+      class="sidebar-toggle icon-button"
+      type="button"
+      [attr.aria-label]="
+        (sidebarCollapsed() ? 'shell.expandNavigation' : 'shell.collapseNavigation') | transloco
+      "
+      [attr.aria-expanded]="!sidebarCollapsed()"
+      aria-controls="primary-navigation"
+      (click)="toggleSidebar()"
+    >
+      <i class="pi pi-bars" aria-hidden="true"></i>
+    </button>
+
+    <nav id="primary-navigation" class="navigation">
+      <p class="navigation-label">{{ 'shell.workspace' | transloco }}</p>
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.dashboard.title' | transloco"
+      >
+        <i class="pi pi-home" aria-hidden="true"></i
+        ><span>{{ 'pages.dashboard.title' | transloco }}</span>
+      </a>
+      <a
+        routerLink="/avatars"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.avatars.title' | transloco"
+      >
+        <i class="pi pi-users" aria-hidden="true"></i
+        ><span>{{ 'pages.avatars.title' | transloco }}</span>
+      </a>
+      <a
+        routerLink="/creator"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.creator.title' | transloco"
+      >
+        <i class="pi pi-user-edit" aria-hidden="true"></i
+        ><span>{{ 'pages.creator.title' | transloco }}</span>
+      </a>
+      <a
+        routerLink="/rig-lab"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.rigLab.title' | transloco"
+      >
+        <i class="pi pi-sitemap" aria-hidden="true"></i
+        ><span>{{ 'pages.rigLab.title' | transloco }}</span>
+      </a>
+      <a
+        routerLink="/hand-lab"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.handLab.title' | transloco"
+      >
+        <i class="pi pi-hand-paper" aria-hidden="true"></i
+        ><span>{{ 'pages.handLab.title' | transloco }}</span>
+      </a>
+      <a
+        routerLink="/gestures-lab"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.gesturesLab.title' | transloco"
+      >
+        <i class="pi pi-bolt" aria-hidden="true"></i
+        ><span>{{ 'pages.gesturesLab.title' | transloco }}</span>
+      </a>
+      <a
+        routerLink="/face-lab"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.faceLab.title' | transloco"
+      >
+        <i class="pi pi-face-smile" aria-hidden="true"></i
+        ><span>{{ 'pages.faceLab.title' | transloco }}</span>
+      </a>
+      <a
+        routerLink="/head-lab"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.headLab.title' | transloco"
+      >
+        <i class="pi pi-eye" aria-hidden="true"></i
+        ><span>{{ 'pages.headLab.title' | transloco }}</span>
+      </a>
+      <a
+        routerLink="/audio-lab"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.audio.title' | transloco"
+      >
+        <i class="pi pi-volume-up" aria-hidden="true"></i
+        ><span>{{ 'pages.audio.title' | transloco }}</span>
+      </a>
+      <a
+        routerLink="/camera"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.camera.title' | transloco"
+      >
+        <i class="pi pi-camera" aria-hidden="true"></i
+        ><span>{{ 'pages.camera.title' | transloco }}</span>
+      </a>
+      <a
+        routerLink="/pose-lab"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.poseLab.title' | transloco"
+      >
+        <i class="pi pi-compass" aria-hidden="true"></i
+        ><span>{{ 'pages.poseLab.title' | transloco }}</span>
+      </a>
+      <a
+        routerLink="/motion-studio"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.motion.title' | transloco"
+      >
+        <i class="pi pi-sliders-h" aria-hidden="true"></i
+        ><span>{{ 'pages.motion.title' | transloco }}</span>
+      </a>
+      <a
+        routerLink="/scenes"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.scenes.title' | transloco"
+      >
+        <i class="pi pi-images" aria-hidden="true"></i
+        ><span>{{ 'pages.scenes.title' | transloco }}</span>
+      </a>
+      <a
+        routerLink="/recordings"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.recordings.title' | transloco"
+      >
+        <i class="pi pi-video" aria-hidden="true"></i
+        ><span>{{ 'pages.recordings.title' | transloco }}</span>
+      </a>
+      <p class="navigation-label secondary-label">{{ 'shell.system' | transloco }}</p>
+      <a
+        routerLink="/settings"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.settings.title' | transloco"
+      >
+        <i class="pi pi-cog" aria-hidden="true"></i
+        ><span>{{ 'pages.settings.title' | transloco }}</span>
+      </a>
+      <a
+        routerLink="/diagnostics"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [attr.title]="'pages.diagnostics.title' | transloco"
+      >
+        <i class="pi pi-chart-bar" aria-hidden="true"></i
+        ><span>{{ 'pages.diagnostics.title' | transloco }}</span>
+      </a>
+    </nav>
+
+    <p class="sidebar-footnote">{{ 'shell.localFirst' | transloco }}</p>
+  </aside>
+
+  <div class="main-column">
+    <header class="toolbar">
+      <div class="toolbar-heading">
+        <span class="toolbar-kicker">{{ 'shell.product' | transloco }}</span>
+        <h1>{{ 'shell.studio' | transloco }}</h1>
+      </div>
+      <div class="toolbar-controls">
+        <label class="locale-control">
+          <span class="visually-hidden">{{ 'shell.language' | transloco }}</span>
+          <select [value]="localeService.activeLocale()" (change)="onLocaleChange($event)">
+            <option value="pt-BR">PT-BR</option>
+            <option value="en">EN</option>
+          </select>
+        </label>
+        <button
+          class="theme-button"
+          type="button"
+          [attr.aria-label]="
+            (themeService.activeTheme() === 'dark' ? 'shell.switchToLight' : 'shell.switchToDark')
+              | transloco
+          "
+          (click)="themeService.toggleTheme()"
+        >
+          <i
+            [class]="themeService.activeTheme() === 'dark' ? 'pi pi-sun' : 'pi pi-moon'"
+            aria-hidden="true"
+          ></i>
+          <span>{{
+            (themeService.activeTheme() === 'dark' ? 'shell.lightTheme' : 'shell.darkTheme')
+              | transloco
+          }}</span>
+        </button>
+        <button
+          class="timeline-button"
+          type="button"
+          [attr.aria-pressed]="timelineVisible()"
+          (click)="toggleTimeline()"
+        >
+          <i class="pi pi-clock" aria-hidden="true"></i>
+          <span>{{
+            (timelineVisible() ? 'shell.hideTimeline' : 'shell.showTimeline') | transloco
+          }}</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="studio-body">
+      <main id="main-content" class="viewport" tabindex="-1">
+        <router-outlet />
+      </main>
+      <aside class="inspector" [attr.aria-label]="'shell.inspector' | transloco">
+        <div class="panel-heading">
+          <span class="panel-icon"><i class="pi pi-sliders-h" aria-hidden="true"></i></span>
+          <h2>{{ 'shell.inspector' | transloco }}</h2>
+        </div>
+        <div class="inspector-empty">
+          <i class="pi pi-circle" aria-hidden="true"></i>
+          <p>{{ 'shell.nothingSelected' | transloco }}</p>
+          <span>{{ 'shell.selectionHint' | transloco }}</span>
+        </div>
+      </aside>
+    </div>
+
+    @if (timelineVisible()) {
+      <section class="timeline-panel" aria-labelledby="timeline-heading">
+        <div class="timeline-title-row">
+          <h2 id="timeline-heading">{{ 'shell.timeline' | transloco }}</h2>
+          <span class="phase-badge">{{ 'shell.availableIn' | transloco }} AF-19</span>
+        </div>
+        <p>{{ 'shell.timelineUnavailable' | transloco }}</p>
+      </section>
+    }
+  </div>
+</div>

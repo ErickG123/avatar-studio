@@ -1,0 +1,1 @@
+Imagem fornecida pelo usuário para uso como referência local de design. Não há confirmação de direitos de redistribuição; não adicione ao Git público, não envie a serviços externos e não publique um derivado sem autorização. O personagem está parcialmente cortado; detalhes não visíveis são decisões de design.

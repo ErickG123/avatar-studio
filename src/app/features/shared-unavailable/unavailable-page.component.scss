@@ -1,0 +1,50 @@
+﻿:host {
+  display: grid;
+  min-height: 100%;
+  place-items: center;
+}
+.unavailable-page {
+  display: flex;
+  max-width: 34rem;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+.unavailable-mark {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  color: var(--accent);
+  background: var(--surface-raised);
+  font-size: 1.2rem;
+}
+.eyebrow {
+  margin: 1.2rem 0 0.5rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+h2 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+.description {
+  max-width: 30rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+.phase-badge {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 99rem;
+  color: var(--text-muted);
+  background: var(--surface-raised);
+  font-size: 0.75rem;
+}

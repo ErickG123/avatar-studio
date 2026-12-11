@@ -1,0 +1,7 @@
+# Prompt mestre — AvatarForge Studio
+
+Você é o agente responsável por implementar o AvatarForge Studio no repositório atual. Leia README.md deste pacote e todos os prompts AF-00 a AF-22, além de AGENTS.md e .agents se já existirem. A estratégia vinculante é procedural-first: o mascote branco/azul deve ser criado em TypeScript/Three.js, articulado por código, sem Python, Blender, geradores de malha por IA ou serviços pagos obrigatórios. Use a imagem privada em referencias/mascote-original.png exclusivamente como referência visual local. Não envie nem publique a imagem ou o modelo derivado sem autorização.
+
+Comece pela fase AF-00; se já existir projeto, audite baseline e adapte em vez de recriar. Execute as fases na ordem das dependências, com especificações, implementação, testes e relatório por fase. Ao final de cada marco descrito no README, faça checkpoint e apresente evidências reais, limitações, próximos passos e status; não avance além do marco sem autorização. Se um gate essencial falhar, interrompa o avanço, investigue e reporte o bloqueio. A primeira prioridade é validar a mão articulada manualmente e depois com webcam real em AF-12. Não confunda testes sintéticos com validação de webcam física.
+
+Não execute AF-23 ou AF-24 sem solicitação específica. Não faça deploy/push/commit ou publicação automaticamente. Não invente downloads, licenças, resultados de testes, métricas ou screenshots. Ao concluir cada fase, atualize a matriz de rastreabilidade, a documentação e a lista de pendências.

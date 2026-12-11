@@ -1,0 +1,92 @@
+.gestures-lab {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+  color: var(--text-primary);
+}
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.test-panel,
+.bindings,
+.history {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface-raised);
+}
+button,
+select {
+  min-height: 40px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--surface);
+  color: var(--text-primary);
+}
+button {
+  cursor: pointer;
+}
+.fixture-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+input[type='range'] {
+  display: block;
+  width: 100%;
+  accent-color: var(--accent);
+}
+.binding-row {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.7fr) minmax(190px, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+}
+.binding-row h3 {
+  margin: 0;
+}
+.action-select select {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+.enabled {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.confirmation {
+  grid-column: 2 / -1;
+  margin: 0;
+  color: var(--text-secondary);
+}
+.history ol {
+  max-height: 260px;
+  overflow: auto;
+}
+.history li {
+  padding: 0.25rem 0;
+}
+.privacy {
+  color: var(--text-secondary);
+}
+@media (max-width: 700px) {
+  .gestures-lab {
+    padding: 1rem;
+  }
+  .binding-row {
+    grid-template-columns: 1fr;
+  }
+  .confirmation {
+    grid-column: 1;
+  }
+}

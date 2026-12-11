@@ -1,0 +1,111 @@
+:host {
+  display: block;
+}
+.rig-page {
+  display: grid;
+  gap: 1.3rem;
+}
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+h2 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 1.7rem;
+}
+header > p:last-child {
+  max-width: 48rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.rig-layout {
+  display: grid;
+  grid-template-columns: minmax(20rem, 1fr) minmax(15rem, 19rem);
+  gap: 1rem;
+}
+.rig-visual,
+.rig-controls {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+}
+.rig-visual {
+  display: grid;
+  min-height: 34rem;
+  place-items: center;
+  overflow: auto;
+}
+svg {
+  width: min(100%, 29rem);
+  height: 35rem;
+}
+line {
+  stroke: var(--text-subtle);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+circle {
+  cursor: pointer;
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+circle.is-selected {
+  fill: var(--state-warning);
+  stroke: var(--text-strong);
+  stroke-width: 3;
+}
+circle:focus-visible {
+  outline: none;
+  stroke: var(--focus);
+  stroke-width: 5;
+}
+.rig-controls {
+  display: flex;
+  align-self: start;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+.rig-controls label {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+.rig-controls select,
+.rig-controls button {
+  min-height: 2.4rem;
+  padding-inline: 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.55rem;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+}
+.rig-controls button {
+  cursor: pointer;
+}
+.rig-controls p {
+  margin: 0.3rem 0;
+  line-height: 1.5;
+}
+.valid {
+  color: var(--state-success);
+}
+.error {
+  color: var(--state-danger);
+}
+@media (max-width: 850px) {
+  .rig-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rig-visual {
+    min-height: 28rem;
+  }
+}

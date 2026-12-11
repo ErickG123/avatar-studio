@@ -1,0 +1,186 @@
+<section class="recordings" aria-labelledby="recordings-title">
+  <header>
+    <p class="eyebrow">{{ 'recordingStudio.eyebrow' | transloco }}</p>
+    <h1 id="recordings-title">{{ 'pages.recordings.title' | transloco }}</h1>
+    <p>{{ 'recordingStudio.description' | transloco }}</p>
+  </header>
+  <div class="privacy">{{ 'recordingStudio.privacy' | transloco }}</div>
+  <section class="capture-panel" aria-labelledby="capture-title">
+    <h2 id="capture-title">{{ 'recordingStudio.capturePose' | transloco }}</h2>
+    <p>{{ 'recordingStudio.manualSource' | transloco }}</p>
+    <div class="pose-controls">
+      <label for="record-yaw"
+        >{{ 'recordingStudio.yaw' | transloco }}: {{ yaw() | number: '1.0-0' }}°</label
+      >
+      <input
+        id="record-yaw"
+        type="range"
+        min="-90"
+        max="90"
+        step="1"
+        [value]="yaw()"
+        (input)="setPose('yaw', $event)"
+      />
+      <label for="record-pitch"
+        >{{ 'recordingStudio.pitch' | transloco }}: {{ pitch() | number: '1.0-0' }}°</label
+      >
+      <input
+        id="record-pitch"
+        type="range"
+        min="-45"
+        max="45"
+        step="1"
+        [value]="pitch()"
+        (input)="setPose('pitch', $event)"
+      />
+      <label for="record-jaw"
+        >{{ 'recordingStudio.jaw' | transloco }}: {{ jawOpen() | number: '1.2-2' }}</label
+      >
+      <input
+        id="record-jaw"
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        [value]="jawOpen()"
+        (input)="setPose('jawOpen', $event)"
+      />
+    </div>
+    @if (!active()) {
+      <button type="button" (click)="startRecording()">
+        {{ 'recordingStudio.start' | transloco }}
+      </button>
+    } @else {
+      <button type="button" class="danger" (click)="stopRecording()">
+        {{ 'recordingStudio.stop' | transloco }}
+      </button>
+    }
+    <span class="record-indicator" [class.live]="active()">{{
+      active() ? ('recordingStudio.recording' | transloco) : ('recordingStudio.stopped' | transloco)
+    }}</span>
+    <span
+      >{{ 'recordingStudio.duration' | transloco }}:
+      {{ elapsedMs() / 1000 | number: '1.1-1' }}s</span
+    >
+  </section>
+
+  <section class="library" aria-labelledby="library-title">
+    <div class="section-heading">
+      <h2 id="library-title">{{ 'recordingStudio.library' | transloco }}</h2>
+      <label class="import"
+        >{{ 'recordingStudio.import' | transloco
+        }}<input type="file" accept="application/json,.json" (change)="importJson($event)"
+      /></label>
+    </div>
+    @if (summaries().length === 0) {
+      <p>{{ 'recordingStudio.empty' | transloco }}</p>
+    }
+    <div class="recording-list">
+      @for (summary of summaries(); track summary.id) {
+        <article class="recording-item">
+          <div>
+            <strong>{{ summary.createdAt | date: 'short' }}</strong
+            ><span
+              >{{ summary.frameCount }} {{ 'recordingStudio.frames' | transloco }} ·
+              {{ summary.durationMs / 1000 | number: '1.1-1' }}s</span
+            >
+          </div>
+          @if (summary.status === 'recording') {
+            <button type="button" class="secondary" (click)="recover(summary)">
+              {{ 'recordingStudio.recover' | transloco }}
+            </button>
+          } @else {
+            <button type="button" class="secondary" (click)="loadRecording(summary.id)">
+              {{ 'recordingStudio.load' | transloco }}
+            </button>
+          }
+        </article>
+      }
+    </div>
+  </section>
+
+  @if (selected(); as recording) {
+    <section class="timeline" aria-labelledby="timeline-title">
+      <div class="section-heading">
+        <h2 id="timeline-title">{{ 'recordingStudio.timeline' | transloco }}</h2>
+        <span>{{ recording.frames.length }} {{ 'recordingStudio.frames' | transloco }}</span>
+      </div>
+      <div class="transport">
+        @if (!playing()) {
+          <button type="button" (click)="play()">{{ 'recordingStudio.play' | transloco }}</button>
+        } @else {
+          <button type="button" class="secondary" (click)="pause()">
+            {{ 'recordingStudio.pause' | transloco }}
+          </button>
+        }
+        <label for="playback-rate">{{ 'recordingStudio.speed' | transloco }}</label>
+        <select id="playback-rate" [value]="playbackRate()" (change)="setRate($event)">
+          <option value="0.5">0.5×</option>
+          <option value="1">1×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+        </select>
+        <label class="toggle"
+          ><input type="checkbox" [checked]="looping()" (change)="toggleLoop($event)" />{{
+            'recordingStudio.loop' | transloco
+          }}</label
+        >
+        <button type="button" class="secondary" (click)="exportJson()">
+          {{ 'recordingStudio.export' | transloco }}
+        </button>
+        <button type="button" class="danger" (click)="deleteSelected()">
+          {{ 'recordingStudio.delete' | transloco }}
+        </button>
+      </div>
+      <label for="timeline-seek"
+        >{{ 'recordingStudio.seek' | transloco }}: {{ cursorMs() / 1000 | number: '1.2-2' }}s /
+        {{ elapsedMs() / 1000 | number: '1.2-2' }}s</label
+      >
+      <input
+        id="timeline-seek"
+        class="timeline-range"
+        type="range"
+        min="0"
+        [max]="elapsedMs()"
+        step="1"
+        [value]="cursorMs()"
+        (input)="seek($event)"
+      />
+      <div class="trim-controls">
+        <label for="trim-in"
+          >{{ 'recordingStudio.trimIn' | transloco }}:
+          {{ trimInMs() / 1000 | number: '1.2-2' }}s</label
+        >
+        <input
+          id="trim-in"
+          type="range"
+          min="0"
+          [max]="elapsedMs()"
+          [value]="trimInMs()"
+          (input)="setTrim('in', $event)"
+        />
+        <label for="trim-out"
+          >{{ 'recordingStudio.trimOut' | transloco }}:
+          {{ trimOutMs() / 1000 | number: '1.2-2' }}s</label
+        >
+        <input
+          id="trim-out"
+          type="range"
+          min="0"
+          [max]="elapsedMs()"
+          [value]="trimOutMs()"
+          (input)="setTrim('out', $event)"
+        />
+        <button type="button" class="secondary" (click)="trimCopy()">
+          {{ 'recordingStudio.trimCopy' | transloco }}
+        </button>
+      </div>
+      <pre class="pose-output" aria-label="{{ 'recordingStudio.currentPose' | transloco }}">{{
+        currentPose()
+      }}</pre>
+    </section>
+  }
+  @if (message()) {
+    <p class="message" role="alert">{{ message() }}</p>
+  }
+</section>

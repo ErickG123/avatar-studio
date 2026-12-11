@@ -1,0 +1,110 @@
+<main class="gestures-lab">
+  <p class="eyebrow">{{ 'gesturesLab.eyebrow' | transloco }}</p>
+  <h1>{{ 'gesturesLab.title' | transloco }}</h1>
+  <p>{{ 'gesturesLab.description' | transloco }}</p>
+  <section class="test-panel" [attr.aria-label]="'gesturesLab.replay' | transloco">
+    <h2>{{ 'gesturesLab.replay' | transloco }}</h2>
+    <p>{{ 'gesturesLab.fixtureNote' | transloco }}</p>
+    <label
+      >{{ 'gesturesLab.sensitivity' | transloco }}
+      <output>{{ sensitivity() | number: '1.1-1' }}</output>
+      <input
+        type="range"
+        min="0.5"
+        max="2"
+        step="0.1"
+        [value]="sensitivity()"
+        (input)="setSensitivity($event)"
+        [attr.aria-label]="'gesturesLab.sensitivity' | transloco"
+      />
+    </label>
+    <div class="fixture-buttons">
+      @for (gesture of gestures; track gesture) {
+        @if (gesture === 'wave') {
+          <button type="button" disabled [attr.title]="'gesturesLab.waveManual' | transloco">
+            {{ 'gesturesLab.gestures.' + gesture | transloco }}
+          </button>
+        } @else {
+          <button type="button" (click)="runFixture(gesture)">
+            {{ 'gesturesLab.gestures.' + gesture | transloco }}
+          </button>
+        }
+      }
+      <button type="button" (click)="runLossFixture()">
+        {{ 'gesturesLab.testLoss' | transloco }}
+      </button>
+      <button type="button" (click)="clearHistory()">
+        {{ 'gesturesLab.clearHistory' | transloco }}
+      </button>
+    </div>
+    @if (message()) {
+      <p role="status">{{ message() | transloco }}</p>
+    }
+  </section>
+  <section class="bindings" [attr.aria-label]="'gesturesLab.bindings' | transloco">
+    <h2>{{ 'gesturesLab.bindings' | transloco }}</h2>
+    <p>
+      {{
+        storageAvailable()
+          ? ('gesturesLab.localStorage' | transloco)
+          : ('gesturesLab.storageError' | transloco)
+      }}
+    </p>
+    @for (binding of bindings().bindings; track binding.gesture) {
+      <article class="binding-row">
+        <h3>{{ 'gesturesLab.gestures.' + binding.gesture | transloco }}</h3>
+        <label class="action-select"
+          >{{ 'gesturesLab.action' | transloco }}
+          <select
+            (change)="setAction(binding.gesture, $event)"
+            [attr.aria-label]="
+              ('gesturesLab.action' | transloco) +
+              ': ' +
+              ('gesturesLab.gestures.' + binding.gesture | transloco)
+            "
+          >
+            @for (type of actionTypes; track type) {
+              <option [value]="type" [selected]="type === binding.action.type">
+                {{ 'gesturesLab.actions.' + type | transloco }}
+              </option>
+            }
+          </select>
+        </label>
+        <label class="enabled"
+          ><input
+            type="checkbox"
+            [checked]="binding.enabled"
+            (change)="toggle(binding, $event)"
+            [attr.aria-label]="
+              ('gesturesLab.enabled' | transloco) +
+              ': ' +
+              ('gesturesLab.gestures.' + binding.gesture | transloco)
+            "
+          />
+          {{ 'gesturesLab.enabled' | transloco }}</label
+        >
+        @if (binding.action.type === 'toggle-recording') {
+          <p class="confirmation">{{ 'gesturesLab.recordingConfirmation' | transloco }}</p>
+        }
+      </article>
+    }
+  </section>
+  <section class="history" [attr.aria-label]="'gesturesLab.history' | transloco">
+    <h2>{{ 'gesturesLab.history' | transloco }}</h2>
+    @if (!history().length) {
+      <p>{{ 'gesturesLab.empty' | transloco }}</p>
+    }
+    <ol>
+      @for (event of history(); track $index) {
+        <li>
+          <strong>{{ 'gesturesLab.gestures.' + event.gesture | transloco }}</strong> ·
+          {{ 'gesturesLab.phases.' + event.phase | transloco }}
+          @if (event.reason) {
+            · {{ 'gesturesLab.reasons.' + event.reason | transloco }}
+          }
+        </li>
+      }
+    </ol>
+  </section>
+  <p class="privacy" role="note">{{ 'gesturesLab.safeActions' | transloco }}</p>
+</main>

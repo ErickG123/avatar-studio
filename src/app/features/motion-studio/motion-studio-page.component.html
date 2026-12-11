@@ -1,0 +1,85 @@
+<main class="motion-studio">
+  <p class="eyebrow">{{ 'motionStudio.eyebrow' | transloco }}</p>
+  <h1>{{ 'motionStudio.title' | transloco }}</h1>
+  <p>{{ 'motionStudio.description' | transloco }}</p>
+  <section class="session-panel" [attr.data-session-state]="state()">
+    <label
+      >{{ 'motionStudio.profile' | transloco }}
+      <select
+        [value]="profile()"
+        [disabled]="state() !== 'idle'"
+        (change)="onProfileChange($event)"
+      >
+        @for (item of profiles; track item) {
+          <option [value]="item">
+            {{ 'motionStudio.profiles.' + item | transloco
+            }}{{ item === 'complete' ? ' · ' + ('motionStudio.experimental' | transloco) : '' }}
+          </option>
+        }
+      </select>
+    </label>
+    <div class="actions">
+      <button type="button" [disabled]="state() !== 'idle'" (click)="startReplay()">
+        {{ 'motionStudio.replay' | transloco }}
+      </button>
+      <button
+        type="button"
+        [disabled]="state() !== 'running' && state() !== 'paused'"
+        (click)="pause()"
+      >
+        {{ (state() === 'paused' ? 'motionStudio.resume' : 'motionStudio.pause') | transloco }}
+      </button>
+      <button type="button" [disabled]="state() === 'idle'" (click)="stop()">
+        {{ 'motionStudio.stop' | transloco }}
+      </button>
+    </div>
+    <p role="status">
+      {{ 'motionStudio.state.' + state() | transloco
+      }}{{ replay() ? ' · ' + ('motionStudio.replayMode' | transloco) : '' }}
+    </p>
+    @if (activeSources().length) {
+      <p>{{ 'motionStudio.activeSources' | transloco }}:</p>
+      <ul>
+        @for (source of activeSources(); track source) {
+          <li>{{ 'motionStudio.sources.' + source | transloco }}</li>
+        }
+      </ul>
+    }
+    <p>{{ 'motionStudio.frames' | transloco }}: {{ frameCount() }}</p>
+    <p>{{ 'motionStudio.validity' | transloco }}: 250 ms</p>
+  </section>
+  <section class="metrics" [attr.aria-label]="'motionStudio.metrics' | transloco">
+    <h2>{{ 'motionStudio.metrics' | transloco }}</h2>
+    <dl>
+      <div>
+        <dt>{{ 'motionStudio.cameraFps' | transloco }}</dt>
+        <dd>{{ metrics().cameraFps | number: '1.0-1' }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'motionStudio.renderFps' | transloco }}</dt>
+        <dd>{{ metrics().renderFps | number: '1.0-1' }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'motionStudio.trackingFps' | transloco }}</dt>
+        <dd>{{ metrics().trackingFps | number: '1.0-1' }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'motionStudio.p50' | transloco }}</dt>
+        <dd>{{ metrics().inferenceP50Ms | number: '1.1-1' }} ms</dd>
+      </div>
+      <div>
+        <dt>{{ 'motionStudio.p95' | transloco }}</dt>
+        <dd>{{ metrics().inferenceP95Ms | number: '1.1-1' }} ms</dd>
+      </div>
+      <div>
+        <dt>{{ 'motionStudio.dropped' | transloco }}</dt>
+        <dd>{{ metrics().droppedFrames }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'motionStudio.age' | transloco }}</dt>
+        <dd>{{ metrics().estimatedResultAgeMs | number: '1.1-1' }} ms</dd>
+      </div>
+    </dl>
+  </section>
+  <p class="note" role="note">{{ 'motionStudio.limitation' | transloco }}</p>
+</main>

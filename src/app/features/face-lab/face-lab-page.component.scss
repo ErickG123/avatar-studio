@@ -1,0 +1,151 @@
+.face-lab {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  color: var(--text-primary);
+}
+.face-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.tracking-panel,
+.avatar-panel {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface-raised);
+}
+.tracking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.camera-stage,
+.avatar-stage {
+  display: grid;
+  min-height: 220px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text-secondary);
+}
+.camera-stage video {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  transform: scaleX(-1);
+}
+.camera-stage video[hidden] {
+  display: none;
+}
+.avatar-stage {
+  position: relative;
+  height: 360px;
+}
+.avatar-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.avatar-stage p {
+  position: absolute;
+  margin: 1rem;
+  text-align: center;
+}
+.inference-metrics {
+  font-variant-numeric: tabular-nums;
+}
+.sensitivity-controls {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.sensitivity-controls label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem;
+}
+.sensitivity-controls input {
+  grid-column: 1 / -1;
+}
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0.35rem 0 0.75rem;
+}
+.presets {
+  display: flex;
+  gap: 0.6rem;
+  margin: 1.2rem 0;
+}
+button {
+  min-height: 40px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.4rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface-raised);
+}
+label span {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.look-controls {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.look-controls label {
+  flex: 1;
+}
+.note {
+  margin-top: 1.25rem;
+  color: var(--text-secondary);
+}
+@media (max-width: 700px) {
+  .face-workspace {
+    grid-template-columns: 1fr;
+  }
+  .face-lab {
+    padding: 1rem;
+  }
+  .avatar-stage {
+    height: 300px;
+  }
+  .controls {
+    grid-template-columns: 1fr;
+  }
+  .look-controls {
+    flex-direction: column;
+  }
+}

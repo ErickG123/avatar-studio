@@ -1,0 +1,65 @@
+﻿<section class="audio-lab" aria-labelledby="audio-title">
+  <header>
+    <p class="eyebrow">{{ 'audioLab.eyebrow' | transloco }}</p>
+    <h1 id="audio-title">{{ 'audioLab.title' | transloco }}</h1>
+    <p>{{ 'audioLab.description' | transloco }}</p>
+  </header>
+  <div class="notice">{{ 'audioLab.heuristicNotice' | transloco }}</div>
+  <div class="controls">
+    <label for="audio-device">{{ 'audioLab.device' | transloco }}</label>
+    <select
+      id="audio-device"
+      [value]="selectedDevice()"
+      (change)="selectDevice($event)"
+      [disabled]="running()"
+    >
+      <option value="">{{ 'audioLab.defaultDevice' | transloco }}</option>
+      @for (device of devices(); track device.deviceId) {
+        <option [value]="device.deviceId">
+          {{ device.label || ('audioLab.unnamedDevice' | transloco) }}
+        </option>
+      }
+    </select>
+    @if (!running()) {
+      <button type="button" (click)="start()">{{ 'audioLab.start' | transloco }}</button>
+    } @else {
+      <button type="button" (click)="stop()">{{ 'audioLab.stop' | transloco }}</button>
+      <button type="button" class="secondary" (click)="muted.set(!muted())">
+        {{ (muted() ? 'audioLab.unmute' : 'audioLab.mute') | transloco }}
+      </button>
+    }
+  </div>
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  <label class="sensitivity" for="sensitivity"
+    >{{ 'audioLab.sensitivity' | transloco }}: {{ sensitivity() | number: '1.1-1' }}</label
+  >
+  <input
+    id="sensitivity"
+    type="range"
+    min="0.5"
+    max="5"
+    step="0.1"
+    [value]="sensitivity()"
+    (input)="setSensitivity($event)"
+  />
+  <div
+    class="meter"
+    role="meter"
+    [attr.aria-valuenow]="jawOpen() * 100"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-label]="'audioLab.jawLevel' | transloco"
+  >
+    <span [style.width.%]="jawOpen() * 100"></span>
+  </div>
+  <p>{{ 'audioLab.jawLevel' | transloco }}: {{ jawOpen() * 100 | number: '1.0-0' }}%</p>
+  <div
+    class="mouth"
+    [class.open]="jawOpen() > 0.08"
+    [style.transform]="'scaleY(' + (1 + jawOpen() * 2) + ')'"
+    aria-hidden="true"
+  ></div>
+  <p class="status">{{ 'audioLab.viseme' | transloco }}: {{ viseme() }}</p>
+</section>

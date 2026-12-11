@@ -1,0 +1,76 @@
+<section class="rig-page" aria-labelledby="rig-title">
+  <header>
+    <p class="eyebrow">{{ 'rig.eyebrow' | transloco }}</p>
+    <h2 id="rig-title">{{ 'rig.title' | transloco }}</h2>
+    <p>{{ 'rig.description' | transloco }}</p>
+  </header>
+  <div class="rig-layout">
+    <div class="rig-visual" role="group" aria-label="{{ 'rig.diagram' | transloco }}">
+      <svg viewBox="0 0 400 580" role="group" aria-labelledby="rig-svg-title">
+        <title id="rig-svg-title">{{ 'rig.diagram' | transloco }}</title>
+        @for (point of connections(); track point.id) {
+          @let parent = visiblePoints().find((item) => item.id === point.parentId);
+          @if (parent) {
+            <line
+              [attr.x1]="parent.x"
+              [attr.y1]="parent.y"
+              [attr.x2]="point.x"
+              [attr.y2]="point.y"
+            />
+          }
+        }
+        @for (point of visiblePoints(); track point.id) {
+          <circle
+            [attr.cx]="point.x"
+            [attr.cy]="point.y"
+            [class.is-selected]="selectedBone() === point.id"
+            [attr.aria-label]="('rig.selectBone' | transloco) + ' ' + point.id"
+            role="button"
+            tabindex="0"
+            [attr.r]="selectedBone() === point.id ? 8 : 6"
+            (click)="selectBone(point.id)"
+            (keydown.enter)="selectBone(point.id)"
+            (keydown.space)="selectBone(point.id)"
+          />
+        }
+      </svg>
+    </div>
+    <aside class="rig-controls" aria-label="{{ 'rig.controls' | transloco }}">
+      <label for="bone-choice">{{ 'rig.selectedBone' | transloco }}</label>
+      <select id="bone-choice" [value]="selectedBone()" (change)="onBoneSelect($event)">
+        @for (bone of rig.bones; track bone.id) {
+          <option [value]="bone.id">{{ bone.id }}</option>
+        }
+      </select>
+      <label for="bone-rotation"
+        >{{ 'rig.localRotation' | transloco }}: {{ angleDegrees() }}°</label
+      >
+      <input
+        id="bone-rotation"
+        type="range"
+        [min]="selectedBoneDefinition()?.rotationLimits?.minDegrees?.z ?? -90"
+        [max]="selectedBoneDefinition()?.rotationLimits?.maxDegrees?.z ?? 90"
+        step="1"
+        [value]="angleDegrees()"
+        (input)="updateAngle($event)"
+      />
+      <button type="button" (click)="resetPose()">{{ 'rig.reset' | transloco }}</button>
+      <p>
+        {{ 'rig.parent' | transloco }}:
+        {{ selectedBoneDefinition()?.parentId ?? '—' }}
+      </p>
+      <p>
+        {{ 'rig.capabilities' | transloco }}: {{ rig.capabilities.body ? 'body' : '—' }},
+        {{ rig.capabilities.hands ? 'hands' : '—' }},
+        {{ rig.capabilities.fingers ? 'fingers' : '—' }}, {{ rig.capabilities.face ? 'face' : '—' }}
+      </p>
+      @if (issues.length) {
+        <p class="error" role="alert">{{ 'rig.invalid' | transloco }}</p>
+      } @else {
+        <p class="valid" role="status">
+          {{ 'rig.valid' | transloco }} · {{ rig.bones.length }} {{ 'rig.bones' | transloco }}
+        </p>
+      }
+    </aside>
+  </div>
+</section>

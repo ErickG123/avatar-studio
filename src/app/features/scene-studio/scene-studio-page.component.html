@@ -1,0 +1,95 @@
+<section class="scene-page" [class.is-presenting]="presentation()" aria-labelledby="scene-title">
+  @if (!presentation()) {
+    <header>
+      <p class="eyebrow">{{ 'pages.scenes.eyebrow' | transloco }}</p>
+      <h1 id="scene-title">{{ 'pages.scenes.title' | transloco }}</h1>
+      <p>{{ 'pages.scenes.description' | transloco }}</p>
+    </header>
+    <div class="toolbar">
+      <label for="scene-choice">{{ 'sceneStudio.scene' | transloco }}</label>
+      <select id="scene-choice" [value]="selected().id" (change)="selectPreset($event)">
+        @for (preset of presets; track preset.id) {
+          <option [value]="preset.id">{{ preset.name }}</option>
+        }
+        @for (scene of saved(); track scene.id) {
+          <option [value]="scene.id">{{ scene.name }}</option>
+        }
+      </select>
+      <label for="background-mode">{{ 'sceneStudio.background' | transloco }}</label>
+      <select id="background-mode" [value]="selected().backgroundMode" (change)="setMode($event)">
+        <option value="solid">{{ 'sceneStudio.solid' | transloco }}</option>
+        <option value="transparent">{{ 'sceneStudio.transparent' | transloco }}</option>
+        <option value="chroma">{{ 'sceneStudio.chroma' | transloco }}</option>
+      </select>
+      @if (selected().backgroundMode === 'solid') {
+        <label for="scene-color">{{ 'sceneStudio.color' | transloco }}</label>
+        <input
+          id="scene-color"
+          type="color"
+          [value]="selected().backgroundColor"
+          (input)="setColor($event)"
+        />
+      }
+      <label for="scene-framing">{{ 'sceneStudio.framing' | transloco }}</label>
+      <select id="scene-framing" [value]="selected().framing" (change)="setFraming($event)">
+        <option value="bust">{{ 'sceneStudio.bust' | transloco }}</option>
+        <option value="full-body">{{ 'sceneStudio.fullBody' | transloco }}</option>
+      </select>
+      <button type="button" (click)="save()">{{ 'sceneStudio.save' | transloco }}</button>
+      <button type="button" class="secondary" (click)="enterPresentation()">
+        {{ 'sceneStudio.present' | transloco }}
+      </button>
+    </div>
+    <div class="toolbar secondary-tools">
+      <label class="toggle"
+        ><input
+          type="checkbox"
+          [checked]="selected().effects.aura"
+          (change)="setEffect('aura', $event)"
+        />{{ 'sceneStudio.aura' | transloco }}</label
+      >
+      <label class="toggle"
+        ><input
+          type="checkbox"
+          [checked]="selected().effects.particles"
+          (change)="setEffect('particles', $event)"
+        />{{ 'sceneStudio.particles' | transloco }}</label
+      >
+      <label class="upload"
+        >{{ 'sceneStudio.importBackground' | transloco
+        }}<input
+          #backgroundInput
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          (change)="loadBackground($event)"
+      /></label>
+      <button type="button" class="secondary" (click)="clearBackground()">
+        {{ 'sceneStudio.clearBackground' | transloco }}
+      </button>
+      <span class="renderer-status"
+        >{{ 'sceneStudio.renderer' | transloco }}: {{ status() }} · {{ drawCalls() }} calls</span
+      >
+    </div>
+    @if (message()) {
+      <p class="message" role="status">{{ message() }}</p>
+    }
+  }
+  <div
+    class="stage"
+    role="region"
+    [class.aura]="selected().effects.aura && !reducedMotion()"
+    [class.particles]="selected().effects.particles && !reducedMotion()"
+    [style.background]="backdrop()"
+    [attr.aria-label]="'sceneStudio.preview' | transloco"
+  >
+    <canvas #canvas [attr.aria-label]="'sceneStudio.characterPreview' | transloco"></canvas>
+    @if (presentation()) {
+      <button type="button" class="exit-presentation" (click)="exitPresentation()">
+        {{ 'sceneStudio.exitPresentation' | transloco }}
+      </button>
+    }
+  </div>
+  @if (!presentation()) {
+    <p class="note">{{ 'sceneStudio.presentationNote' | transloco }}</p>
+  }
+</section>

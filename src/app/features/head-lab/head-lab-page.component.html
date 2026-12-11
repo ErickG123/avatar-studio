@@ -1,0 +1,228 @@
+<main class="head-lab">
+  <p class="eyebrow">{{ 'headLab.eyebrow' | transloco }}</p>
+  <h1>{{ 'headLab.title' | transloco }}</h1>
+  <p>{{ 'headLab.description' | transloco }}</p>
+  <section class="head-stage-panel" [attr.data-render-state]="status()">
+    <div class="toolbar" role="toolbar" [attr.aria-label]="'headLab.views' | transloco">
+      @for (view of views; track view.key) {
+        <button type="button" (click)="setView(view.key)">
+          {{ 'headLab.' + view.label | transloco }}
+        </button>
+      }
+      <label
+        >{{ 'headLab.lighting' | transloco }}
+        <select [value]="lighting()" (change)="setLighting($event)">
+          @for (preset of lightPresets; track preset) {
+            <option [value]="preset">{{ 'headLab.lights.' + preset | transloco }}</option>
+          }
+        </select>
+      </label>
+    </div>
+    <div class="canvas-shell">
+      <canvas #canvas [attr.aria-label]="'headLab.preview' | transloco"></canvas>
+    </div>
+    @if (status() === 'unavailable') {
+      <p role="status">{{ 'viewport.webglHelp' | transloco }}</p>
+    }
+    <p class="metrics">
+      {{ metrics().fps | number: '1.0-0' }} FPS · {{ metrics().drawCalls }} draws ·
+      {{ metrics().triangles }} triangles
+    </p>
+  </section>
+
+  <section class="inspection-controls" [attr.aria-label]="'headLab.inspection' | transloco">
+    <label
+      ><input type="checkbox" [checked]="bodyVisible()" (change)="setBodyFromEvent($event)" />
+      {{ 'headLab.showBody' | transloco }}</label
+    >
+    <label
+      ><input
+        type="checkbox"
+        [checked]="wireframe()"
+        (change)="setInspectionToggle('wireframe', $event)"
+      />
+      {{ 'headLab.wireframe' | transloco }}</label
+    >
+    <label
+      ><input
+        type="checkbox"
+        [checked]="normals()"
+        (change)="setInspectionToggle('normals', $event)"
+      />
+      {{ 'headLab.normals' | transloco }}</label
+    >
+    <label
+      ><input
+        type="checkbox"
+        [checked]="joints()"
+        (change)="setInspectionToggle('joints', $event)"
+      />
+      {{ 'headLab.joints' | transloco }}</label
+    >
+    <label
+      ><input
+        type="checkbox"
+        [checked]="showHair()"
+        (change)="setInspectionToggle('showHair', $event)"
+      />
+      {{ 'headLab.showHair' | transloco }}</label
+    >
+    <label
+      ><input
+        type="checkbox"
+        [checked]="showEyes()"
+        (change)="setInspectionToggle('showEyes', $event)"
+      />
+      {{ 'headLab.showEyes' | transloco }}</label
+    >
+    <label
+      ><input
+        type="checkbox"
+        [checked]="showBrows()"
+        (change)="setInspectionToggle('showBrows', $event)"
+      />
+      {{ 'headLab.showBrows' | transloco }}</label
+    >
+    <label
+      ><input
+        type="checkbox"
+        [checked]="showNose()"
+        (change)="setInspectionToggle('showNose', $event)"
+      />
+      {{ 'headLab.showNose' | transloco }}</label
+    >
+    <label
+      ><input
+        type="checkbox"
+        [checked]="showMouth()"
+        (change)="setInspectionToggle('showMouth', $event)"
+      />
+      {{ 'headLab.showMouth' | transloco }}</label
+    >
+    <label
+      ><input type="checkbox" [checked]="idle()" (change)="setIdleFromEvent($event)" />
+      {{ 'headLab.idle' | transloco }}</label
+    >
+  </section>
+
+  <section class="settings-actions">
+    <button type="button" (click)="reset()">{{ 'headLab.reset' | transloco }}</button>
+    <button type="button" (click)="exportSettings()">{{ 'headLab.export' | transloco }}</button>
+    <label class="file-button"
+      >{{ 'headLab.import' | transloco
+      }}<input type="file" accept="application/json,.json" (change)="importSettings($event)"
+    /></label>
+  </section>
+
+  <div class="control-grid">
+    <section class="control-panel" [attr.aria-label]="'headLab.proportions' | transloco">
+      <h2>{{ 'headLab.proportions' | transloco }}</h2>
+      @for (control of headControls; track control.key) {
+        <label
+          ><span
+            >{{ 'headLab.parameters.' + control.key | transloco }}
+            <output>{{ avatar().facialProportions[control.key] | number: '1.2-3' }}</output></span
+          >
+          <input
+            type="range"
+            [min]="control.min"
+            [max]="control.max"
+            [step]="control.step"
+            [value]="avatar().facialProportions[control.key]"
+            [attr.aria-label]="'headLab.parameters.' + control.key | transloco"
+            (change)="setHeadControl(control.key, $event)"
+          />
+        </label>
+      }
+    </section>
+    <section class="control-panel" [attr.aria-label]="'headLab.hair' | transloco">
+      <h2>{{ 'headLab.hair' | transloco }}</h2>
+      <label
+        >{{ 'headLab.hairStyle' | transloco }}
+        <select [value]="avatar().hair.hairStyle" (change)="setHairStyle($event)">
+          <option value="sweptLocks">{{ 'headLab.sweptLocks' | transloco }}</option>
+          <option value="classicQuiff">{{ 'headLab.classicQuiff' | transloco }}</option>
+        </select>
+      </label>
+      @for (control of hairControls; track control.key) {
+        <label
+          ><span
+            >{{ 'headLab.parameters.' + control.key | transloco }}
+            <output>{{ avatar().hair[control.key] | number: '1.2-3' }}</output></span
+          >
+          <input
+            type="range"
+            [min]="control.min"
+            [max]="control.max"
+            [step]="control.step"
+            [value]="avatar().hair[control.key]"
+            [attr.aria-label]="'headLab.parameters.' + control.key | transloco"
+            (change)="setHairControl(control.key, $event)"
+          />
+        </label>
+      }
+    </section>
+  </div>
+
+  <label class="chest-variant"
+    >{{ 'headLab.chestCenter' | transloco }}
+    <select [value]="avatar().chestCenter" (change)="setChestCenter($event)">
+      <option value="plate">{{ 'headLab.chestPlate' | transloco }}</option>
+      <option value="circularCore">{{ 'headLab.circularCore' | transloco }}</option>
+    </select>
+  </label>
+
+  <section class="rotation-controls" [attr.aria-label]="'headLab.rotation' | transloco">
+    <label
+      ><span
+        >{{ 'headLab.yaw' | transloco }}
+        <output>{{ headRotation().yaw | number: '1.2-2' }}</output></span
+      >
+      <input
+        type="range"
+        min="-0.5"
+        max="0.5"
+        step="0.01"
+        [value]="headRotation().yaw"
+        [attr.aria-label]="'headLab.yaw' | transloco"
+        (input)="setHeadRotation('yaw', $event)"
+      />
+    </label>
+    <label
+      ><span
+        >{{ 'headLab.pitch' | transloco }}
+        <output>{{ headRotation().pitch | number: '1.2-2' }}</output></span
+      >
+      <input
+        type="range"
+        min="-0.3"
+        max="0.3"
+        step="0.01"
+        [value]="headRotation().pitch"
+        [attr.aria-label]="'headLab.pitch' | transloco"
+        (input)="setHeadRotation('pitch', $event)"
+      />
+    </label>
+  </section>
+
+  <section class="expression-grid" [attr.aria-label]="'headLab.expressions' | transloco">
+    <h2>{{ 'headLab.expressions' | transloco }}</h2>
+    @for (channel of expressions; track channel) {
+      <label
+        ><span
+          >{{ 'faceLab.' + channel | transloco }} <output>{{ value(channel) }}%</output></span
+        >
+        <input
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          [value]="expression()[channel] ?? 0"
+          [attr.aria-label]="'faceLab.' + channel | transloco"
+          (input)="setExpression(channel, $event)"
+        />
+      </label>
+    }
+  </section>
+  <p class="note">{{ 'headLab.localNote' | transloco }}</p>
+</main>

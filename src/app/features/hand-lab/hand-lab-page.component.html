@@ -1,0 +1,290 @@
+<main class="hand-lab">
+  <p class="eyebrow">{{ 'handLab.eyebrow' | transloco }}</p>
+  <h1>{{ 'handLab.title' | transloco }}</h1>
+  <p>{{ 'handLab.description' | transloco }}</p>
+  <div class="hand-workspace">
+    <section class="tracking-panel" [attr.aria-label]="'handLab.tracking' | transloco">
+      <div class="tracking-actions">
+        <button
+          type="button"
+          [disabled]="inferenceState() === 'loading' || cameraState() === 'active'"
+          (click)="startTracking()"
+        >
+          {{ 'handLab.startTracking' | transloco }}
+        </button>
+        <button
+          type="button"
+          [disabled]="cameraState() !== 'active' && inferenceState() !== 'loading'"
+          (click)="stopTracking()"
+        >
+          {{ 'handLab.stopTracking' | transloco }}
+        </button>
+        <button
+          type="button"
+          [disabled]="cameraState() !== 'active'"
+          [attr.aria-pressed]="mirrorPreview()"
+          (click)="toggleMirror()"
+        >
+          {{ 'handLab.mirrorPreview' | transloco }}
+        </button>
+      </div>
+      <p role="status" [attr.data-inference-state]="inferenceState()">
+        {{ 'handLab.inference.' + inferenceState() | transloco }} ·
+        {{ 'camera.state.' + cameraState() | transloco }}
+      </p>
+      @if (message()) {
+        <p role="alert">{{ message() | transloco }}</p>
+      }
+      <div
+        class="video-stage"
+        [style.aspect-ratio]="
+          trackingFrame() ? trackingFrame()!.width + ' / ' + trackingFrame()!.height : '4 / 3'
+        "
+      >
+        <video
+          #preview
+          playsinline
+          muted
+          [hidden]="cameraState() !== 'active'"
+          [class.mirrored]="mirrorPreview()"
+          [attr.aria-label]="'handLab.videoPreview' | transloco"
+        ></video>
+        @if (trackingFrame(); as frame) {
+          <svg
+            class="landmark-overlay"
+            [class.is-mirrored]="mirrorPreview()"
+            [attr.viewBox]="'0 0 ' + frame.width + ' ' + frame.height"
+            preserveAspectRatio="none"
+            role="img"
+            [attr.aria-label]="'handLab.landmarkOverlay' | transloco"
+          >
+            @for (hand of frame.hands; track hand.trackId) {
+              <g class="hand-track">
+                <text
+                  class="hand-label"
+                  [attr.x]="pointX(hand.landmarks[0], frame)"
+                  [attr.y]="pointY(hand.landmarks[0], frame) - 14"
+                >
+                  {{ hand.handedness }} · {{ hand.handednessScore | number: '1.2-2' }}
+                </text>
+                @for (connection of connections; track $index) {
+                  <line
+                    [attr.x1]="pointX(hand.landmarks[connection[0]], frame)"
+                    [attr.y1]="pointY(hand.landmarks[connection[0]], frame)"
+                    [attr.x2]="pointX(hand.landmarks[connection[1]], frame)"
+                    [attr.y2]="pointY(hand.landmarks[connection[1]], frame)"
+                  />
+                }
+                @for (point of hand.landmarks; track $index) {
+                  <circle [attr.cx]="pointX(point, frame)" [attr.cy]="pointY(point, frame)" r="5" />
+                }
+              </g>
+            }
+          </svg>
+        }
+        @if (cameraState() !== 'active') {
+          <p class="video-placeholder">{{ 'handLab.cameraPlaceholder' | transloco }}</p>
+        }
+      </div>
+      @if (trackingFrame(); as frame) {
+        <p class="tracking-metrics">
+          {{ frame.hands.length }} {{ 'handLab.detectedHands' | transloco }} ·
+          {{ frame.inferenceMs | number: '1.1-1' }} ms · {{ frame.timestamp | number: '1.0-0' }} ms
+        </p>
+      }
+      <section class="threshold-controls" [attr.aria-label]="'handLab.thresholds' | transloco">
+        <label
+          >{{ 'handLab.detectionThreshold' | transloco }}
+          <output>{{ thresholds().detection | number: '1.1-1' }}</output
+          ><input
+            type="range"
+            min="0.1"
+            max="0.9"
+            step="0.05"
+            [value]="thresholds().detection"
+            [attr.aria-label]="'handLab.detectionThreshold' | transloco"
+            (input)="setThreshold('detection', $event)"
+        /></label>
+        <label
+          >{{ 'handLab.presenceThreshold' | transloco }}
+          <output>{{ thresholds().presence | number: '1.1-1' }}</output
+          ><input
+            type="range"
+            min="0.1"
+            max="0.9"
+            step="0.05"
+            [value]="thresholds().presence"
+            [attr.aria-label]="'handLab.presenceThreshold' | transloco"
+            (input)="setThreshold('presence', $event)"
+        /></label>
+        <label
+          >{{ 'handLab.trackingThreshold' | transloco }}
+          <output>{{ thresholds().tracking | number: '1.1-1' }}</output
+          ><input
+            type="range"
+            min="0.1"
+            max="0.9"
+            step="0.05"
+            [value]="thresholds().tracking"
+            [attr.aria-label]="'handLab.trackingThreshold' | transloco"
+            (input)="setThreshold('tracking', $event)"
+        /></label>
+      </section>
+    </section>
+    <section class="retargeting-panel" [attr.aria-label]="'handLab.retargeting' | transloco">
+      <div class="retargeting-heading">
+        <h2>{{ 'handLab.retargeting' | transloco }}</h2>
+        <button
+          type="button"
+          [disabled]="!trackingFrame()?.hands?.length"
+          (click)="calibrateNeutral()"
+        >
+          {{ 'handLab.calibrateNeutral' | transloco }}
+        </button>
+      </div>
+      @if (retargetedPoses().length) {
+        <div class="retargeted-hands">
+          @for (pose of retargetedPoses(); track pose.trackId) {
+            <article class="retargeted-hand" [attr.data-retarget-state]="pose.state">
+              <af-hand-pose-preview [pose]="pose" />
+              <h3>
+                {{
+                  pose.side === 'left'
+                    ? ('handLab.left' | transloco)
+                    : ('handLab.right' | transloco)
+                }}
+              </h3>
+              <p role="status">
+                {{ 'handLab.state.' + pose.state | transloco }} ·
+                {{
+                  calibratedSides().includes(pose.side)
+                    ? ('handLab.calibrated' | transloco)
+                    : ('handLab.notCalibrated' | transloco)
+                }}
+              </p>
+              <dl>
+                @for (finger of fingers; track finger) {
+                  <div>
+                    <dt>{{ 'handLab.' + finger | transloco }}</dt>
+                    <dd>{{ retargetedCurl(pose, finger) }}°</dd>
+                  </div>
+                }
+              </dl>
+              <small
+                >{{ 'handLab.boneRotations' | transloco }}:
+                {{ objectKeys(pose.boneRotations).length }}</small
+              >
+            </article>
+          }
+        </div>
+      } @else {
+        <p>{{ 'handLab.needHandToRetarget' | transloco }}</p>
+        <h3>{{ 'handLab.manualPreview' | transloco }}</h3>
+        <af-hand-pose-preview [pose]="manualPreviewPose()" />
+      }
+      <section
+        class="retargeting-sensitivity"
+        [attr.aria-label]="'handLab.sensitivity' | transloco"
+      >
+        <label
+          >{{ 'handLab.curlSensitivity' | transloco }}
+          <output>{{ retargetingSensitivity().fingerCurl | number: '1.1-1' }}</output
+          ><input
+            type="range"
+            min="0"
+            max="2"
+            step="0.1"
+            [value]="retargetingSensitivity().fingerCurl"
+            [attr.aria-label]="'handLab.curlSensitivity' | transloco"
+            (input)="setRetargetingSensitivity('fingerCurl', $event)"
+        /></label>
+        <label
+          >{{ 'handLab.spreadSensitivity' | transloco }}
+          <output>{{ retargetingSensitivity().fingerSpread | number: '1.1-1' }}</output
+          ><input
+            type="range"
+            min="0"
+            max="2"
+            step="0.1"
+            [value]="retargetingSensitivity().fingerSpread"
+            [attr.aria-label]="'handLab.spreadSensitivity' | transloco"
+            (input)="setRetargetingSensitivity('fingerSpread', $event)"
+        /></label>
+        <label
+          >{{ 'handLab.wristSensitivity' | transloco }}
+          <output>{{ retargetingSensitivity().wrist | number: '1.1-1' }}</output
+          ><input
+            type="range"
+            min="0"
+            max="2"
+            step="0.1"
+            [value]="retargetingSensitivity().wrist"
+            [attr.aria-label]="'handLab.wristSensitivity' | transloco"
+            (input)="setRetargetingSensitivity('wrist', $event)"
+        /></label>
+        <label
+          >{{ 'handLab.smoothing' | transloco }}
+          <output>{{ retargetingSensitivity().smoothingSeconds | number: '1.2-2' }} s</output
+          ><input
+            type="range"
+            min="0.01"
+            max="0.3"
+            step="0.01"
+            [value]="retargetingSensitivity().smoothingSeconds"
+            [attr.aria-label]="'handLab.smoothing' | transloco"
+            (input)="setRetargetingSensitivity('smoothingSeconds', $event)"
+        /></label>
+        <label
+          >{{ 'handLab.hold' | transloco }}
+          <output>{{ retargetingSensitivity().holdSeconds | number: '1.2-2' }} s</output
+          ><input
+            type="range"
+            min="0.05"
+            max="0.5"
+            step="0.01"
+            [value]="retargetingSensitivity().holdSeconds"
+            [attr.aria-label]="'handLab.hold' | transloco"
+            (input)="setRetargetingSensitivity('holdSeconds', $event)"
+        /></label>
+      </section>
+    </section>
+  </div>
+  <div class="selectors" role="group" [attr.aria-label]="'handLab.side' | transloco">
+    <button type="button" [attr.aria-pressed]="side() === 'left'" (click)="selectSide('left')">
+      {{ 'handLab.left' | transloco }}
+    </button>
+    <button type="button" [attr.aria-pressed]="side() === 'right'" (click)="selectSide('right')">
+      {{ 'handLab.right' | transloco }}
+    </button>
+  </div>
+  <section class="presets" [attr.aria-label]="'handLab.presets' | transloco">
+    @for (preset of presets; track preset) {
+      <button
+        type="button"
+        [attr.aria-pressed]="activePreset() === preset"
+        (click)="selectPreset(preset)"
+      >
+        {{ 'handLab.' + preset | transloco }}
+      </button>
+    }
+  </section>
+  <section class="finger-controls" [attr.aria-label]="'handLab.fingerControls' | transloco">
+    @for (finger of fingers; track finger) {
+      <label>
+        <span
+          >{{ 'handLab.' + finger | transloco }} <output>{{ degrees(finger) }}°</output></span
+        >
+        <input
+          type="range"
+          min="0"
+          max="140"
+          step="1"
+          [value]="degrees(finger)"
+          [attr.aria-label]="'handLab.' + finger | transloco"
+          (input)="updateFinger(finger, $event)"
+        />
+      </label>
+    }
+  </section>
+  <p class="note">{{ 'handLab.localOnly' | transloco }}</p>
+</main>

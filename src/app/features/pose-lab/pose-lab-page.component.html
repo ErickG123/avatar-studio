@@ -1,0 +1,117 @@
+<main class="pose-lab">
+  <p class="eyebrow">{{ 'poseLab.eyebrow' | transloco }}</p>
+  <h1>{{ 'poseLab.title' | transloco }}</h1>
+  <p>{{ 'poseLab.description' | transloco }}</p>
+  <div class="workspace">
+    <section class="capture-panel" [attr.aria-label]="'poseLab.controls' | transloco">
+      <div class="actions">
+        <button
+          type="button"
+          [disabled]="status() === 'loading' || cameraState() === 'active'"
+          (click)="start()"
+        >
+          {{ 'poseLab.start' | transloco }}
+        </button>
+        <button type="button" [disabled]="status() === 'idle'" (click)="stop()">
+          {{ 'poseLab.stop' | transloco }}
+        </button>
+      </div>
+      <p role="status" [attr.data-pose-state]="status()">
+        {{ 'poseLab.status.' + status() | transloco }} ·
+        {{ 'camera.state.' + cameraState() | transloco }}
+      </p>
+      @if (message()) {
+        <p role="alert">{{ message() | transloco }}</p>
+      }
+      <div class="video-stage">
+        <video
+          #preview
+          playsinline
+          muted
+          [hidden]="cameraState() !== 'active'"
+          [attr.aria-label]="'poseLab.preview' | transloco"
+        ></video>
+        @if (cameraState() !== 'active') {
+          <p>{{ 'poseLab.placeholder' | transloco }}</p>
+        }
+        @if (pose()) {
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            role="img"
+            [attr.aria-label]="'poseLab.overlay' | transloco"
+          >
+            @for (line of overlayLines(); track $index) {
+              <line
+                [attr.x1]="line.a.x"
+                [attr.y1]="line.a.y"
+                [attr.x2]="line.b.x"
+                [attr.y2]="line.b.y"
+              />
+            }
+            @for (point of overlayPoints(); track point.id) {
+              <circle [attr.cx]="point.x" [attr.cy]="point.y" r="1.2" />
+            }
+          </svg>
+        }
+      </div>
+      <p>
+        {{ pose()?.landmarks?.length ?? 0 }} {{ 'poseLab.landmarks' | transloco }} ·
+        {{ pose()?.inferenceMs ?? 0 | number: '1.1-1' }} ms
+      </p>
+      <fieldset>
+        <legend>{{ 'poseLab.mode' | transloco }}</legend>
+        <label
+          ><input
+            type="radio"
+            name="pose-mode"
+            [checked]="mode() === 'upper-body'"
+            (change)="setMode('upper-body')"
+          />
+          {{ 'poseLab.upperBody' | transloco }}</label
+        >
+        <label
+          ><input
+            type="radio"
+            name="pose-mode"
+            [checked]="mode() === 'full-body'"
+            (change)="setMode('full-body')"
+          />
+          {{ 'poseLab.fullBody' | transloco }}
+          <strong>{{ 'poseLab.experimental' | transloco }}</strong></label
+        >
+      </fieldset>
+    </section>
+    <section class="region-panel" [attr.aria-label]="'poseLab.regions' | transloco">
+      <h2>{{ 'poseLab.regions' | transloco }}</h2>
+      @for (label of ['leftArm', 'rightArm']; track label; let index = $index) {
+        <article class="region" [attr.data-region-state]="limbs()[index] ? 'tracking' : 'lost'">
+          <h3>{{ 'poseLab.' + label | transloco }}</h3>
+          <p>
+            {{
+              limbs()[index]
+                ? ('poseLab.regionTracking' | transloco)
+                : ('poseLab.regionLost' | transloco)
+            }}
+          </p>
+          @if (limbs()[index]; as limb) {
+            <p>
+              {{ 'poseLab.ikReach' | transloco }}:
+              {{
+                limb.reachable ? ('poseLab.reachable' | transloco) : ('poseLab.clamped' | transloco)
+              }}
+            </p>
+          }
+        </article>
+      }
+      <p class="note">
+        {{
+          mode() === 'full-body'
+            ? ('poseLab.fullBodyCaution' | transloco)
+            : ('poseLab.upperBodyNote' | transloco)
+        }}
+      </p>
+    </section>
+  </div>
+  <p class="privacy" role="note">{{ 'poseLab.localOnly' | transloco }}</p>
+</main>

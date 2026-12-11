@@ -1,0 +1,40 @@
+<main class="library">
+  <p class="eyebrow">{{ 'library.eyebrow' | transloco }}</p>
+  <h1>{{ 'library.title' | transloco }}</h1>
+  <div class="toolbar">
+    <label
+      >{{ 'library.search' | transloco
+      }}<input type="search" (input)="updateSearch($event)" /></label
+    ><button type="button" (click)="createStarter()">{{ 'library.addStarter' | transloco }}</button>
+  </div>
+  @if (message()) {
+    <p role="alert">{{ message() | transloco }}</p>
+  }
+  <section class="cards" [attr.aria-label]="'library.title' | transloco">
+    @for (recipe of visible(); track recipe.id) {
+      <article>
+        <h2>{{ recipe.name }}</h2>
+        <p>{{ recipe.preset }} · {{ recipe.heightMeters }} m</p>
+        <div>
+          <button type="button" (click)="download(recipe)">
+            {{ 'library.export' | transloco }}</button
+          ><button type="button" (click)="duplicate(recipe)">
+            {{ 'library.duplicate' | transloco }}</button
+          ><button type="button" (click)="remove(recipe)">
+            {{ 'library.delete' | transloco }}
+          </button>
+        </div>
+      </article>
+    } @empty {
+      <p>{{ 'library.empty' | transloco }}</p>
+    }
+  </section>
+  <nav class="pagination" [attr.aria-label]="'library.pagination' | transloco">
+    <button type="button" [disabled]="page() === 0" (click)="previousPage()">
+      {{ 'library.previous' | transloco }}</button
+    ><span>{{ page() + 1 }} / {{ pageCount() }}</span
+    ><button type="button" [disabled]="page() >= pageCount() - 1" (click)="nextPage()">
+      {{ 'library.next' | transloco }}
+    </button>
+  </nav>
+</main>

@@ -1,0 +1,116 @@
+.pose-lab {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+  color: var(--text-primary);
+}
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.capture-panel,
+.region-panel {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface-raised);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+button {
+  min-height: 40px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.video-stage {
+  position: relative;
+  display: grid;
+  min-height: 320px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: #111b2b;
+  color: var(--text-secondary);
+}
+.video-stage video {
+  width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  transform: scaleX(-1);
+}
+.video-stage video[hidden] {
+  display: none;
+}
+.video-stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+}
+.video-stage line {
+  stroke: #67e8a5;
+  stroke-width: 0.8;
+}
+.video-stage circle {
+  fill: #fff;
+  stroke: #156b57;
+  stroke-width: 0.5;
+}
+.region {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+}
+.region h3,
+.region p {
+  margin: 0.15rem 0;
+}
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.privacy,
+.note {
+  color: var(--text-secondary);
+}
+@media (max-width: 720px) {
+  .pose-lab {
+    padding: 1rem;
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,6 @@
+<div class="hand-preview" [attr.data-preview-available]="renderAvailable()">
+  <canvas #canvas [attr.aria-label]="'handLab.avatarPreview' | transloco"></canvas>
+  @if (!renderAvailable()) {
+    <p>{{ 'handLab.previewUnavailable' | transloco }}</p>
+  }
+</div>

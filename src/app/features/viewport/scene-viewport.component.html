@@ -1,0 +1,74 @@
+<section
+  class="viewport-panel"
+  aria-label="{{ 'viewport.title' | transloco }}"
+  [attr.data-renderer-status]="status()"
+>
+  <header class="viewport-toolbar">
+    <div
+      class="camera-controls"
+      role="group"
+      aria-label="{{ 'viewport.cameraPresets' | transloco }}"
+    >
+      @for (preset of presets; track preset.id) {
+        <button type="button" (click)="setPreset(preset.id)">{{ preset.label | transloco }}</button>
+      }
+      <button type="button" (click)="resetCamera()">{{ 'viewport.reset' | transloco }}</button>
+    </div>
+    <div class="helper-controls">
+      <label
+        ><input type="checkbox" checked (change)="toggleHelpers($event, 'grid')" />{{
+          'viewport.grid' | transloco
+        }}</label
+      >
+      <label
+        ><input type="checkbox" checked (change)="toggleHelpers($event, 'axes')" />{{
+          'viewport.axes' | transloco
+        }}</label
+      >
+      <label
+        ><input type="checkbox" checked (change)="toggleShadows($event)" />{{
+          'viewport.shadows' | transloco
+        }}</label
+      >
+    </div>
+  </header>
+  <div class="canvas-frame">
+    <canvas #canvas [attr.aria-label]="'viewport.canvas' | transloco"></canvas>
+    @if (status() === 'unavailable') {
+      <div class="canvas-message" role="status">
+        <strong>{{ 'viewport.webglUnavailable' | transloco }}</strong
+        ><span>{{ 'viewport.webglHelp' | transloco }}</span>
+      </div>
+    } @else if (status() === 'contextLost') {
+      <div class="canvas-message" role="status">
+        <strong>{{ 'viewport.contextLost' | transloco }}</strong
+        ><span>{{ 'viewport.contextHelp' | transloco }}</span>
+      </div>
+    }
+    @if (selection(); as selected) {
+      <div class="selection-chip" aria-live="polite">
+        {{ 'viewport.selected' | transloco }}: {{ selected.name }}
+      </div>
+    }
+    @if (metrics(); as frame) {
+      <dl class="metrics" aria-label="{{ 'viewport.renderMetrics' | transloco }}">
+        <div>
+          <dt>{{ 'viewport.fps' | transloco }}</dt>
+          <dd>{{ frame.fps | number: '1.0-0' }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'viewport.frameTime' | transloco }}</dt>
+          <dd>{{ frame.frameTimeMs | number: '1.1-1' }} ms</dd>
+        </div>
+        <div>
+          <dt>{{ 'viewport.drawCalls' | transloco }}</dt>
+          <dd>{{ frame.drawCalls }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'viewport.triangles' | transloco }}</dt>
+          <dd>{{ frame.triangles }}</dd>
+        </div>
+      </dl>
+    }
+  </div>
+</section>
