@@ -21,15 +21,31 @@ export function buildMascotHair(
   parameters: HairParameters = { ...DEFAULT_HAIR_PARAMETERS, hairVolume: volume },
 ): void {
   const random = seeded(parameters.randomSeed);
-  const density = Math.max(3, Math.min(14, Math.round(parameters.strandDensity)));
+  const density = Math.max(6, Math.min(16, Math.round(parameters.strandDensity)));
+  const side = parameters.hairSweepDirection >= 0 ? 1 : -1;
+
+  // Continuous fitted scalp cap hugging the upper & back cranium (kept behind forehead/brow ridge)
   addEllipsoid(
     head,
     'Hair | continuous fitted scalp cap',
-    new Vector3(0, 0.142, 0.012),
+    new Vector3(0, 0.162, -0.036),
     new Vector3(
-      0.192 * parameters.sideHairVolume,
-      0.182 * parameters.hairVolume,
-      0.17 * parameters.backHairVolume,
+      0.196 * Math.max(0.9, parameters.sideHairVolume),
+      0.175 * parameters.hairVolume,
+      0.178 * Math.max(0.9, parameters.backHairVolume),
+    ),
+    materials.hair,
+  );
+
+  // Back & lower-crown hair volume for seamless 360-degree silhouette
+  addEllipsoid(
+    head,
+    'Hair | back crown volume',
+    new Vector3(0, 0.085, -0.072),
+    new Vector3(
+      0.184 * Math.max(0.88, parameters.sideHairVolume),
+      0.155 * parameters.hairVolume,
+      0.138 * Math.max(0.88, parameters.backHairVolume),
     ),
     materials.hair,
   );
@@ -60,83 +76,137 @@ export function buildMascotHair(
     return;
   }
 
+  // Top fill & swept quiff volume: organic curved locks with varied length, curl, and overlap
+  const quiffLift = parameters.quiffHeight * 0.54;
   for (let index = 0; index < density; index += 1) {
     const u = density === 1 ? 0.5 : index / (density - 1);
-    const x = (u - 0.5) * 0.22;
-    const sway = (random() - 0.5) * 0.018;
-    const side = parameters.hairSweepDirection >= 0 ? 1 : -1;
-    const start = new Vector3(
-      x,
-      parameters.hairlineHeight + random() * 0.012,
-      0.112 - Math.abs(x) * 0.12,
-    );
+    const xBase = (u - 0.5) * 0.265;
+    const archCurve = 1 - Math.abs(u - 0.5) * 1.05;
+    const sway = (random() - 0.5) * 0.028;
+    const lengthJitter = (random() - 0.5) * 0.035;
+    const heightJitter = (random() - 0.5) * 0.022;
+    const startY = parameters.hairlineHeight + 0.048 + archCurve * 0.026 + random() * 0.014;
+    const startZ = 0.132 - Math.abs(xBase) * 0.22 + (random() - 0.5) * 0.01;
+
+    const start = new Vector3(xBase * 0.9, startY, startZ);
     const mid = new Vector3(
-      x + side * (0.085 + sway),
-      0.235 + parameters.quiffHeight * 0.28,
-      0.083 - Math.abs(x) * 0.08,
+      xBase * 0.84 + side * (0.042 + sway),
+      startY + 0.07 + quiffLift * 0.68 * Math.max(0.35, archCurve) + heightJitter,
+      startZ - 0.048,
     );
     const crest = new Vector3(
-      x + side * (0.17 + sway),
-      0.31 + parameters.quiffHeight * 0.62,
-      0.02 - Math.abs(x) * 0.06,
+      xBase * 0.72 + side * (0.075 + sway * 1.2),
+      0.272 + quiffLift * Math.max(0.32, archCurve) + heightJitter,
+      0.012 - Math.abs(xBase) * 0.15,
+    );
+    const crown = new Vector3(
+      xBase * 0.65 + side * (0.052 + sway * 0.8),
+      0.246 + quiffLift * 0.25,
+      -0.095 - Math.abs(xBase) * 0.11 + lengthJitter * 0.5,
     );
     const tip = new Vector3(
-      x + side * (0.25 + sway),
-      0.265 + parameters.quiffHeight * 0.28,
-      -0.12 - Math.abs(x) * 0.07,
+      xBase * 0.62 + side * (0.03 + sway * 0.5),
+      0.18 + random() * 0.025,
+      -0.168 - Math.abs(xBase) * 0.04 + lengthJitter,
     );
+
     const colorVariant = random();
     const material =
       colorVariant > 0.78
         ? materials.hairHighlight
-        : colorVariant > 0.38
+        : colorVariant > 0.36
           ? materials.hairLight
           : materials.hair;
+
     const strand = addTaperedHairStrand(
       head,
       `Hair | swept lock ${index + 1}`,
-      [start, mid, crest, tip],
-      parameters.strandThickness * (0.86 + random() * 0.28),
+      [start, mid, crest, crown, tip],
+      parameters.strandThickness * (1.22 + random() * 0.42),
       material,
+      { depthRatio: 0.54, segments: 24, radial: 12, grooveDepth: 0.07 },
     );
     strand.userData['seedIndex'] = index;
+  }
 
-    const groove = [
-      start.clone().add(new Vector3(0.003, 0.004, 0.009)),
-      mid.clone().add(new Vector3(0.003, 0.003, 0.009)),
-      crest.clone().add(new Vector3(0.002, -0.001, 0.008)),
-      tip.clone().add(new Vector3(0.001, -0.002, 0.006)),
+  // Front-lateral framing waves (signature Zeca topete contour)
+  for (let layer = 0; layer < 4; layer += 1) {
+    const t = layer / 3;
+    const xOffset = (t - 0.35) * 0.14;
+    const wavePoints = [
+      new Vector3(xOffset - side * 0.06, 0.195 + t * 0.01, 0.132 - t * 0.01),
+      new Vector3(xOffset + side * 0.01, 0.265 + quiffLift * 0.72, 0.105 - t * 0.015),
+      new Vector3(xOffset + side * 0.085, 0.285 + quiffLift * 0.45, 0.025 - t * 0.02),
+      new Vector3(xOffset + side * 0.115, 0.235, -0.075 - t * 0.015),
     ];
     addTaperedHairStrand(
       head,
-      `Hair | directional groove ${index + 1}`,
-      groove,
-      0.0015,
-      materials.hairHighlight,
+      `Hair | quiff wave ${layer + 1}`,
+      wavePoints,
+      parameters.strandThickness * 1.18,
+      layer % 2 === 0 ? materials.hairLight : materials.hair,
+      { depthRatio: 0.48, segments: 22, radial: 12 },
     );
   }
-  for (let index = 0; index < 4; index += 1) {
-    const y = 0.035 + index * 0.035;
+
+  // Tapered side temple & sideburn locks hugging the skull cleanly
+  for (const s of [-1, 1] as const) {
+    for (let row = 0; row < 3; row += 1) {
+      const yOff = row * 0.034;
+      addTaperedHairStrand(
+        head,
+        `Hair | temple lock ${s}_${row + 1}`,
+        [
+          new Vector3(s * 0.158, 0.158 - yOff * 0.45, 0.072 - row * 0.015),
+          new Vector3(s * 0.178, 0.135 - yOff * 0.55, 0.01 - row * 0.015),
+          new Vector3(s * 0.172, 0.095 - yOff * 0.65, -0.078 - row * 0.01),
+          new Vector3(s * 0.128, 0.062 - yOff * 0.7, -0.148),
+        ],
+        parameters.strandThickness * 0.72,
+        row === 1 ? materials.hairLight : materials.hair,
+        { depthRatio: 0.35, segments: 18, radial: 10 },
+      );
+    }
+    // Neat tapered sideburn in front of the ear
+    addTaperedHairStrand(
+      head,
+      `Hair | sideburn ${s}`,
+      [
+        new Vector3(s * 0.176, 0.115, 0.042),
+        new Vector3(s * 0.18, 0.075, 0.038),
+        new Vector3(s * 0.172, 0.034, 0.032),
+      ],
+      parameters.strandThickness * 0.5,
+      materials.hair,
+      { depthRatio: 0.32, segments: 12, radial: 8 },
+    );
+  }
+
+  // Layered nape sweep locks covering the back of the skull
+  for (let index = 0; index < 5; index += 1) {
+    const y = 0.015 + index * 0.034;
+    const zBack = -0.178 - (index % 2) * 0.008;
     const points =
       index % 2 === 0
         ? [
-            new Vector3(-0.145, y, -0.04),
-            new Vector3(-0.075, y + 0.018, -0.13),
-            new Vector3(0.02, y + 0.02, -0.178),
-            new Vector3(0.12, y - 0.005, -0.105),
+            new Vector3(-0.145, y + 0.012, -0.06),
+            new Vector3(-0.075, y + 0.02, -0.145),
+            new Vector3(0.02, y + 0.018, zBack),
+            new Vector3(0.115, y - 0.008, -0.12),
           ]
         : [
-            new Vector3(0.145, y, -0.04),
-            new Vector3(0.075, y + 0.018, -0.13),
-            new Vector3(-0.02, y + 0.02, -0.178),
-            new Vector3(-0.12, y - 0.005, -0.105),
+            new Vector3(0.145, y + 0.012, -0.06),
+            new Vector3(0.075, y + 0.02, -0.145),
+            new Vector3(-0.02, y + 0.018, zBack),
+            new Vector3(-0.115, y - 0.008, -0.12),
           ];
     addTaperedHairStrand(
       head,
       `Hair | nape sweep ${index + 1}`,
       points,
-      parameters.strandThickness * 0.75,
-      materials.hairLight,
+      parameters.strandThickness * 0.72,
+      index % 2 === 0 ? materials.hair : materials.hairLight,
+      { depthRatio: 0.4, segments: 18, radial: 10 },
     );
   }
 }

@@ -18,6 +18,6 @@ export function buildMascotFace(
   buildEyes(head, materials, proportions);
   buildNose(head, materials, proportions);
   buildMouth(head, materials);
-  buildEyebrows(head, materials);
+  buildEyebrows(head, materials, proportions);
   buildEars(head, materials);
 }

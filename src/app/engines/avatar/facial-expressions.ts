@@ -119,28 +119,32 @@ export function applyFacialPose(
           child.name.startsWith('Eye | catchlight')
         )
           child.scale.y = Number(child.userData['baseScaleY']) * Math.max(0.08, 1 - blink * 0.92);
-        if (child.name.startsWith('Eyelid | upper')) {
-          child.scale.y = Number(child.userData['baseScaleY']) * (1 + blink * 2.3);
-          child.position.y = 0.043 - blink * 0.035;
+        if (child.name.startsWith('Eyelid | upper') || child.name.startsWith('Eyelid | lash')) {
+          child.scale.y = Number(child.userData['baseScaleY'] || 1) * (1 + blink * 0.65);
+          child.position.y = -blink * 0.042;
         }
         if (child.name.startsWith('Eyelid | lower'))
-          child.scale.y = Number(child.userData['baseScaleY']) * Math.max(0.3, 1 - blink * 0.55);
+          child.scale.y = Number(child.userData['baseScaleY'] || 1) * Math.max(0.35, 1 - blink * 0.5);
       });
     }
     if (!(node instanceof Mesh)) return;
     if (node.name === 'Mouth | oral cavity') {
       const smile = (expression.smile + expression.mouthSmileLeft + expression.mouthSmileRight) / 3;
+      node.visible = mouthOpen > 0.05;
       node.scale.y =
-        (Number(node.userData['baseScaleY']) || 0.006) * (1 + mouthOpen * 8 + smile * 1.5);
+        (Number(node.userData['baseScaleY']) || 0.004) * (1 + mouthOpen * 8 + smile * 1.2);
       node.scale.x =
-        1 -
-        expression.mouthPucker * 0.5 -
-        expression.mouthFunnel * 0.35 +
-        expression.mouthStretch * 0.35;
+        (Number(node.userData['baseScaleX']) || 0.038) *
+        (1 -
+          expression.mouthPucker * 0.5 -
+          expression.mouthFunnel * 0.35 +
+          expression.mouthStretch * 0.35);
     } else if (node.name === 'Mouth | upper teeth') {
-      node.scale.y = (Number(node.userData['baseScaleY']) || 0.006) * (1 + mouthOpen * 4);
+      node.visible = mouthOpen > 0.08;
+      node.scale.y = (Number(node.userData['baseScaleY']) || 0.0022) * (1 + mouthOpen * 4);
     } else if (node.name === 'Mouth | tongue') {
-      node.scale.y = (Number(node.userData['baseScaleY']) || 0.005) * (1 + mouthOpen * 2.5);
+      node.visible = mouthOpen > 0.12;
+      node.scale.y = (Number(node.userData['baseScaleY']) || 0.004) * (1 + mouthOpen * 2.5);
     } else if (node.name.startsWith('Mouth | corner')) {
       const side = Number(node.userData['side']);
       const channel = side < 0 ? expression.mouthSmileLeft : expression.mouthSmileRight;

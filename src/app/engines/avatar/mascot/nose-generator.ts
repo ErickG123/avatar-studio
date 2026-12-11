@@ -1,8 +1,9 @@
 import { Vector3 } from 'three';
 import type { Group } from 'three';
 import type { FacialProportions } from '../facial-proportions.model';
+import { faceSurfaceZ } from '../face-geometry-generator';
 import type { MascotMaterials } from './mascot-materials';
-import { addCurve } from './mascot-geometry';
+import { addEllipsoid } from './mascot-geometry';
 
 export function buildNose(
   head: Group,
@@ -10,15 +11,14 @@ export function buildNose(
   proportions: FacialProportions,
 ): void {
   for (const side of [-1, 1]) {
-    addCurve(
+    const nostrilX = side * proportions.noseWidth * 0.26;
+    const yBase = -0.044 + proportions.noseHeight;
+    const zBase = faceSurfaceZ(proportions, nostrilX, yBase);
+    addEllipsoid(
       head,
-      `Nose | nostril crease ${side}`,
-      [
-        new Vector3(side * proportions.noseWidth * 0.12, -0.056 + proportions.noseHeight, 0.198),
-        new Vector3(side * proportions.noseWidth * 0.31, -0.06 + proportions.noseHeight, 0.194),
-        new Vector3(side * proportions.noseWidth * 0.48, -0.053 + proportions.noseHeight, 0.19),
-      ],
-      0.0018,
+      `Nose | nostril ${side}`,
+      new Vector3(nostrilX, yBase - 0.004, zBase - 0.032),
+      new Vector3(0.005, 0.0028, 0.0035),
       materials.skinShadow,
     );
   }

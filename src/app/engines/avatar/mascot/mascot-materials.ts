@@ -1,4 +1,6 @@
-import { CanvasTexture, MeshStandardMaterial } from 'three';
+import { CanvasTexture, MeshPhysicalMaterial, MeshStandardMaterial, RepeatWrapping } from 'three';
+import { ZECA_MATERIAL_PALETTE } from '../presets/zeca/zeca-materials.preset';
+import type { MascotMaterialPalette } from '../presets/zeca/zeca-materials.preset';
 
 function createProceduralIrisTexture(): CanvasTexture | undefined {
   if (typeof document === 'undefined') return undefined;
@@ -41,88 +43,137 @@ function createProceduralIrisTexture(): CanvasTexture | undefined {
   return texture;
 }
 
+function createProceduralHairBumpTexture(): CanvasTexture | undefined {
+  if (typeof document === 'undefined') return undefined;
+  if (typeof navigator !== 'undefined' && navigator.userAgent.includes('jsdom')) return undefined;
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 128;
+  let context: CanvasRenderingContext2D | null = null;
+  try {
+    context = canvas.getContext('2d');
+  } catch {
+    return undefined;
+  }
+  if (!context) return undefined;
+  context.fillStyle = '#808080';
+  context.fillRect(0, 0, 128, 128);
+  for (let x = 0; x < 128; x += 4) {
+    const shade = 105 + ((x * 19) % 46);
+    context.fillStyle = `rgb(${shade},${shade},${shade})`;
+    context.fillRect(x, 0, 2, 128);
+  }
+  const texture = new CanvasTexture(canvas);
+  texture.wrapS = RepeatWrapping;
+  texture.wrapT = RepeatWrapping;
+  texture.repeat.set(3, 1);
+  return texture;
+}
+
 export const MASCOT_COLORS = {
-  armor: '#f3f6fb',
-  armorShade: '#dce5f1',
-  blue: '#087de1',
-  brightBlue: '#2ba9ff',
-  deepBlue: '#06366f',
-  navy: '#10243b',
-  skin: '#edb99b',
-  skinShadow: '#d99678',
-  hair: '#482619',
-  hairLight: '#75402a',
-  hairHighlight: '#9b5b39',
-  eyeBlue: '#0785eb',
-  eyeDeep: '#064baf',
-  mouth: '#88473f',
+  armor: ZECA_MATERIAL_PALETTE.armor,
+  armorShade: ZECA_MATERIAL_PALETTE.armorShade,
+  blue: ZECA_MATERIAL_PALETTE.blue,
+  brightBlue: ZECA_MATERIAL_PALETTE.brightBlue,
+  deepBlue: ZECA_MATERIAL_PALETTE.deepBlue,
+  navy: ZECA_MATERIAL_PALETTE.navy,
+  skin: ZECA_MATERIAL_PALETTE.skin,
+  skinShadow: ZECA_MATERIAL_PALETTE.skinShadow,
+  hair: ZECA_MATERIAL_PALETTE.hair,
+  hairLight: ZECA_MATERIAL_PALETTE.hairLight,
+  hairHighlight: ZECA_MATERIAL_PALETTE.hairHighlight,
+  eyeBlue: ZECA_MATERIAL_PALETTE.eyeBlue,
+  eyeDeep: ZECA_MATERIAL_PALETTE.eyeDeep,
+  mouth: ZECA_MATERIAL_PALETTE.mouth,
 } as const;
 
-export function createMascotMaterials() {
+export function createMascotMaterials(palette: MascotMaterialPalette = ZECA_MATERIAL_PALETTE) {
+  const hairBump = createProceduralHairBumpTexture();
   return {
-    armor: new MeshStandardMaterial({
-      color: MASCOT_COLORS.armor,
-      metalness: 0.24,
-      roughness: 0.23,
+    armor: new MeshPhysicalMaterial({
+      color: palette.armor,
+      metalness: palette.armorMetalness,
+      roughness: palette.armorRoughness,
+      clearcoat: palette.armorClearcoat,
+      clearcoatRoughness: 0.22,
     }),
-    armorShade: new MeshStandardMaterial({
-      color: MASCOT_COLORS.armorShade,
-      metalness: 0.28,
-      roughness: 0.28,
+    armorShade: new MeshPhysicalMaterial({
+      color: palette.armorShade,
+      metalness: palette.armorMetalness + 0.04,
+      roughness: palette.armorRoughness + 0.05,
+      clearcoat: palette.armorClearcoat * 0.7,
+      clearcoatRoughness: 0.28,
     }),
-    blue: new MeshStandardMaterial({
-      color: MASCOT_COLORS.blue,
-      metalness: 0.48,
-      roughness: 0.2,
-      emissive: '#034987',
-      emissiveIntensity: 0.14,
+    blue: new MeshPhysicalMaterial({
+      color: palette.blue,
+      metalness: palette.blueMetalness,
+      roughness: palette.blueRoughness,
+      clearcoat: palette.blueClearcoat,
+      clearcoatRoughness: 0.16,
+      emissive: palette.deepBlue,
+      emissiveIntensity: palette.blueEmissiveIntensity,
     }),
-    brightBlue: new MeshStandardMaterial({
-      color: MASCOT_COLORS.brightBlue,
-      metalness: 0.38,
-      roughness: 0.18,
-      emissive: '#087de1',
-      emissiveIntensity: 0.28,
+    brightBlue: new MeshPhysicalMaterial({
+      color: palette.brightBlue,
+      metalness: palette.blueMetalness * 0.85,
+      roughness: palette.blueRoughness,
+      clearcoat: palette.blueClearcoat,
+      emissive: palette.blue,
+      emissiveIntensity: palette.blueEmissiveIntensity * 1.5,
     }),
-    deepBlue: new MeshStandardMaterial({
-      color: MASCOT_COLORS.deepBlue,
-      metalness: 0.52,
-      roughness: 0.24,
+    deepBlue: new MeshPhysicalMaterial({
+      color: palette.deepBlue,
+      metalness: palette.blueMetalness,
+      roughness: palette.blueRoughness + 0.04,
+      clearcoat: palette.blueClearcoat * 0.8,
     }),
-    navy: new MeshStandardMaterial({ color: MASCOT_COLORS.navy, metalness: 0.35, roughness: 0.3 }),
-    skin: new MeshStandardMaterial({ color: MASCOT_COLORS.skin, metalness: 0, roughness: 0.48 }),
-    skinShadow: new MeshStandardMaterial({
-      color: MASCOT_COLORS.skinShadow,
+    navy: new MeshStandardMaterial({ color: palette.navy, metalness: 0.28, roughness: 0.36 }),
+    skin: new MeshStandardMaterial({ color: palette.skin, metalness: 0, roughness: 0.52 }),
+    skinFace: new MeshStandardMaterial({
+      color: palette.skin,
       metalness: 0,
-      roughness: 0.55,
+      roughness: 0.52,
+      vertexColors: true,
     }),
-    hair: new MeshStandardMaterial({ color: MASCOT_COLORS.hair, metalness: 0.08, roughness: 0.29 }),
+    skinShadow: new MeshStandardMaterial({
+      color: palette.skinShadow,
+      metalness: 0,
+      roughness: 0.58,
+    }),
+    hair: new MeshStandardMaterial({
+      color: palette.hair,
+      metalness: palette.hairMetalness,
+      roughness: palette.hairRoughness,
+      ...(hairBump ? { bumpMap: hairBump, bumpScale: 0.0028 } : {}),
+    }),
     hairLight: new MeshStandardMaterial({
-      color: MASCOT_COLORS.hairLight,
-      metalness: 0.08,
-      roughness: 0.27,
+      color: palette.hairLight,
+      metalness: palette.hairMetalness,
+      roughness: Math.max(0.42, palette.hairRoughness - 0.04),
+      ...(hairBump ? { bumpMap: hairBump, bumpScale: 0.0025 } : {}),
     }),
     hairHighlight: new MeshStandardMaterial({
-      color: MASCOT_COLORS.hairHighlight,
-      metalness: 0.05,
-      roughness: 0.3,
+      color: palette.hairHighlight,
+      metalness: palette.hairMetalness,
+      roughness: Math.max(0.4, palette.hairRoughness - 0.06),
+      ...(hairBump ? { bumpMap: hairBump, bumpScale: 0.0022 } : {}),
     }),
-    eyeWhite: new MeshStandardMaterial({ color: '#ffffff', roughness: 0.18 }),
-    eyeBlue: createEyeBlueMaterial(),
-    eyeDeep: new MeshStandardMaterial({ color: MASCOT_COLORS.eyeDeep, roughness: 0.16 }),
-    mouth: new MeshStandardMaterial({ color: MASCOT_COLORS.mouth, roughness: 0.58 }),
+    eyeWhite: new MeshStandardMaterial({ color: '#ffffff', roughness: 0.16 }),
+    eyeBlue: createEyeBlueMaterial(palette),
+    eyeDeep: new MeshStandardMaterial({ color: palette.eyeDeep, roughness: 0.16 }),
+    mouth: new MeshStandardMaterial({ color: palette.mouth, roughness: 0.56 }),
   };
 }
 
-function createEyeBlueMaterial(): MeshStandardMaterial {
+function createEyeBlueMaterial(palette: MascotMaterialPalette): MeshStandardMaterial {
   const map = createProceduralIrisTexture();
   return new MeshStandardMaterial({
-    color: MASCOT_COLORS.eyeBlue,
+    color: palette.eyeBlue,
     ...(map ? { map } : {}),
-    metalness: 0.16,
+    metalness: 0.12,
     roughness: 0.18,
-    emissive: MASCOT_COLORS.eyeDeep,
-    emissiveIntensity: 0.12,
+    emissive: palette.eyeDeep,
+    emissiveIntensity: 0.1,
   });
 }
 

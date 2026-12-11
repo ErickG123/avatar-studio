@@ -1,4 +1,4 @@
-import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
+import { BufferGeometry, Color, Float32BufferAttribute, Vector3 } from 'three';
 import type { FacialProportions } from './facial-proportions.model';
 
 const clamp01 = (value: number): number => Math.max(0, Math.min(1, value));
@@ -24,77 +24,117 @@ export function validateFacialProportions(parameters: FacialProportions): readon
   return issues;
 }
 
-/** One continuous polar surface with smooth forehead, cheek, socket, nasal and chin relief. */
+/** One continuous polar surface with smooth forehead, temple, brow, cheek, socket, nasal and chin relief. */
 export function createFaceGeometry(parameters: FacialProportions): BufferGeometry {
   const issues = validateFacialProportions(parameters);
   if (issues.length) throw new RangeError(issues.join(' '));
-  const rows = 56;
-  const columns = 96;
+  const rows = 64;
+  const columns = 104;
   const positions: number[] = [];
+  const colors: number[] = [];
   const indices: number[] = [];
   const width = parameters.headWidth * 0.5;
   const height = parameters.headHeight * 0.5;
   const depth = parameters.headDepth * 0.5;
 
+  const baseColor = new Color('#ffffff');
+  const blushColor = new Color('#f7c9b8');
+  const shadowColor = new Color('#ebd0c2');
+  const scratch = new Color();
+
   for (let row = 0; row <= rows; row += 1) {
     const v = row / rows;
     const y = (v * 2 - 1) * height;
-    const verticalShape = Math.sqrt(Math.max(0.025, 1 - ((y + height * 0.02) / height) ** 2));
-    const jawTaper = clamp01((0.1 - y / height) * 0.54) * parameters.jawDefinition;
+    const verticalShape = Math.sqrt(Math.max(0.022, 1 - ((y + height * 0.015) / height) ** 2));
+    // Smooth youthful jaw & chin taper on the lower half
+    const lowerRatio = clamp01((0.12 - y / height) * 0.62);
+    const jawTaper = lowerRatio * lowerRatio * (3 - 2 * lowerRatio) * parameters.jawDefinition;
     const jawWidth = width * (1 - jawTaper * (1 - parameters.jawWidth / parameters.headWidth));
+    const chinPinch = clamp01((-0.55 - y / height) * 1.6);
+    const effectiveWidth = jawWidth * (1 - chinPinch * 0.16);
+
     for (let column = 0; column <= columns; column += 1) {
       const angle = (column / columns) * Math.PI * 2;
-      const frontWeight = Math.max(0, Math.sin(angle)) ** 8;
-      let x = Math.cos(angle) * jawWidth * verticalShape;
-      let z = Math.sin(angle) * depth * verticalShape;
+      const sinA = Math.sin(angle);
+      const frontWeight = Math.max(0, sinA) ** 5;
+      let x = Math.cos(angle) * effectiveWidth * verticalShape;
+      let z = sinA * depth * verticalShape;
       const absX = Math.abs(x);
-      const sockets = gaussian(absX, y, parameters.eyeSpacing * 0.5, 0.055, 0.053, 0.035);
+
+      // Soft temple sculpting so the upper head is not overly spherical
+      const temple = gaussian(absX, y, width * 0.82, 0.075, 0.042, 0.055);
+      x *= 1 - temple * 0.055;
+
+      // Subtle brow ridge above eye sockets
+      const browRidge = gaussian(absX, y, parameters.eyeSpacing * 0.5, 0.105, 0.048, 0.018);
+
+      // Recessed orbital sockets for natural eye integration
+      const sockets = gaussian(absX, y, parameters.eyeSpacing * 0.5, 0.052, 0.044, 0.032);
+
+      // Malar cheekbones & soft lower cheeks
       const cheeks = gaussian(
         absX,
         y,
-        parameters.headWidth * 0.27,
-        -0.03 + parameters.cheekboneHeight,
-        0.047,
-        0.052,
+        parameters.headWidth * 0.25,
+        -0.022 + parameters.cheekboneHeight,
+        0.046,
+        0.048,
       );
-      const noseBridge = gaussian(absX, y, 0, 0.005, parameters.noseWidth * 0.66, 0.082);
+      const lowerCheek = gaussian(absX, y, parameters.headWidth * 0.2, -0.085, 0.05, 0.045);
+
+      // Integrated nose: bridge, rounded tip, and subtle alae
+      const noseBridge = gaussian(absX, y, 0, 0.018, parameters.noseWidth * 0.52, 0.072);
       const noseTip = gaussian(
         absX,
         y,
         0,
-        -0.04 + parameters.noseHeight,
-        parameters.noseWidth * 0.75,
-        0.03,
+        -0.038 + parameters.noseHeight,
+        parameters.noseWidth * 0.65,
+        0.026,
       );
       const noseAlar = gaussian(
         absX,
         y,
-        parameters.noseWidth * 0.45,
-        -0.052,
-        parameters.noseWidth * 0.34,
-        0.017,
+        parameters.noseWidth * 0.42,
+        -0.048 + parameters.noseHeight,
+        parameters.noseWidth * 0.3,
+        0.016,
       );
-      const muzzle = gaussian(absX, y, 0, -0.102, 0.062, 0.04);
+
+      // Mouth mound, mentolabial crease, and tapered chin
+      const muzzle = gaussian(absX, y, 0, -0.1, 0.058, 0.034);
+      const chinCrease = gaussian(absX, y, 0, -0.148, 0.045, 0.014);
       const chin = gaussian(
         absX,
         y,
         0,
-        -height * 0.77 - parameters.chinLength * 0.18,
-        0.085,
-        0.035,
+        -height * 0.74 - parameters.chinLength * 0.16,
+        0.068,
+        0.034,
       );
+
       z +=
         frontWeight *
         (parameters.faceDepth *
-          (cheeks * parameters.cheekVolume * 12 +
-            noseBridge * 0.75 +
-            noseTip * 0.85 +
-            noseAlar * 0.38 +
-            muzzle * 0.25 +
-            chin * 0.14) -
+          (browRidge * 0.22 +
+            cheeks * parameters.cheekVolume * 11.5 +
+            lowerCheek * parameters.cheekVolume * 4.5 +
+            noseBridge * 0.85 +
+            noseTip * 1.05 +
+            noseAlar * 0.42 +
+            muzzle * 0.28 -
+            chinCrease * 0.16 +
+            chin * 0.24) -
           sockets * parameters.eyeSocketDepth);
-      if (Math.abs(y) > height * 0.45) x *= 1 - parameters.foreheadHeight * 0.1;
+
+      if (Math.abs(y) > height * 0.48) x *= 1 - parameters.foreheadHeight * 0.08;
       positions.push(x, y, z);
+
+      // Subtle natural skin tinting (rosier cheeks/nose tip, softer socket/under-chin shadow)
+      const blushAmount = clamp01((cheeks * 0.65 + noseTip * 0.45) * frontWeight);
+      const shadeAmount = clamp01((sockets * 0.55 + chinCrease * 0.45) * frontWeight);
+      scratch.copy(baseColor).lerp(blushColor, blushAmount * 0.55).lerp(shadowColor, shadeAmount * 0.4);
+      colors.push(scratch.r, scratch.g, scratch.b);
     }
   }
   for (let row = 0; row < rows; row += 1) {
@@ -106,6 +146,7 @@ export function createFaceGeometry(parameters: FacialProportions): BufferGeometr
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new Float32BufferAttribute(colors, 3));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   geometry.computeBoundingSphere();
@@ -116,20 +157,20 @@ export function faceSurfaceZ(parameters: FacialProportions, x: number, y: number
   const width = parameters.headWidth * 0.5;
   const height = parameters.headHeight * 0.5;
   const depth = parameters.headDepth * 0.5;
-  const elliptical = Math.max(0.02, 1 - (x / width) ** 2 - ((y + height * 0.02) / height) ** 2);
-  const socket = gaussian(Math.abs(x), y, parameters.eyeSpacing * 0.5, 0.055, 0.053, 0.035);
-  const bridge = gaussian(Math.abs(x), y, 0, 0.005, parameters.noseWidth * 0.66, 0.082);
+  const elliptical = Math.max(0.02, 1 - (x / width) ** 2 - ((y + height * 0.015) / height) ** 2);
+  const socket = gaussian(Math.abs(x), y, parameters.eyeSpacing * 0.5, 0.052, 0.044, 0.032);
+  const bridge = gaussian(Math.abs(x), y, 0, 0.018, parameters.noseWidth * 0.52, 0.072);
   const tip = gaussian(
     Math.abs(x),
     y,
     0,
-    -0.04 + parameters.noseHeight,
-    parameters.noseWidth * 0.75,
-    0.03,
+    -0.038 + parameters.noseHeight,
+    parameters.noseWidth * 0.65,
+    0.026,
   );
   return (
     Math.sqrt(elliptical) * depth +
-    parameters.faceDepth * (bridge * 0.75 + tip * 0.85) -
+    parameters.faceDepth * (bridge * 0.85 + tip * 1.05) -
     socket * parameters.eyeSocketDepth
   );
 }

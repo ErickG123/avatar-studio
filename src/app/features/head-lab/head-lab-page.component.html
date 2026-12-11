@@ -10,6 +10,22 @@
         </button>
       }
       <label
+        >{{ 'headLab.presetLabel' | transloco }}
+        <select [value]="activePreset()" (change)="setPreset($event)">
+          <option value="zeca">{{ 'headLab.presetZeca' | transloco }}</option>
+          <option value="zecaV1">{{ 'headLab.presetZecaV1' | transloco }}</option>
+          <option value="legacy">{{ 'headLab.presetLegacy' | transloco }}</option>
+        </select>
+      </label>
+      <label
+        >{{ 'headLab.poseLabel' | transloco }}
+        <select [value]="activePose()" (change)="setValidationPose($event)">
+          @for (pose of validationPoses; track pose) {
+            <option [value]="pose">{{ 'headLab.poses.' + pose | transloco }}</option>
+          }
+        </select>
+      </label>
+      <label
         >{{ 'headLab.lighting' | transloco }}
         <select [value]="lighting()" (change)="setLighting($event)">
           @for (preset of lightPresets; track preset) {
@@ -18,8 +34,20 @@
         </select>
       </label>
     </div>
-    <div class="canvas-shell">
-      <canvas #canvas [attr.aria-label]="'headLab.preview' | transloco"></canvas>
+    <div class="stage-compare" [class.with-references]="ref1Url() || ref2Url()">
+      <div class="canvas-shell">
+        <canvas #canvas [attr.aria-label]="'headLab.preview' | transloco"></canvas>
+      </div>
+      @if (ref1Url() || ref2Url()) {
+        <aside class="reference-strip" [attr.aria-label]="'headLab.references' | transloco">
+          @if (ref1Url(); as url1) {
+            <img [src]="url1" alt="Reference 01" />
+          }
+          @if (ref2Url(); as url2) {
+            <img [src]="url2" alt="Reference 02" />
+          }
+        </aside>
+      }
     </div>
     @if (status() === 'unavailable') {
       <p role="status">{{ 'viewport.webglHelp' | transloco }}</p>
@@ -112,6 +140,17 @@
       >{{ 'headLab.import' | transloco
       }}<input type="file" accept="application/json,.json" (change)="importSettings($event)"
     /></label>
+    <label class="file-button"
+      >{{ 'headLab.loadRef1' | transloco
+      }}<input type="file" accept="image/*" (change)="loadLocalReference(1, $event)"
+    /></label>
+    <label class="file-button"
+      >{{ 'headLab.loadRef2' | transloco
+      }}<input type="file" accept="image/*" (change)="loadLocalReference(2, $event)"
+    /></label>
+    @if (ref1Url() || ref2Url()) {
+      <button type="button" (click)="clearReferences()">{{ 'headLab.clearRefs' | transloco }}</button>
+    }
   </section>
 
   <div class="control-grid">

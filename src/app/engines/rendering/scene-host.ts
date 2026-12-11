@@ -22,8 +22,11 @@ import {
   Quaternion,
   SphereGeometry,
   MeshBasicMaterial,
+  PMREMGenerator,
   type Object3D,
+  type WebGLRenderTarget,
 } from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createProceduralMascot } from '../avatar/procedural-mascot';
 import type { MascotParameters } from '../avatar/procedural-mascot.model';
 import { disposeProceduralMascot } from '../avatar/procedural-mascot';
@@ -42,6 +45,19 @@ import { sampleIdlePose } from '../avatar/idle-animation';
 import { LIGHTING_PRESETS } from './lighting-presets.model';
 import type { LightingPreset } from './lighting-presets.model';
 import { VertexNormalsHelper } from 'three/addons/helpers/VertexNormalsHelper.js';
+import { applyValidationPose } from '../avatar/validation-poses';
+import type { ValidationPoseId } from '../avatar/validation-poses.model';
+
+export type InspectionViewPreset =
+  | CameraPreset
+  | 'faceCloseUp'
+  | 'hairCloseUp'
+  | 'handsCloseUp'
+  | 'torsoCloseUp'
+  | 'fullBodyFront'
+  | 'fullBodySide'
+  | 'fullBodyThreeQuarter'
+  | 'fullBodyBack';
 
 export class SceneHost {
   readonly scene = new Scene();
@@ -63,6 +79,8 @@ export class SceneHost {
   private normalsHelpers: VertexNormalsHelper[] = [];
   private jointMarkers: Mesh[] = [];
   private wireframe = false;
+  private headOnly = false;
+  private envRenderTarget: WebGLRenderTarget | undefined;
   private readonly originalWireframes = new Map<MeshStandardMaterial, boolean>();
   private idleEnabled = false;
   private motionCaptureActive = false;
@@ -101,6 +119,13 @@ export class SceneHost {
       this.renderer.outputColorSpace = 'srgb';
       this.renderer.setClearColor(0x000000, transparentCanvas ? 0 : 1);
       this.renderer.toneMapping = ACESFilmicToneMapping;
+      const pmrem = new PMREMGenerator(this.renderer);
+      const roomEnv = new RoomEnvironment();
+      this.envRenderTarget = pmrem.fromScene(roomEnv, 0.04);
+      this.scene.environment = this.envRenderTarget.texture;
+      this.scene.environmentIntensity = 0.52;
+      roomEnv.dispose();
+      pmrem.dispose();
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = PCFShadowMap;
       this.setupScene();
@@ -119,7 +144,9 @@ export class SceneHost {
       this.onStatus('ready');
       this.scheduleFrame();
     } catch {
-      this.renderer?.dispose();
+      this.envRenderTarget?.dispose();
+    this.envRenderTarget = undefined;
+    this.renderer?.dispose();
       this.renderer = undefined;
       this.onStatus('unavailable');
     }
@@ -179,6 +206,7 @@ export class SceneHost {
   }
 
   setHeadOnly(enabled: boolean): void {
+    this.headOnly = enabled;
     const avatar = this.mascot;
     if (!avatar) return;
     for (const child of avatar.children) child.visible = !enabled || child.name === 'Head module';
@@ -193,21 +221,47 @@ export class SceneHost {
   }
 
   setHeadCameraView(preset: CameraPreset): void {
+    this.setInspectionView(preset);
+  }
+
+  setInspectionView(preset: InspectionViewPreset): void {
     const head = this.root.getObjectByName('Head module');
-    const target =
-      head instanceof Group ? head.getWorldPosition(new Vector3()) : new Vector3(0, 1.62, 0);
-    const directions: Record<CameraPreset, Vector3> = {
-      front: new Vector3(0, 0.02, 1),
-      side: new Vector3(1, 0.02, 0),
-      back: new Vector3(0, 0.02, -1),
-      threeQuarter: new Vector3(0.72, 0.15, 0.72),
+    const headPos =
+      head instanceof Group ? head.getWorldPosition(new Vector3()) : new Vector3(0, 1.64, 0);
+    const bodyCenter = new Vector3(0, 1.06, 0);
+    const handRight = this.root.getObjectByName('Bone | handRight');
+    const handPos =
+      handRight instanceof Group
+        ? handRight.getWorldPosition(new Vector3())
+        : new Vector3(0.35, 0.85, 0.05);
+
+    const viewMap: Record<InspectionViewPreset, { target: Vector3; dir: Vector3; dist: number }> = {
+      front: { target: headPos, dir: new Vector3(0, 0.02, 1), dist: 1.55 },
+      side: { target: headPos, dir: new Vector3(1, 0.02, 0), dist: 1.55 },
+      back: { target: headPos, dir: new Vector3(0, 0.02, -1), dist: 1.55 },
+      threeQuarter: { target: headPos, dir: new Vector3(0.72, 0.15, 0.72), dist: 1.55 },
+      faceCloseUp: { target: headPos.clone().add(new Vector3(0, 0.03, 0)), dir: new Vector3(0.18, 0.04, 1), dist: 0.78 },
+      hairCloseUp: { target: headPos.clone().add(new Vector3(0, 0.14, 0)), dir: new Vector3(0.55, 0.35, 0.85), dist: 0.84 },
+      handsCloseUp: { target: handPos, dir: new Vector3(0.4, 0.18, 0.9), dist: 0.68 },
+      fullBodyFront: { target: bodyCenter, dir: new Vector3(0, 0.04, 1), dist: 3.1 },
+      fullBodySide: { target: bodyCenter, dir: new Vector3(1, 0.04, 0), dist: 3.1 },
+      fullBodyThreeQuarter: { target: bodyCenter, dir: new Vector3(0.68, 0.12, 0.75), dist: 3.1 },
+      fullBodyBack: { target: bodyCenter, dir: new Vector3(0, 0.04, -1), dist: 3.1 },
+      torsoCloseUp: { target: new Vector3(0, 1.28, 0), dir: new Vector3(0.24, 0.06, 1), dist: 1.08 },
     };
-    this.controls?.target.copy(target);
-    this.camera.position.copy(target).addScaledVector(directions[preset].normalize(), 1.55);
+
+    const view = viewMap[preset];
+    this.controls?.target.copy(view.target);
+    this.camera.position.copy(view.target).addScaledVector(view.dir.normalize(), view.dist);
     this.camera.near = 0.01;
     this.camera.far = 100;
     this.camera.updateProjectionMatrix();
     this.controls?.update();
+  }
+
+  setValidationPose(poseId: ValidationPoseId): void {
+    if (!this.mascot) return;
+    applyValidationPose(this.mascot, poseId);
   }
 
   setHeadInspectionScene(): void {
@@ -228,16 +282,16 @@ export class SceneHost {
       if (object instanceof Mesh) object.userData['selectable'] = true;
     });
     this.root.add(this.mascot);
-    this.setHeadOnly(true);
-    this.setHeadCameraView('front');
+    this.setHeadOnly(this.headOnly);
     this.setHeadVisualization({ wireframe: this.wireframe, normals: false, joints: false });
   }
 
   setHeadVisualization(options: { wireframe: boolean; normals: boolean; joints: boolean }): void {
     const head = this.root.getObjectByName('Head module');
     if (!(head instanceof Group)) return;
+    const targetRoot = this.mascot ?? head;
     {
-      head.traverse((object) => {
+      targetRoot.traverse((object) => {
         if (!(object instanceof Mesh)) return;
         const materials = Array.isArray(object.material) ? object.material : [object.material];
         for (const material of materials) {
@@ -273,15 +327,23 @@ export class SceneHost {
       });
     }
     if (options.joints) {
+      const jointObjects: Object3D[] = [];
       for (const name of ['Neck | visible skin transition', 'Eye group -1', 'Eye group 1']) {
         const object = head.getObjectByName(name);
-        if (!object) continue;
+        if (object) jointObjects.push(object);
+      }
+      if (!this.headOnly && this.mascot) {
+        this.mascot.traverse((node) => {
+          if (node instanceof Group && node.name.startsWith('Bone | ')) jointObjects.push(node);
+        });
+      }
+      for (const object of jointObjects) {
         const marker = new Mesh(
           new SphereGeometry(0.012, 10, 8),
           new MeshBasicMaterial({ color: '#ffcc43', wireframe: true }),
         );
         marker.position.copy(object.getWorldPosition(new Vector3()));
-        marker.name = `Head Lab joint | ${name}`;
+        marker.name = `Head Lab joint | ${object.name}`;
         this.jointMarkers.push(marker);
         this.scene.add(marker);
       }
@@ -390,6 +452,8 @@ export class SceneHost {
         materials.forEach((material) => material.dispose());
       }
     });
+    this.envRenderTarget?.dispose();
+    this.envRenderTarget = undefined;
     this.renderer?.dispose();
     this.onStatus('disposed');
   }

@@ -3,15 +3,20 @@ import type { ElementRef, OnDestroy } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { SceneHost } from '../../engines/rendering/scene-host';
+import type { InspectionViewPreset } from '../../engines/rendering/scene-host';
 import type {
   RendererMetrics,
   RendererStatus,
-  CameraPreset,
 } from '../../engines/rendering/rendering.model';
 import { LIGHTING_PRESETS } from '../../engines/rendering/lighting-presets.model';
 import type { LightingPreset } from '../../engines/rendering/lighting-presets.model';
-import { DEFAULT_MASCOT_PARAMETERS } from '../../engines/avatar/procedural-mascot.model';
+import {
+  DEFAULT_MASCOT_PARAMETERS,
+  LEGACY_MASCOT_PARAMETERS,
+} from '../../engines/avatar/procedural-mascot.model';
+import { ZECA_V1_MASCOT_PRESET } from '../../engines/avatar/presets/zeca/zeca-avatar.preset';
 import type { MascotParameters } from '../../engines/avatar/procedural-mascot.model';
+import type { ValidationPoseId } from '../../engines/avatar/validation-poses.model';
 import type { FacialProportions } from '../../engines/avatar/facial-proportions.model';
 import type { FacialChannel, FacialWeights } from '../../engines/avatar/facial-expression.model';
 import type { QuaternionValue } from '../../engines/avatar/avatar.model';
@@ -42,17 +47,41 @@ export class HeadLabPageComponent implements OnDestroy {
   readonly showBrows = signal(true);
   readonly showNose = signal(true);
   readonly showMouth = signal(true);
+  readonly activePreset = signal<'zeca' | 'zecaV1' | 'legacy'>('zeca');
+  readonly activePose = signal<ValidationPoseId>('neutral');
+  readonly ref1Url = signal<string | null>(null);
+  readonly ref2Url = signal<string | null>(null);
   readonly metrics = signal<RendererMetrics>({
     fps: 0,
     frameTimeMs: 0,
     drawCalls: 0,
     triangles: 0,
   });
-  readonly views: readonly { key: CameraPreset; label: string }[] = [
+  readonly views: readonly { key: InspectionViewPreset; label: string }[] = [
     { key: 'front', label: 'front' },
     { key: 'side', label: 'side' },
     { key: 'threeQuarter', label: 'threeQuarter' },
     { key: 'back', label: 'back' },
+    { key: 'faceCloseUp', label: 'faceCloseUp' },
+    { key: 'torsoCloseUp', label: 'torsoCloseUp' },
+    { key: 'hairCloseUp', label: 'hairCloseUp' },
+    { key: 'handsCloseUp', label: 'handsCloseUp' },
+    { key: 'fullBodyFront', label: 'fullBodyFront' },
+    { key: 'fullBodyThreeQuarter', label: 'fullBodyThreeQuarter' },
+  ];
+  readonly validationPoses: readonly ValidationPoseId[] = [
+    'neutral',
+    'aPose',
+    'tPose',
+    'crossedArms',
+    'handNearChin',
+    'wave',
+    'pointing',
+    'presentation',
+    'smile',
+    'armsUp',
+    'closedFists',
+    'openHands',
   ];
   readonly headControls: readonly {
     key: keyof FacialProportions;
@@ -121,8 +150,68 @@ export class HeadLabPageComponent implements OnDestroy {
     });
   }
 
-  setView(view: CameraPreset): void {
-    this.host?.setHeadCameraView(view);
+  setView(view: InspectionViewPreset): void {
+    if (
+      view === 'handsCloseUp' ||
+      view === 'torsoCloseUp' ||
+      view === 'fullBodyFront' ||
+      view === 'fullBodyThreeQuarter'
+    ) {
+      if (!this.bodyVisible()) this.setBodyVisible(true);
+    }
+    this.host?.setInspectionView(view);
+  }
+
+  setPreset(event: Event): void {
+    const target = event.target;
+    if (!(target instanceof HTMLSelectElement)) return;
+    const val = target.value;
+    const preset = val === 'legacy' ? 'legacy' : val === 'zecaV1' ? 'zecaV1' : 'zeca';
+    this.activePreset.set(preset);
+    this.updateAvatar(
+      preset === 'legacy'
+        ? LEGACY_MASCOT_PARAMETERS
+        : preset === 'zecaV1'
+          ? ZECA_V1_MASCOT_PRESET
+          : DEFAULT_MASCOT_PARAMETERS,
+    );
+  }
+
+  setValidationPose(event: Event): void {
+    const target = event.target;
+    if (!(target instanceof HTMLSelectElement)) return;
+    const poseId = target.value as ValidationPoseId;
+    if (!this.validationPoses.includes(poseId)) return;
+    this.activePose.set(poseId);
+    if (poseId !== 'neutral' && poseId !== 'smile' && !this.bodyVisible()) {
+      this.setBodyVisible(true);
+    }
+    this.host?.setValidationPose(poseId);
+  }
+
+  loadLocalReference(slot: 1 | 2, event: Event): void {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement) || !target.files?.[0]) return;
+    const url = URL.createObjectURL(target.files[0]);
+    if (slot === 1) {
+      const prev = this.ref1Url();
+      if (prev) URL.revokeObjectURL(prev);
+      this.ref1Url.set(url);
+    } else {
+      const prev = this.ref2Url();
+      if (prev) URL.revokeObjectURL(prev);
+      this.ref2Url.set(url);
+    }
+    target.value = '';
+  }
+
+  clearReferences(): void {
+    const prev1 = this.ref1Url();
+    const prev2 = this.ref2Url();
+    if (prev1) URL.revokeObjectURL(prev1);
+    if (prev2) URL.revokeObjectURL(prev2);
+    this.ref1Url.set(null);
+    this.ref2Url.set(null);
   }
 
   setHeadControl(key: keyof FacialProportions, event: Event): void {
@@ -284,6 +373,7 @@ export class HeadLabPageComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.clearReferences();
     this.host?.dispose();
   }
 

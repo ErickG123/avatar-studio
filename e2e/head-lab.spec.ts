@@ -16,12 +16,12 @@ test('head lab renders inspection views, facial controls and a procedural settin
     ['Três quartos', 'AF-AUX-04-head-three-quarter.png'],
     ['Traseira', 'AF-AUX-04-head-back.png'],
   ]) {
-    await page.getByRole('button', { name: label }).click();
+    await page.getByRole('button', { name: label, exact: true }).click();
     await page.waitForTimeout(250);
     await page.screenshot({ path: `docs/reports/screenshots/${name}`, fullPage: true });
   }
 
-  await page.getByRole('button', { name: 'Frontal' }).click();
+  await page.getByRole('button', { name: 'Frontal', exact: true }).click();
   await page.getByRole('slider', { name: 'Sorriso', exact: true }).fill('1');
   await page.waitForTimeout(200);
   await page.screenshot({

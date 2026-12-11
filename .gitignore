@@ -50,4 +50,5 @@ test-results/
 .env*
 !.env.example
 referencias/mascote-original.png
+referencias/zeca/
 /public/assets/vision/

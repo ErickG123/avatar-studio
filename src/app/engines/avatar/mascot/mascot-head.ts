@@ -16,20 +16,21 @@ export function buildMascotHead(
   hairVolume: number,
   proportions: FacialProportions = DEFAULT_FACIAL_PROPORTIONS,
   hair: HairParameters = { ...DEFAULT_HAIR_PARAMETERS, hairVolume },
+  headY: number = 1.64,
 ): Group {
   const head = new Group();
   head.name = 'Head module';
-  head.position.set(0, 1.59, 0);
+  head.position.set(0, headY, 0);
   head.scale.setScalar(scale);
   head.userData['headPivot'] = 'center';
   addEllipsoid(
     head,
     'Neck | visible skin transition',
-    new Vector3(0, -0.18, -0.015),
-    new Vector3(0.075, 0.11, 0.078),
+    new Vector3(0, -0.175, -0.012),
+    new Vector3(0.068, 0.115, 0.072),
     materials.skin,
   );
-  const face = new Mesh(createFaceGeometry(proportions), materials.skin);
+  const face = new Mesh(createFaceGeometry(proportions), materials.skinFace);
   face.name = 'Face | parametric continuous cranium';
   face.position.y = 0.055;
   face.castShadow = true;

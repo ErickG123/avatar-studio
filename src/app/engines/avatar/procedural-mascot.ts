@@ -58,15 +58,43 @@ export function createProceduralMascot(parameters: Partial<MascotParameters> = {
   root.userData['seed'] = config.seed;
   root.userData['source'] = 'procedural';
   root.userData['design'] = 'Friendly futuristic assistant';
-  const materials = createMascotMaterials();
+  const materials = createMascotMaterials(config.materials);
   const random = Math.abs(Math.sin(config.seed * 12.9898) * 43758.5453) % 1;
   materials.blue.color.offsetHSL((random - 0.5) * 0.012, 0, (random - 0.5) * 0.035);
   root.scale.setScalar(config.heightMeters / 1.82);
 
   materials.hair.color.set(config.hair.hairColor);
   materials.hairHighlight.color.set(config.hair.hairHighlightColor);
-  buildMascotTorso(root, materials, config.shoulderWidthMeters, config.chestCenter);
-  buildMascotLimbs(root, config.shoulderWidthMeters, materials);
+  const legLengthScale = config.body?.legLengthScale ?? 1.11;
+  const torsoLengthScale = config.body?.torsoLengthScale ?? 1.04;
+  const handScale = config.body?.handScale ?? 1.08;
+  const jointExposure = config.body?.jointExposure ?? 0.76;
+  const useLoft = (config.armor?.armorProfile ?? 'anatomicalLoft') === 'anatomicalLoft';
+
+  buildMascotTorso(
+    root,
+    materials,
+    config.shoulderWidthMeters,
+    config.chestCenter,
+    config.armor,
+    config.body?.waistWidthRatio,
+    legLengthScale,
+    torsoLengthScale,
+  );
+  buildMascotLimbs(
+    root,
+    config.shoulderWidthMeters,
+    materials,
+    config.body?.limbSlenderness,
+    {
+      legLengthScale,
+      torsoLengthScale,
+      handScale,
+      jointExposure,
+      useLoft,
+    },
+  );
+  const headY = useLoft ? 0.845 * legLengthScale + 0.815 * torsoLengthScale : 1.64;
   buildMascotHead(
     root,
     materials,
@@ -75,6 +103,7 @@ export function createProceduralMascot(parameters: Partial<MascotParameters> = {
     config.hairVolume,
     config.facialProportions,
     config.hair,
+    headY,
   );
   return root;
 }
