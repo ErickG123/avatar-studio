@@ -24,6 +24,12 @@
     "test:assets": "node --test scripts/assets.test.mjs",
     "test:e2e": "playwright test",
     "check:governance": "node scripts/check-governance.mjs",
+    "avatar:setup": "node tools/avatar-pipeline/scripts/run-pipeline.mjs setup",
+    "avatar:assets": "node tools/avatar-pipeline/bootstrap/fetch-assets.mjs",
+    "avatar:build:zeca": "node tools/avatar-pipeline/scripts/run-pipeline.mjs build",
+    "avatar:render:zeca": "node tools/avatar-pipeline/scripts/run-pipeline.mjs render",
+    "avatar:export:zeca": "node tools/avatar-pipeline/scripts/run-pipeline.mjs export",
+    "avatar:validate:zeca": "node tools/avatar-pipeline/scripts/run-pipeline.mjs validate",
     "prepare": "husky"
   },
   "dependencies": {

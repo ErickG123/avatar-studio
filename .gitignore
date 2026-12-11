@@ -52,3 +52,6 @@ test-results/
 referencias/mascote-original.png
 referencias/zeca/
 /public/assets/vision/
+/.tools/
+/assets-source/base-meshes/*.zip
+/assets-source/base-meshes/human-base-meshes/

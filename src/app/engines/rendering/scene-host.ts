@@ -28,6 +28,7 @@ import {
   type WebGLRenderTarget,
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { applyFacialPoseToZecaV3, loadZecaV3Mascot } from '../avatar/zeca-v3-loader';
 import { createProceduralMascot } from '../avatar/procedural-mascot';
 import type { MascotParameters } from '../avatar/procedural-mascot.model';
 import { disposeProceduralMascot } from '../avatar/procedural-mascot';
@@ -196,6 +197,16 @@ export class SceneHost {
     };
     const head = this.root.getObjectByName('Head module');
     if (head instanceof Group) applyFacialPose(head, weights, lookAt, headRotation);
+    if (this.mascot?.userData['avatarVersion'] === 'zeca-v3') {
+      applyFacialPoseToZecaV3(this.mascot, {
+        blinkLeft: weights.blinkLeft,
+        blinkRight: weights.blinkRight,
+        jawOpen: weights.jawOpen,
+        mouthSmileLeft: weights.mouthSmileLeft,
+        mouthSmileRight: weights.mouthSmileRight,
+        browInnerUp: weights.browUp,
+      });
+    }
   }
 
   setCapturePriority(head: boolean, face: boolean): void {
@@ -212,6 +223,16 @@ export class SceneHost {
       rotation: { ...motion.headRotation },
     };
     if (!this.mascot) return { updatedBones: 0, invalidRotations: 0 };
+    if (this.mascot.userData['avatarVersion'] === 'zeca-v3') {
+      applyFacialPoseToZecaV3(this.mascot, {
+        blinkLeft: motion.facialWeights.blinkLeft,
+        blinkRight: motion.facialWeights.blinkRight,
+        jawOpen: motion.facialWeights.jawOpen,
+        mouthSmileLeft: motion.facialWeights.mouthSmileLeft,
+        mouthSmileRight: motion.facialWeights.mouthSmileRight,
+        browInnerUp: motion.facialWeights.browUp,
+      });
+    }
     return applyFusedMotionToMascot(this.mascot, motion);
   }
 
@@ -317,6 +338,21 @@ export class SceneHost {
     });
     this.root.add(this.mascot);
     this.setHeadOnly(this.headOnly);
+    this.setHeadVisualization({ wireframe: this.wireframe, normals: false, joints: false });
+  }
+
+  async loadZecaV3(assetUrl?: string): Promise<void> {
+    const next = await loadZecaV3Mascot(assetUrl);
+    if (this.disposed) {
+      disposeProceduralMascot(next);
+      return;
+    }
+    if (this.mascot) {
+      this.root.remove(this.mascot);
+      disposeProceduralMascot(this.mascot);
+    }
+    this.mascot = next;
+    this.root.add(this.mascot);
     this.setHeadVisualization({ wireframe: this.wireframe, normals: false, joints: false });
   }
 

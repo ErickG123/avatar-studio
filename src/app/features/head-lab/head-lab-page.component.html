@@ -12,6 +12,7 @@
       <label
         >{{ 'headLab.presetLabel' | transloco }}
         <select [value]="activePreset()" (change)="setPreset($event)">
+          <option value="zecaV3">{{ 'headLab.presetZecaV3' | transloco }}</option>
           <option value="zeca">{{ 'headLab.presetZeca' | transloco }}</option>
           <option value="zecaV1">{{ 'headLab.presetZecaV1' | transloco }}</option>
           <option value="legacy">{{ 'headLab.presetLegacy' | transloco }}</option>

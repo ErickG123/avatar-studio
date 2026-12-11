@@ -47,7 +47,7 @@ export class HeadLabPageComponent implements OnDestroy {
   readonly showBrows = signal(true);
   readonly showNose = signal(true);
   readonly showMouth = signal(true);
-  readonly activePreset = signal<'zeca' | 'zecaV1' | 'legacy'>('zeca');
+  readonly activePreset = signal<'zecaV3' | 'zeca' | 'zecaV1' | 'legacy'>('zeca');
   readonly activePose = signal<ValidationPoseId>('neutral');
   readonly ref1Url = signal<string | null>(null);
   readonly ref2Url = signal<string | null>(null);
@@ -166,6 +166,12 @@ export class HeadLabPageComponent implements OnDestroy {
     const target = event.target;
     if (!(target instanceof HTMLSelectElement)) return;
     const val = target.value;
+    if (val === 'zecaV3') {
+      this.activePreset.set('zecaV3');
+      if (!this.bodyVisible()) this.bodyVisible.set(true);
+      void this.host?.loadZecaV3();
+      return;
+    }
     const preset = val === 'legacy' ? 'legacy' : val === 'zecaV1' ? 'zecaV1' : 'zeca';
     this.activePreset.set(preset);
     this.updateAvatar(

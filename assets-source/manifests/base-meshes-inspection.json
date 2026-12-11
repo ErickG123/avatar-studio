@@ -1,0 +1,5710 @@
+[
+  {
+    "name": "Eye - Realistic",
+    "verts": 946,
+    "polys": 944,
+    "dims": [
+      0.0337,
+      0.0337,
+      0.0337
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "Eye - Stylized",
+    "verts": 802,
+    "polys": 832,
+    "dims": [
+      0.0768,
+      0.0733,
+      0.0768
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "Foot - Realistic",
+    "verts": 1497,
+    "polys": 1481,
+    "dims": [
+      0.0914,
+      0.2363,
+      0.1785
+    ],
+    "modifiers": [
+      "MULTIRES"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "Foot - Stylized ",
+    "verts": 786,
+    "polys": 798,
+    "dims": [
+      0.1,
+      0.237,
+      0.1084
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_lower_female_primitive_stylized.L",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.2453,
+      0.0634,
+      0.0671
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_lower_female_primitive_stylized.R",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.2453,
+      0.0634,
+      0.0671
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_lower_male_primitive_realistic.L",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.2863,
+      0.0937,
+      0.0924
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_lower_male_primitive_realistic.R",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.2863,
+      0.0937,
+      0.0924
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_lower_male_primitive_stylized.L",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.2821,
+      0.0871,
+      0.1068
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_lower_male_primitive_stylized.R",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.2821,
+      0.0871,
+      0.1068
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_lower_primitive_female_realistic.L",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.2767,
+      0.0623,
+      0.0756
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_lower_primitive_female_realistic.R",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.2767,
+      0.0623,
+      0.0756
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_upper_female_primitive_stylized.L",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.2119,
+      0.0761,
+      0.1907
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_upper_female_primitive_stylized.R",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.2119,
+      0.0761,
+      0.1907
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_upper_male_primitive_realistic.L",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.2724,
+      0.1076,
+      0.1037
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_upper_male_primitive_realistic.R",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.2724,
+      0.1076,
+      0.1037
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_upper_male_primitive_stylized.L",
+    "verts": 34,
+    "polys": 32,
+    "dims": [
+      0.2593,
+      0.1161,
+      0.0943
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_upper_male_primitive_stylized.R",
+    "verts": 34,
+    "polys": 32,
+    "dims": [
+      0.2593,
+      0.1161,
+      0.0943
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_upper_primitive_female_realistic.L",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.2724,
+      0.0823,
+      0.0735
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-arm_upper_primitive_female_realistic.R",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.2724,
+      0.0823,
+      0.0735
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-belly_female_primitive_stylized",
+    "verts": 182,
+    "polys": 180,
+    "dims": [
+      0.2017,
+      0.1554,
+      0.2442
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-belly_male_primitive_realistic",
+    "verts": 182,
+    "polys": 180,
+    "dims": [
+      0.3039,
+      0.2099,
+      0.2963
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-belly_male_primitive_stylized",
+    "verts": 78,
+    "polys": 76,
+    "dims": [
+      0.233,
+      0.1918,
+      0.2299
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-belly_primitive_female_realistic",
+    "verts": 182,
+    "polys": 180,
+    "dims": [
+      0.2483,
+      0.1867,
+      0.2906
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-body_female_realistic",
+    "verts": 10582,
+    "polys": 10590,
+    "dims": [
+      0.8423,
+      0.2845,
+      1.6395
+    ],
+    "modifiers": [
+      "MULTIRES"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-body_female_realistic.eye.L",
+    "verts": 546,
+    "polys": 544,
+    "dims": [
+      0.024,
+      0.0239,
+      0.024
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-body_female_realistic.eye.R",
+    "verts": 546,
+    "polys": 544,
+    "dims": [
+      0.024,
+      0.0239,
+      0.024
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-body_female_stylized",
+    "verts": 12502,
+    "polys": 12500,
+    "dims": [
+      0.7209,
+      0.2732,
+      1.6169
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-body_female_stylized.eye.L",
+    "verts": 802,
+    "polys": 832,
+    "dims": [
+      0.0767,
+      0.0737,
+      0.0767
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-body_female_stylized.eye.R",
+    "verts": 802,
+    "polys": 832,
+    "dims": [
+      0.0767,
+      0.0737,
+      0.0767
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-body_male_realistic.eye.L",
+    "verts": 546,
+    "polys": 544,
+    "dims": [
+      0.024,
+      0.024,
+      0.0239
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-body_male_realistic.eye.R",
+    "verts": 546,
+    "polys": 544,
+    "dims": [
+      0.024,
+      0.024,
+      0.0239
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-body_male_stylized",
+    "verts": 12502,
+    "polys": 12500,
+    "dims": [
+      0.8793,
+      0.3084,
+      1.798
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-body_male_stylized.eye.L",
+    "verts": 802,
+    "polys": 832,
+    "dims": [
+      0.0765,
+      0.0742,
+      0.0768
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-body_male_stylized.eye.R",
+    "verts": 802,
+    "polys": 832,
+    "dims": [
+      0.0765,
+      0.0742,
+      0.0768
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-breast_female_primitive_stylized.L",
+    "verts": 52,
+    "polys": 50,
+    "dims": [
+      0.09,
+      0.0876,
+      0.1319
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-breast_female_primitive_stylized.R",
+    "verts": 52,
+    "polys": 50,
+    "dims": [
+      0.09,
+      0.0876,
+      0.1319
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-breasts_primitive_female_realistic",
+    "verts": 104,
+    "polys": 100,
+    "dims": [
+      0.2668,
+      0.1164,
+      0.1669
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-chest_female_primitive_stylized",
+    "verts": 194,
+    "polys": 192,
+    "dims": [
+      0.2212,
+      0.1822,
+      0.2469
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-chest_male_primitive_realistic",
+    "verts": 194,
+    "polys": 192,
+    "dims": [
+      0.3973,
+      0.2516,
+      0.3474
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-chest_male_primitive_stylized",
+    "verts": 194,
+    "polys": 192,
+    "dims": [
+      0.3528,
+      0.2411,
+      0.3543
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-chest_primitive_female_realistic",
+    "verts": 194,
+    "polys": 192,
+    "dims": [
+      0.2899,
+      0.2132,
+      0.3289
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-ear_female_primitive_stylized.L",
+    "verts": 96,
+    "polys": 94,
+    "dims": [
+      0.0468,
+      0.0495,
+      0.072
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-ear_female_primitive_stylized.R",
+    "verts": 96,
+    "polys": 94,
+    "dims": [
+      0.0468,
+      0.0495,
+      0.072
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-ear_male_primitive_realistic.L",
+    "verts": 96,
+    "polys": 94,
+    "dims": [
+      0.028,
+      0.038,
+      0.0573
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-ear_male_primitive_realistic.R",
+    "verts": 96,
+    "polys": 94,
+    "dims": [
+      0.028,
+      0.038,
+      0.0573
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-ear_male_primitive_stylized.L",
+    "verts": 96,
+    "polys": 94,
+    "dims": [
+      0.0472,
+      0.0541,
+      0.0801
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-ear_male_primitive_stylized.R",
+    "verts": 96,
+    "polys": 94,
+    "dims": [
+      0.0472,
+      0.0541,
+      0.0801
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-ear_primitve.L",
+    "verts": 96,
+    "polys": 94,
+    "dims": [
+      0.0319,
+      0.0364,
+      0.0566
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-ear_primitve.R",
+    "verts": 96,
+    "polys": 94,
+    "dims": [
+      0.0319,
+      0.0364,
+      0.0566
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-ear_primitve_female_realistic.L",
+    "verts": 96,
+    "polys": 94,
+    "dims": [
+      0.028,
+      0.038,
+      0.0573
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-ear_primitve_female_realistic.R",
+    "verts": 96,
+    "polys": 94,
+    "dims": [
+      0.028,
+      0.038,
+      0.0573
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eye_female_primitive_stylized.L",
+    "verts": 162,
+    "polys": 176,
+    "dims": [
+      0.0681,
+      0.0687,
+      0.0681
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eye_female_primitive_stylized.R",
+    "verts": 162,
+    "polys": 176,
+    "dims": [
+      0.0681,
+      0.0687,
+      0.0681
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eye_male_primitive_realistic.L",
+    "verts": 162,
+    "polys": 176,
+    "dims": [
+      0.0367,
+      0.0371,
+      0.0367
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eye_male_primitive_realistic.R",
+    "verts": 162,
+    "polys": 176,
+    "dims": [
+      0.0367,
+      0.0371,
+      0.0367
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eye_male_primitive_stylized.L",
+    "verts": 162,
+    "polys": 176,
+    "dims": [
+      0.0681,
+      0.0687,
+      0.0681
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eye_male_primitive_stylized.R",
+    "verts": 162,
+    "polys": 176,
+    "dims": [
+      0.0681,
+      0.0687,
+      0.0681
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eye_primitve.L",
+    "verts": 162,
+    "polys": 176,
+    "dims": [
+      0.0367,
+      0.0371,
+      0.0367
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eye_primitve.R",
+    "verts": 162,
+    "polys": 176,
+    "dims": [
+      0.0367,
+      0.0371,
+      0.0367
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eye_primitve_female_realistic.L",
+    "verts": 162,
+    "polys": 176,
+    "dims": [
+      0.0367,
+      0.0371,
+      0.0367
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eye_primitve_female_realistic.R",
+    "verts": 162,
+    "polys": 176,
+    "dims": [
+      0.0367,
+      0.0371,
+      0.0367
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_lower_female_primitive_stylized.L",
+    "verts": 98,
+    "polys": 96,
+    "dims": [
+      0.0826,
+      0.0787,
+      0.0501
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_lower_female_primitive_stylized.R",
+    "verts": 98,
+    "polys": 96,
+    "dims": [
+      0.0826,
+      0.0787,
+      0.0501
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_lower_male_primitive_realistic.L",
+    "verts": 98,
+    "polys": 96,
+    "dims": [
+      0.0446,
+      0.0443,
+      0.0267
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_lower_male_primitive_realistic.R",
+    "verts": 98,
+    "polys": 96,
+    "dims": [
+      0.0446,
+      0.0443,
+      0.0267
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_lower_male_primitive_stylized.L",
+    "verts": 98,
+    "polys": 96,
+    "dims": [
+      0.0822,
+      0.0793,
+      0.0503
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_lower_male_primitive_stylized.R",
+    "verts": 98,
+    "polys": 96,
+    "dims": [
+      0.0822,
+      0.0793,
+      0.0503
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_lower_primitve.L",
+    "verts": 98,
+    "polys": 96,
+    "dims": [
+      0.0443,
+      0.0427,
+      0.0271
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_lower_primitve.R",
+    "verts": 98,
+    "polys": 96,
+    "dims": [
+      0.0443,
+      0.0427,
+      0.0271
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_lower_primitve_female_realistic.L",
+    "verts": 98,
+    "polys": 96,
+    "dims": [
+      0.0446,
+      0.0443,
+      0.0267
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_lower_primitve_female_realistic.R",
+    "verts": 98,
+    "polys": 96,
+    "dims": [
+      0.0446,
+      0.0443,
+      0.0267
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_upper_female_primitive_stylized.L",
+    "verts": 131,
+    "polys": 129,
+    "dims": [
+      0.0812,
+      0.0792,
+      0.075
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_upper_female_primitive_stylized.R",
+    "verts": 131,
+    "polys": 129,
+    "dims": [
+      0.0812,
+      0.0792,
+      0.075
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_upper_male_primitive_realistic.L",
+    "verts": 131,
+    "polys": 129,
+    "dims": [
+      0.0437,
+      0.0437,
+      0.0383
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_upper_male_primitive_realistic.R",
+    "verts": 131,
+    "polys": 129,
+    "dims": [
+      0.0437,
+      0.0437,
+      0.0383
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_upper_male_primitive_stylized.L",
+    "verts": 131,
+    "polys": 129,
+    "dims": [
+      0.0809,
+      0.0798,
+      0.0749
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_upper_male_primitive_stylized.R",
+    "verts": 131,
+    "polys": 129,
+    "dims": [
+      0.0809,
+      0.0798,
+      0.0749
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_upper_primitve.L",
+    "verts": 131,
+    "polys": 129,
+    "dims": [
+      0.0436,
+      0.043,
+      0.0404
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_upper_primitve.R",
+    "verts": 131,
+    "polys": 129,
+    "dims": [
+      0.0436,
+      0.043,
+      0.0404
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_upper_primitve_female_realistic.L",
+    "verts": 131,
+    "polys": 129,
+    "dims": [
+      0.0437,
+      0.0437,
+      0.0383
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-eyelid_upper_primitve_female_realistic.R",
+    "verts": 131,
+    "polys": 129,
+    "dims": [
+      0.0437,
+      0.0437,
+      0.0383
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_index_female_primitive_stylized.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0773,
+      0.0212,
+      0.0282
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_index_female_primitive_stylized.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0773,
+      0.0212,
+      0.0282
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_index_male_primitive_realistic.L",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.088,
+      0.0177,
+      0.0222
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_index_male_primitive_realistic.R",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.088,
+      0.0177,
+      0.0222
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_index_male_primitive_stylized.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1048,
+      0.0291,
+      0.032
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_index_male_primitive_stylized.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1048,
+      0.0291,
+      0.032
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_index_primitive_female_realistic.L",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0882,
+      0.0188,
+      0.0209
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_index_primitive_female_realistic.R",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0882,
+      0.0188,
+      0.0209
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_middle_female_primitive_stylized.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0821,
+      0.0205,
+      0.0298
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_middle_female_primitive_stylized.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0821,
+      0.0205,
+      0.0298
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_middle_male_primitive_realistic.L",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0908,
+      0.0182,
+      0.0275
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_middle_male_primitive_realistic.R",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0908,
+      0.0182,
+      0.0275
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_middle_male_primitive_stylized.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1113,
+      0.0292,
+      0.0317
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_middle_male_primitive_stylized.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1113,
+      0.0292,
+      0.0317
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_middle_primitive_female_realistic.L",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0917,
+      0.0182,
+      0.0239
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_middle_primitive_female_realistic.R",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0917,
+      0.0182,
+      0.0239
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_pinky_female_primitive_stylized.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0657,
+      0.017,
+      0.0233
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_pinky_female_primitive_stylized.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0657,
+      0.017,
+      0.0233
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_pinky_male_primitive_realistic.L",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.071,
+      0.0156,
+      0.0185
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_pinky_male_primitive_realistic.R",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.071,
+      0.0156,
+      0.0185
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_pinky_male_primitive_stylized.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0874,
+      0.0232,
+      0.0247
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_pinky_male_primitive_stylized.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0874,
+      0.0232,
+      0.0247
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_pinky_primitive_female_realistic.L",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0712,
+      0.0157,
+      0.018
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_pinky_primitive_female_realistic.R",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0712,
+      0.0157,
+      0.018
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_ring_female_primitive_stylized.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0773,
+      0.0201,
+      0.0283
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_ring_female_primitive_stylized.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0773,
+      0.0201,
+      0.0283
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_ring_male_primitive_realistic.L",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.086,
+      0.0175,
+      0.0229
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_ring_male_primitive_realistic.R",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.086,
+      0.0175,
+      0.0229
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_ring_male_primitive_stylized.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1084,
+      0.0286,
+      0.0305
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_ring_male_primitive_stylized.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1084,
+      0.0286,
+      0.0305
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_ring_primitive_female_realistic.L",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0863,
+      0.0174,
+      0.0219
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-finger_ring_primitive_female_realistic.R",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0863,
+      0.0174,
+      0.0219
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-foot.005_male_primitive_realistic.L",
+    "verts": 121,
+    "polys": 119,
+    "dims": [
+      0.097,
+      0.2034,
+      0.1213
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-foot.005_male_primitive_realistic.R",
+    "verts": 121,
+    "polys": 119,
+    "dims": [
+      0.097,
+      0.2034,
+      0.1213
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-foot_female_primitive_stylized.L",
+    "verts": 121,
+    "polys": 119,
+    "dims": [
+      0.0867,
+      0.1807,
+      0.0858
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-foot_female_primitive_stylized.R",
+    "verts": 121,
+    "polys": 119,
+    "dims": [
+      0.0867,
+      0.1807,
+      0.0858
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-foot_male_primitive_stylized.L",
+    "verts": 121,
+    "polys": 119,
+    "dims": [
+      0.1129,
+      0.2097,
+      0.1127
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-foot_male_primitive_stylized.R",
+    "verts": 121,
+    "polys": 119,
+    "dims": [
+      0.1129,
+      0.2097,
+      0.1127
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-foot_primitive_female_realistic.L",
+    "verts": 121,
+    "polys": 119,
+    "dims": [
+      0.0846,
+      0.1956,
+      0.0989
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-foot_primitive_female_realistic.R",
+    "verts": 121,
+    "polys": 119,
+    "dims": [
+      0.0846,
+      0.1956,
+      0.0989
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-hand_female_primitive_stylized.L",
+    "verts": 113,
+    "polys": 111,
+    "dims": [
+      0.1082,
+      0.0921,
+      0.0452
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-hand_female_primitive_stylized.R",
+    "verts": 113,
+    "polys": 111,
+    "dims": [
+      0.1082,
+      0.0921,
+      0.0452
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-hand_male_primitive_realistic.L",
+    "verts": 113,
+    "polys": 111,
+    "dims": [
+      0.1224,
+      0.1016,
+      0.0521
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-hand_male_primitive_realistic.R",
+    "verts": 113,
+    "polys": 111,
+    "dims": [
+      0.1224,
+      0.1016,
+      0.0521
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-hand_male_primitive_stylized.L",
+    "verts": 113,
+    "polys": 111,
+    "dims": [
+      0.145,
+      0.1222,
+      0.0648
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-hand_male_primitive_stylized.R",
+    "verts": 113,
+    "polys": 111,
+    "dims": [
+      0.145,
+      0.1222,
+      0.0648
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-hand_primitive_female_realistic.L",
+    "verts": 113,
+    "polys": 111,
+    "dims": [
+      0.1198,
+      0.1022,
+      0.051
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-hand_primitive_female_realistic.R",
+    "verts": 113,
+    "polys": 111,
+    "dims": [
+      0.1198,
+      0.1022,
+      0.051
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_animation_realistic",
+    "verts": 3242,
+    "polys": 3234,
+    "dims": [
+      0.2737,
+      0.2468,
+      0.3717
+    ],
+    "modifiers": [
+      "MULTIRES"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_animation_realistic.iris.L",
+    "verts": 400,
+    "polys": 400,
+    "dims": [
+      0.0119,
+      0.0007,
+      0.0121
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_animation_realistic.iris.R",
+    "verts": 400,
+    "polys": 400,
+    "dims": [
+      0.0119,
+      0.0007,
+      0.0121
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_animation_realistic.sclera.L",
+    "verts": 546,
+    "polys": 544,
+    "dims": [
+      0.024,
+      0.024,
+      0.024
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_animation_realistic.sclera.R",
+    "verts": 546,
+    "polys": 544,
+    "dims": [
+      0.024,
+      0.024,
+      0.024
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_female_primitive_stylized",
+    "verts": 266,
+    "polys": 264,
+    "dims": [
+      0.211,
+      0.2406,
+      0.2764
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_male_primitive_realistic",
+    "verts": 266,
+    "polys": 264,
+    "dims": [
+      0.1593,
+      0.207,
+      0.2314
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_male_primitive_stylized",
+    "verts": 266,
+    "polys": 264,
+    "dims": [
+      0.2127,
+      0.2561,
+      0.3005
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_primitive_female_realistic",
+    "verts": 266,
+    "polys": 264,
+    "dims": [
+      0.1562,
+      0.2012,
+      0.2178
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_primitve",
+    "verts": 266,
+    "polys": 264,
+    "dims": [
+      0.1413,
+      0.2017,
+      0.2273
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_sculpting_realistic",
+    "verts": 3307,
+    "polys": 3300,
+    "dims": [
+      0.2644,
+      0.2459,
+      0.3666
+    ],
+    "modifiers": [
+      "MULTIRES"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_sculpting_realistic.iris.L",
+    "verts": 400,
+    "polys": 400,
+    "dims": [
+      0.0119,
+      0.0007,
+      0.0121
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_sculpting_realistic.iris.R",
+    "verts": 400,
+    "polys": 400,
+    "dims": [
+      0.0119,
+      0.0007,
+      0.0121
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_sculpting_realistic.sclera.L",
+    "verts": 546,
+    "polys": 544,
+    "dims": [
+      0.024,
+      0.024,
+      0.024
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_sculpting_realistic.sclera.R",
+    "verts": 546,
+    "polys": 544,
+    "dims": [
+      0.024,
+      0.024,
+      0.024
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_stylized",
+    "verts": 4118,
+    "polys": 4134,
+    "dims": [
+      0.2796,
+      0.277,
+      0.3757
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_stylized.eye.L",
+    "verts": 802,
+    "polys": 832,
+    "dims": [
+      0.0768,
+      0.0733,
+      0.0768
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-head_stylized.eye.R",
+    "verts": 802,
+    "polys": 832,
+    "dims": [
+      0.0768,
+      0.0733,
+      0.0768
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_lower_female_primitive_stylized.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1058,
+      0.138,
+      0.4616
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_lower_female_primitive_stylized.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1058,
+      0.138,
+      0.4616
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_lower_male_primitive_realistic.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1255,
+      0.1536,
+      0.4378
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_lower_male_primitive_realistic.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1255,
+      0.1536,
+      0.4378
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_lower_male_primitive_stylized.L",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.1261,
+      0.1606,
+      0.4686
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_lower_male_primitive_stylized.R",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.1261,
+      0.1606,
+      0.4686
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_lower_primitive_female_realistic.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.103,
+      0.1348,
+      0.4461
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_lower_primitive_female_realistic.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.103,
+      0.1348,
+      0.4461
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_upper_female_primitive_stylized.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1545,
+      0.1681,
+      0.4922
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_upper_female_primitive_stylized.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1545,
+      0.1681,
+      0.4922
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_upper_male_primitive_realistic.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1854,
+      0.1887,
+      0.5062
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_upper_male_primitive_realistic.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1854,
+      0.1887,
+      0.5062
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_upper_male_primitive_stylized.L",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.1545,
+      0.1593,
+      0.4823
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_upper_male_primitive_stylized.R",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.1545,
+      0.1593,
+      0.4823
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_upper_primitive_female_realistic.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1729,
+      0.1604,
+      0.5066
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-leg_upper_primitive_female_realistic.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.1729,
+      0.1604,
+      0.5066
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-neck_female_primitive_stylized",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.129,
+      0.1119,
+      0.1584
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-neck_male_primitive_realistic",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.1895,
+      0.1531,
+      0.185
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-neck_male_primitive_stylized",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.1443,
+      0.1449,
+      0.1709
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-neck_primitive_female_realistic",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.1588,
+      0.1526,
+      0.176
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-nose_bridge_female_primitive_stylized",
+    "verts": 54,
+    "polys": 52,
+    "dims": [
+      0.07,
+      0.0421,
+      0.0782
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-nose_bridge_male_primitive_realistic",
+    "verts": 110,
+    "polys": 108,
+    "dims": [
+      0.0418,
+      0.0222,
+      0.0449
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-nose_bridge_male_primitive_stylized",
+    "verts": 110,
+    "polys": 108,
+    "dims": [
+      0.0738,
+      0.046,
+      0.0828
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-nose_bridge_primitve",
+    "verts": 110,
+    "polys": 108,
+    "dims": [
+      0.0411,
+      0.0244,
+      0.045
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-nose_bridge_primitve_female_realistic",
+    "verts": 110,
+    "polys": 108,
+    "dims": [
+      0.0413,
+      0.0222,
+      0.0449
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-nose_female_primitive_stylized",
+    "verts": 192,
+    "polys": 190,
+    "dims": [
+      0.0463,
+      0.0555,
+      0.067
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-nose_male_primitive_realistic",
+    "verts": 192,
+    "polys": 190,
+    "dims": [
+      0.036,
+      0.0508,
+      0.0561
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-nose_male_primitive_stylized",
+    "verts": 197,
+    "polys": 196,
+    "dims": [
+      0.0528,
+      0.0654,
+      0.0691
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-nose_primitve",
+    "verts": 192,
+    "polys": 190,
+    "dims": [
+      0.0317,
+      0.0503,
+      0.0538
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-nose_primitve_female_realistic",
+    "verts": 192,
+    "polys": 190,
+    "dims": [
+      0.0352,
+      0.0535,
+      0.0537
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-pelvis_female_primitive_realistic",
+    "verts": 182,
+    "polys": 180,
+    "dims": [
+      0.3167,
+      0.2361,
+      0.236
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-pelvis_female_primitive_stylized",
+    "verts": 182,
+    "polys": 180,
+    "dims": [
+      0.2789,
+      0.189,
+      0.2015
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-pelvis_male_primitive_realistic",
+    "verts": 182,
+    "polys": 180,
+    "dims": [
+      0.3166,
+      0.24,
+      0.217
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-pelvis_male_primitive_stylized",
+    "verts": 78,
+    "polys": 76,
+    "dims": [
+      0.2624,
+      0.1978,
+      0.1862
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-shoulder_female_primitive_stylized.L",
+    "verts": 44,
+    "polys": 42,
+    "dims": [
+      0.1479,
+      0.0995,
+      0.085
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-shoulder_female_primitive_stylized.R",
+    "verts": 44,
+    "polys": 42,
+    "dims": [
+      0.1479,
+      0.0995,
+      0.085
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-shoulder_male_primitive_realistic.L",
+    "verts": 44,
+    "polys": 42,
+    "dims": [
+      0.1729,
+      0.1456,
+      0.115
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-shoulder_male_primitive_realistic.R",
+    "verts": 44,
+    "polys": 42,
+    "dims": [
+      0.1729,
+      0.1456,
+      0.115
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-shoulder_male_primitive_stylized.L",
+    "verts": 34,
+    "polys": 32,
+    "dims": [
+      0.1784,
+      0.1434,
+      0.117
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-shoulder_male_primitive_stylized.R",
+    "verts": 34,
+    "polys": 32,
+    "dims": [
+      0.1784,
+      0.1434,
+      0.117
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-shoulder_primitive_female_realistic.L",
+    "verts": 44,
+    "polys": 42,
+    "dims": [
+      0.1672,
+      0.1216,
+      0.1147
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-shoulder_primitive_female_realistic.R",
+    "verts": 44,
+    "polys": 42,
+    "dims": [
+      0.1672,
+      0.1216,
+      0.1147
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.arm_humerus.L",
+    "verts": 337,
+    "polys": 335,
+    "dims": [
+      0.2013,
+      0.0785,
+      0.311
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.arm_humerus.R",
+    "verts": 337,
+    "polys": 335,
+    "dims": [
+      0.2013,
+      0.0785,
+      0.311
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.arm_radius.L",
+    "verts": 178,
+    "polys": 176,
+    "dims": [
+      0.108,
+      0.0948,
+      0.2394
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.arm_radius.R",
+    "verts": 178,
+    "polys": 176,
+    "dims": [
+      0.108,
+      0.0948,
+      0.2394
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.arm_ulna.L",
+    "verts": 204,
+    "polys": 202,
+    "dims": [
+      0.082,
+      0.0947,
+      0.2213
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.arm_ulna.R",
+    "verts": 204,
+    "polys": 202,
+    "dims": [
+      0.082,
+      0.0947,
+      0.2213
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.clavicle.L",
+    "verts": 78,
+    "polys": 76,
+    "dims": [
+      0.1574,
+      0.0541,
+      0.0332
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.clavicle.R",
+    "verts": 78,
+    "polys": 76,
+    "dims": [
+      0.1574,
+      0.0541,
+      0.0332
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.coccygeal",
+    "verts": 75,
+    "polys": 63,
+    "dims": [
+      0.0235,
+      0.0284,
+      0.0241
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.1.L",
+    "verts": 64,
+    "polys": 62,
+    "dims": [
+      0.0176,
+      0.0275,
+      0.0139
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.1.R",
+    "verts": 64,
+    "polys": 62,
+    "dims": [
+      0.0176,
+      0.0275,
+      0.0139
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.2.L",
+    "verts": 64,
+    "polys": 62,
+    "dims": [
+      0.0096,
+      0.0143,
+      0.0069
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.2.R",
+    "verts": 64,
+    "polys": 62,
+    "dims": [
+      0.0096,
+      0.0143,
+      0.0069
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.3.L",
+    "verts": 64,
+    "polys": 62,
+    "dims": [
+      0.0096,
+      0.0143,
+      0.0069
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.3.R",
+    "verts": 64,
+    "polys": 62,
+    "dims": [
+      0.0096,
+      0.0143,
+      0.0069
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.4.L",
+    "verts": 64,
+    "polys": 62,
+    "dims": [
+      0.0097,
+      0.0144,
+      0.0072
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.4.R",
+    "verts": 64,
+    "polys": 62,
+    "dims": [
+      0.0097,
+      0.0144,
+      0.0072
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.5.L",
+    "verts": 64,
+    "polys": 62,
+    "dims": [
+      0.0078,
+      0.0118,
+      0.0072
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.5.R",
+    "verts": 64,
+    "polys": 62,
+    "dims": [
+      0.0078,
+      0.0118,
+      0.0072
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.index.L",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.0117,
+      0.0092,
+      0.0151
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.index.R",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.0117,
+      0.0092,
+      0.0151
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.little.L",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.0096,
+      0.0054,
+      0.012
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.little.R",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.0096,
+      0.0054,
+      0.012
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.middle.L",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.0105,
+      0.0092,
+      0.0157
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.middle.R",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.0105,
+      0.0092,
+      0.0157
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.ring.L",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.0111,
+      0.0082,
+      0.0158
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.ring.R",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.0111,
+      0.0082,
+      0.0158
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.thumb.L",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.0112,
+      0.0167,
+      0.0169
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.distal.thumb.R",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.0112,
+      0.0167,
+      0.0169
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.foot_calcaneus.L",
+    "verts": 85,
+    "polys": 83,
+    "dims": [
+      0.0523,
+      0.0745,
+      0.0522
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.foot_calcaneus.R",
+    "verts": 85,
+    "polys": 83,
+    "dims": [
+      0.0523,
+      0.0745,
+      0.0522
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.foot_center.L",
+    "verts": 255,
+    "polys": 245,
+    "dims": [
+      0.0591,
+      0.0576,
+      0.0547
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.foot_center.R",
+    "verts": 255,
+    "polys": 245,
+    "dims": [
+      0.0591,
+      0.0576,
+      0.0547
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.foot_talus.L",
+    "verts": 139,
+    "polys": 137,
+    "dims": [
+      0.0427,
+      0.0602,
+      0.0384
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.foot_talus.R",
+    "verts": 139,
+    "polys": 137,
+    "dims": [
+      0.0427,
+      0.0602,
+      0.0384
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.hand_center.L",
+    "verts": 530,
+    "polys": 516,
+    "dims": [
+      0.035,
+      0.0599,
+      0.0414
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.hand_center.R",
+    "verts": 530,
+    "polys": 516,
+    "dims": [
+      0.035,
+      0.0599,
+      0.0414
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.hip",
+    "verts": 648,
+    "polys": 648,
+    "dims": [
+      0.2871,
+      0.1591,
+      0.2125
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.leg_femur.L",
+    "verts": 291,
+    "polys": 289,
+    "dims": [
+      0.0883,
+      0.0728,
+      0.4616
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.leg_femur.R",
+    "verts": 291,
+    "polys": 289,
+    "dims": [
+      0.0883,
+      0.0728,
+      0.4616
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.leg_fibula.L",
+    "verts": 102,
+    "polys": 100,
+    "dims": [
+      0.0327,
+      0.0391,
+      0.401
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.leg_fibula.R",
+    "verts": 102,
+    "polys": 100,
+    "dims": [
+      0.0327,
+      0.0391,
+      0.401
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.leg_patella.L",
+    "verts": 35,
+    "polys": 33,
+    "dims": [
+      0.0358,
+      0.0184,
+      0.0415
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.leg_patella.R",
+    "verts": 35,
+    "polys": 33,
+    "dims": [
+      0.0358,
+      0.0184,
+      0.0415
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.leg_tibula.L",
+    "verts": 242,
+    "polys": 240,
+    "dims": [
+      0.0779,
+      0.0745,
+      0.4118
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.leg_tibula.R",
+    "verts": 242,
+    "polys": 240,
+    "dims": [
+      0.0779,
+      0.0745,
+      0.4118
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metacarpal.index.L",
+    "verts": 86,
+    "polys": 84,
+    "dims": [
+      0.0265,
+      0.0376,
+      0.0646
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metacarpal.index.R",
+    "verts": 86,
+    "polys": 84,
+    "dims": [
+      0.0265,
+      0.0376,
+      0.0646
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metacarpal.little.L",
+    "verts": 86,
+    "polys": 84,
+    "dims": [
+      0.0231,
+      0.017,
+      0.0566
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metacarpal.little.R",
+    "verts": 86,
+    "polys": 84,
+    "dims": [
+      0.0231,
+      0.017,
+      0.0566
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metacarpal.middle.L",
+    "verts": 86,
+    "polys": 84,
+    "dims": [
+      0.0279,
+      0.0301,
+      0.0663
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metacarpal.middle.R",
+    "verts": 86,
+    "polys": 84,
+    "dims": [
+      0.0279,
+      0.0301,
+      0.0663
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metacarpal.ring.L",
+    "verts": 86,
+    "polys": 84,
+    "dims": [
+      0.0284,
+      0.0233,
+      0.0626
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metacarpal.ring.R",
+    "verts": 86,
+    "polys": 84,
+    "dims": [
+      0.0284,
+      0.0233,
+      0.0626
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metacarpal.thumb.L",
+    "verts": 100,
+    "polys": 98,
+    "dims": [
+      0.0157,
+      0.0404,
+      0.0312
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metacarpal.thumb.R",
+    "verts": 100,
+    "polys": 98,
+    "dims": [
+      0.0157,
+      0.0404,
+      0.0312
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metatarsal.1.L",
+    "verts": 142,
+    "polys": 140,
+    "dims": [
+      0.0254,
+      0.068,
+      0.0527
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metatarsal.1.R",
+    "verts": 142,
+    "polys": 140,
+    "dims": [
+      0.0254,
+      0.068,
+      0.0527
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metatarsal.2.L",
+    "verts": 107,
+    "polys": 105,
+    "dims": [
+      0.0167,
+      0.0734,
+      0.0551
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metatarsal.2.R",
+    "verts": 107,
+    "polys": 105,
+    "dims": [
+      0.0167,
+      0.0734,
+      0.0551
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metatarsal.3.L",
+    "verts": 107,
+    "polys": 105,
+    "dims": [
+      0.0211,
+      0.071,
+      0.0428
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metatarsal.3.R",
+    "verts": 107,
+    "polys": 105,
+    "dims": [
+      0.0211,
+      0.071,
+      0.0428
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metatarsal.4.L",
+    "verts": 107,
+    "polys": 105,
+    "dims": [
+      0.023,
+      0.0677,
+      0.0346
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metatarsal.4.R",
+    "verts": 107,
+    "polys": 105,
+    "dims": [
+      0.023,
+      0.0677,
+      0.0346
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metatarsal.5.L",
+    "verts": 99,
+    "polys": 97,
+    "dims": [
+      0.0275,
+      0.0689,
+      0.0265
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.metatarsal.5.R",
+    "verts": 99,
+    "polys": 97,
+    "dims": [
+      0.0275,
+      0.0689,
+      0.0265
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.2.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0109,
+      0.0188,
+      0.0104
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.2.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0109,
+      0.0188,
+      0.0104
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.3.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0115,
+      0.0182,
+      0.0104
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.3.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0115,
+      0.0182,
+      0.0104
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.4.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0115,
+      0.0138,
+      0.01
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.4.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0115,
+      0.0138,
+      0.01
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.5.L",
+    "verts": 54,
+    "polys": 52,
+    "dims": [
+      0.0084,
+      0.0114,
+      0.008
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.5.R",
+    "verts": 54,
+    "polys": 52,
+    "dims": [
+      0.0084,
+      0.0114,
+      0.008
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.index.L",
+    "verts": 102,
+    "polys": 100,
+    "dims": [
+      0.0112,
+      0.0145,
+      0.0213
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.index.R",
+    "verts": 102,
+    "polys": 100,
+    "dims": [
+      0.0112,
+      0.0145,
+      0.0213
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.little.L",
+    "verts": 102,
+    "polys": 100,
+    "dims": [
+      0.0112,
+      0.0081,
+      0.0182
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.little.R",
+    "verts": 102,
+    "polys": 100,
+    "dims": [
+      0.0112,
+      0.0081,
+      0.0182
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.middle.L",
+    "verts": 102,
+    "polys": 100,
+    "dims": [
+      0.0108,
+      0.0145,
+      0.0241
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.middle.R",
+    "verts": 102,
+    "polys": 100,
+    "dims": [
+      0.0108,
+      0.0145,
+      0.0241
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.ring.L",
+    "verts": 102,
+    "polys": 100,
+    "dims": [
+      0.013,
+      0.0129,
+      0.0238
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.middle.ring.R",
+    "verts": 102,
+    "polys": 100,
+    "dims": [
+      0.013,
+      0.0129,
+      0.0238
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.1.L",
+    "verts": 94,
+    "polys": 92,
+    "dims": [
+      0.0244,
+      0.0388,
+      0.0209
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.1.R",
+    "verts": 94,
+    "polys": 92,
+    "dims": [
+      0.0244,
+      0.0388,
+      0.0209
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.2.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0159,
+      0.0331,
+      0.0115
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.2.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0159,
+      0.0331,
+      0.0115
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.3.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0161,
+      0.0289,
+      0.0112
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.3.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0161,
+      0.0289,
+      0.0112
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.4.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0158,
+      0.0249,
+      0.0087
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.4.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0158,
+      0.0249,
+      0.0087
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.5.L",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0151,
+      0.0247,
+      0.0089
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.5.R",
+    "verts": 74,
+    "polys": 72,
+    "dims": [
+      0.0151,
+      0.0247,
+      0.0089
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.index.L",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0128,
+      0.0211,
+      0.0347
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.index.R",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0128,
+      0.0211,
+      0.0347
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.little.L",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0121,
+      0.0111,
+      0.0278
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.little.R",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0121,
+      0.0111,
+      0.0278
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.middle.L",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0142,
+      0.023,
+      0.0407
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.middle.R",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0142,
+      0.023,
+      0.0407
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.ring.L",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0116,
+      0.0152,
+      0.0379
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.ring.R",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0116,
+      0.0152,
+      0.0379
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.thumb.L",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0162,
+      0.0278,
+      0.024
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.proximal.thumb.R",
+    "verts": 82,
+    "polys": 80,
+    "dims": [
+      0.0162,
+      0.0278,
+      0.024
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.ripcage",
+    "verts": 2135,
+    "polys": 2084,
+    "dims": [
+      0.2907,
+      0.2133,
+      0.3368
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.sacral",
+    "verts": 590,
+    "polys": 569,
+    "dims": [
+      0.112,
+      0.0831,
+      0.1162
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.shoulder_scapula.L",
+    "verts": 384,
+    "polys": 382,
+    "dims": [
+      0.116,
+      0.0933,
+      0.1476
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.shoulder_scapula.R",
+    "verts": 384,
+    "polys": 382,
+    "dims": [
+      0.116,
+      0.0933,
+      0.1476
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.skull",
+    "verts": 11684,
+    "polys": 11634,
+    "dims": [
+      0.1416,
+      0.199,
+      0.2127
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_cervical_c1",
+    "verts": 179,
+    "polys": 172,
+    "dims": [
+      0.0505,
+      0.0412,
+      0.0176
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_cervical_c2",
+    "verts": 297,
+    "polys": 279,
+    "dims": [
+      0.0473,
+      0.055,
+      0.0358
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_cervical_c3",
+    "verts": 306,
+    "polys": 289,
+    "dims": [
+      0.0482,
+      0.0552,
+      0.0348
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_cervical_c4",
+    "verts": 306,
+    "polys": 289,
+    "dims": [
+      0.0495,
+      0.0567,
+      0.0357
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_cervical_c5",
+    "verts": 306,
+    "polys": 289,
+    "dims": [
+      0.0501,
+      0.0574,
+      0.0362
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_cervical_c6",
+    "verts": 306,
+    "polys": 289,
+    "dims": [
+      0.0501,
+      0.0574,
+      0.0362
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_cervical_c7",
+    "verts": 306,
+    "polys": 289,
+    "dims": [
+      0.0501,
+      0.0574,
+      0.0362
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_lumbar_l1",
+    "verts": 256,
+    "polys": 238,
+    "dims": [
+      0.0856,
+      0.0834,
+      0.0654
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_lumbar_l1.5",
+    "verts": 58,
+    "polys": 50,
+    "dims": [
+      0.0471,
+      0.0306,
+      0.0247
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_lumbar_l2",
+    "verts": 256,
+    "polys": 238,
+    "dims": [
+      0.0856,
+      0.0834,
+      0.0654
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_lumbar_l2.5",
+    "verts": 58,
+    "polys": 50,
+    "dims": [
+      0.0471,
+      0.0306,
+      0.0247
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_lumbar_l3",
+    "verts": 256,
+    "polys": 238,
+    "dims": [
+      0.0897,
+      0.0874,
+      0.0686
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_lumbar_l3.5",
+    "verts": 58,
+    "polys": 50,
+    "dims": [
+      0.0471,
+      0.0306,
+      0.0247
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_lumbar_l4",
+    "verts": 256,
+    "polys": 238,
+    "dims": [
+      0.0885,
+      0.0959,
+      0.0612
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_lumbar_l4.5",
+    "verts": 58,
+    "polys": 50,
+    "dims": [
+      0.0471,
+      0.0379,
+      0.0297
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_lumbar_l5",
+    "verts": 259,
+    "polys": 241,
+    "dims": [
+      0.0749,
+      0.0903,
+      0.0667
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_thoracic_10",
+    "verts": 266,
+    "polys": 247,
+    "dims": [
+      0.0811,
+      0.0803,
+      0.0587
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_thoracic_2",
+    "verts": 274,
+    "polys": 254,
+    "dims": [
+      0.0551,
+      0.0579,
+      0.0374
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_thoracic_4",
+    "verts": 274,
+    "polys": 254,
+    "dims": [
+      0.0595,
+      0.0687,
+      0.0432
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_thoracic_5",
+    "verts": 274,
+    "polys": 254,
+    "dims": [
+      0.0639,
+      0.0721,
+      0.0447
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_thoracic_6",
+    "verts": 266,
+    "polys": 247,
+    "dims": [
+      0.0676,
+      0.0824,
+      0.0493
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_thoracic_7",
+    "verts": 266,
+    "polys": 247,
+    "dims": [
+      0.0676,
+      0.084,
+      0.0536
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_thoracic_8",
+    "verts": 266,
+    "polys": 247,
+    "dims": [
+      0.0688,
+      0.084,
+      0.0536
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_thoracic_9",
+    "verts": 266,
+    "polys": 247,
+    "dims": [
+      0.0765,
+      0.0857,
+      0.0543
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_thoracic_t1",
+    "verts": 274,
+    "polys": 254,
+    "dims": [
+      0.0531,
+      0.0573,
+      0.0385
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_thoracic_t11",
+    "verts": 266,
+    "polys": 247,
+    "dims": [
+      0.079,
+      0.0811,
+      0.0698
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_thoracic_t12",
+    "verts": 266,
+    "polys": 247,
+    "dims": [
+      0.0847,
+      0.0822,
+      0.071
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-skeletion.spine_thoracic_t3",
+    "verts": 274,
+    "polys": 254,
+    "dims": [
+      0.0574,
+      0.0657,
+      0.0432
+    ],
+    "modifiers": [
+      "MIRROR",
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-teo_big_male_primitive_realistic.L",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.0258,
+      0.0566,
+      0.0256
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-teo_big_male_primitive_realistic.R",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.0258,
+      0.0566,
+      0.0256
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-thumb_female_primitive_stylized.L",
+    "verts": 59,
+    "polys": 58,
+    "dims": [
+      0.0699,
+      0.0248,
+      0.0251
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-thumb_female_primitive_stylized.R",
+    "verts": 59,
+    "polys": 58,
+    "dims": [
+      0.0699,
+      0.0248,
+      0.0251
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-thumb_male_primitive_realistic.L",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.0673,
+      0.0215,
+      0.0212
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-thumb_male_primitive_realistic.R",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.0673,
+      0.0215,
+      0.0212
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-thumb_male_primitive_stylized.L",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0907,
+      0.0408,
+      0.0317
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-thumb_male_primitive_stylized.R",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0907,
+      0.0408,
+      0.0317
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-thumb_primitive_female_realistic.L",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.067,
+      0.0213,
+      0.0216
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-thumb_primitive_female_realistic.R",
+    "verts": 66,
+    "polys": 64,
+    "dims": [
+      0.067,
+      0.0213,
+      0.0216
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_big_female_primitive_stylized.L",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.025,
+      0.0557,
+      0.0298
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_big_female_primitive_stylized.R",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.025,
+      0.0557,
+      0.0298
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_big_male_primitive_stylized.L",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.0313,
+      0.0637,
+      0.0324
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_big_male_primitive_stylized.R",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.0313,
+      0.0637,
+      0.0324
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_big_primitive_female_realistic.L",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.0255,
+      0.0569,
+      0.0266
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_big_primitive_female_realistic.R",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.0255,
+      0.0569,
+      0.0266
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_index_female_primitive_stylized.L",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.0179,
+      0.0453,
+      0.028
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_index_female_primitive_stylized.R",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.0179,
+      0.0453,
+      0.028
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_index_male_primitive_realistic.L",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0145,
+      0.0423,
+      0.0225
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_index_male_primitive_realistic.R",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0145,
+      0.0423,
+      0.0225
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_index_male_primitive_stylized.L",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.0232,
+      0.0509,
+      0.0291
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_index_male_primitive_stylized.R",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.0232,
+      0.0509,
+      0.0291
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_index_primitive_female_realistic.L",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.014,
+      0.0421,
+      0.025
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_index_primitive_female_realistic.R",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.014,
+      0.0421,
+      0.025
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_middle_female_primitive_stylized.L",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.0152,
+      0.0387,
+      0.0252
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_middle_female_primitive_stylized.R",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.0152,
+      0.0387,
+      0.0252
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_middle_male_primitive_realistic.L",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0137,
+      0.0412,
+      0.0223
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_middle_male_primitive_realistic.R",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0137,
+      0.0412,
+      0.0223
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_middle_male_primitive_stylized.L",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.0198,
+      0.0465,
+      0.0264
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_middle_male_primitive_stylized.R",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.0198,
+      0.0465,
+      0.0264
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_middle_primitive_female_realistic.L",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0137,
+      0.0409,
+      0.0254
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_middle_primitive_female_realistic.R",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0137,
+      0.0409,
+      0.0254
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_pinky_female_primitive_stylized.L",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.0108,
+      0.0322,
+      0.0183
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_pinky_female_primitive_stylized.R",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.0108,
+      0.0322,
+      0.0183
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_pinky_male_primitive_realistic.L",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0135,
+      0.0361,
+      0.0151
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_pinky_male_primitive_realistic.R",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0135,
+      0.0361,
+      0.0151
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_pinky_male_primitive_stylized.L",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.0138,
+      0.043,
+      0.0183
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_pinky_male_primitive_stylized.R",
+    "verts": 50,
+    "polys": 48,
+    "dims": [
+      0.0138,
+      0.043,
+      0.0183
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_pinky_primitive_female_realistic.L",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0135,
+      0.0349,
+      0.0187
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_pinky_primitive_female_realistic.R",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0135,
+      0.0349,
+      0.0187
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_ring_female_primitive_stylized.L",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.0135,
+      0.0307,
+      0.0225
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_ring_female_primitive_stylized.R",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.0135,
+      0.0307,
+      0.0225
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_ring_male_primitive_realistic.L",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0136,
+      0.0411,
+      0.0202
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_ring_male_primitive_realistic.R",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0136,
+      0.0411,
+      0.0202
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_ring_male_primitive_stylized.L",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.0168,
+      0.0402,
+      0.0208
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_ring_male_primitive_stylized.R",
+    "verts": 42,
+    "polys": 40,
+    "dims": [
+      0.0168,
+      0.0402,
+      0.0208
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_ring_primitive_female_realistic.L",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0142,
+      0.0406,
+      0.0233
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-toe_ring_primitive_female_realistic.R",
+    "verts": 58,
+    "polys": 56,
+    "dims": [
+      0.0142,
+      0.0406,
+      0.0233
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "Hand  - Realistic",
+    "verts": 831,
+    "polys": 820,
+    "dims": [
+      0.1512,
+      0.0651,
+      0.2829
+    ],
+    "modifiers": [
+      "MULTIRES"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "Hand - Stylized ",
+    "verts": 871,
+    "polys": 880,
+    "dims": [
+      0.1326,
+      0.0679,
+      0.2351
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "Head - Generic Topology",
+    "verts": 318,
+    "polys": 316,
+    "dims": [
+      0.1658,
+      0.2143,
+      0.2251
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 10
+  },
+  {
+    "name": "Head - Planar",
+    "verts": 318,
+    "polys": 316,
+    "dims": [
+      0.169,
+      0.2152,
+      0.2254
+    ],
+    "modifiers": [
+      "MULTIRES"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "Jaw - Realistic",
+    "verts": 5294,
+    "polys": 5058,
+    "dims": [
+      0.0749,
+      0.1018,
+      0.0582
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "Jaw - Stylized ",
+    "verts": 6566,
+    "polys": 6308,
+    "dims": [
+      0.0771,
+      0.1025,
+      0.0628
+    ],
+    "modifiers": [],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "GEO-body_male_realistic",
+    "verts": 10582,
+    "polys": 10590,
+    "dims": [
+      0.883,
+      0.2919,
+      1.6901
+    ],
+    "modifiers": [
+      "MULTIRES"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "Skull - Planar",
+    "verts": 900,
+    "polys": 898,
+    "dims": [
+      0.1387,
+      0.202,
+      0.2129
+    ],
+    "modifiers": [
+      "SUBSURF"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  },
+  {
+    "name": "Skull - Realistic",
+    "verts": 11684,
+    "polys": 11634,
+    "dims": [
+      0.1425,
+      0.2002,
+      0.2144
+    ],
+    "modifiers": [
+      "MULTIRES"
+    ],
+    "uvs": 1,
+    "shapeKeys": 0
+  }
+]

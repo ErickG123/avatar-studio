@@ -1,0 +1,21 @@
+{
+  "version": "3.0.0",
+  "baseMesh": "GEO-body_male_stylized",
+  "targetHeightMeters": 1.82,
+  "colors": {
+    "whiteArmor": "#f2f5fa",
+    "blueArmor": "#0d52bd",
+    "deepBlue": "#073475",
+    "skin": "#eab090",
+    "hair": "#3a1f13",
+    "hairHighlight": "#5e3320",
+    "eyeBlue": "#0d7be6",
+    "mouth": "#944c44"
+  },
+  "materials": {
+    "whiteArmor": { "metallic": 0.08, "roughness": 0.28, "coatWeight": 0.35 },
+    "blueArmor": { "metallic": 0.82, "roughness": 0.22, "coatWeight": 0.45 },
+    "skin": { "metallic": 0.0, "roughness": 0.5 },
+    "hair": { "metallic": 0.0, "roughness": 0.68 }
+  }
+}

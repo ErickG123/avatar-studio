@@ -1,48 +1,108 @@
 ﻿# AvatarForge Studio
 
-A local-first web studio for procedural 3D characters built with Angular, TypeScript, and Three.js. Procedural character generation does not require generative AI, Python, Blender, a paid service, or a backend. Optional MediaPipe tracking models are downloaded for local browser use and are not part of the procedural generator.
+Estúdio local-first para geração, inspeção, animação e captura de movimentos em tempo real de avatares 3D estilizados (personagem **Zeca** V1, V2 procedural e V3 híbrido GLB) usando **Angular 22** (Standalone, Signals, Zoneless), **Three.js**, **MediaPipe Tasks Vision** e pipeline offline automatizado com **Blender 4.2.3 LTS**.
 
-## Foundation
+---
 
-AF-00 establishes the Angular 22 standalone foundation, strict TypeScript, SCSS, routing, zoneless startup, governance, and validation workflows. AF-01 adds the responsive shell, lazy navigation, PT-BR/EN, and theme switching. AF-02 pins and locally provisions vision assets. AF-03 adds the Three.js renderer and inspection viewport. AF-04 defines canonical avatar/rig and coordinate contracts. AF-05 adds the procedural mascot, refined into modular face/hair/armor/limb generators. AF-06 adds bilateral hand pose contracts and a manual hand lab. AF-07 adds procedural expression composition and a Face Lab. AF-08 adds schema-versioned recipes and a local IndexedDB library. AF-09 adds local GLB/VRM import and static GLB export. AF-10 adds user-triggered local camera capture. AF-11 adds local hand inference; AF-12 adds calibrated finger/wrist retargeting and a procedural hand preview; AF-13 adds local face tracking and facial retargeting; AF-14 adds local pose inference, a real-landmark overlay, and tested upper-limb IK calculations; AF-15 adds a timestamp scheduler, lifecycle controller, metrics and camera-free replay; AF-16 adds palm-relative gesture rules and locally persisted, allow-listed bindings; AF-17 adds local microphone amplitude analysis and approximate mouth preview; AF-18 adds validated procedural scene recipes, local backgrounds and fullscreen presentation; AF-19 adds chunked local pose recordings, seek/playback, trimming and JSON interchange. See the [documentation index](docs/README.md), [phase reports](docs/reports/), and [specifications](docs/specifications/).
+## 1. Pré-requisitos do Ambiente
 
-## Requirements
+Recomendado para **Windows 11**:
 
-- Node.js 24.16.0 and npm 12.2.3; supported ranges are recorded in `package.json` and Node in `.nvmrc`.
-- `referencias/mascote-original.png` is private local reference material, excluded from public assets and Git.
+| Ferramenta | Versão recomendada | Observações |
+| --- | --- | --- |
+| **Node.js** | `24.13.0` (ver `.nvmrc`) | Runtime principal da aplicação e dos scripts Node. |
+| **npm** | `12.x` | Gerenciador de pacotes do workspace. |
+| **Git** | `2.40+` | Controle de versão e hooks Husky (`commitlint`). |
+| **Navegador (Chrome / Edge / Chromium)** | Atualizado | WebGL2 e permissão de Webcam (WebRTC) para Motion Capture. |
+| **Conexão à internet (apenas no setup inicial)** | — | Necessária apenas para baixar `node_modules`, assets MediaPipe, Blender portátil (`4.2.3 LTS`) e malhas base CC0. Depois do setup, a aplicação roda 100% local. |
 
-## Development setup
+> **Nota:** Não é necessário instalar Blender ou Python globalmente no sistema. O script `npm run avatar:setup` baixa uma cópia portátil do Blender 4.2.3 LTS em `.tools/blender/` (ignorado pelo Git).
 
-```sh
-npm ci
-npm run assets:prepare
+---
+
+## 2. Configuração Inicial (Passo a Passo)
+
+1. **Instalar dependências JavaScript:**
+   ```powershell
+   npm ci
+   ```
+
+2. **Baixar modelos e runtimes locais do MediaPipe (`public/assets/vision/`):**
+   ```powershell
+   npm run assets:prepare
+   ```
+   Isso garante localmente os arquivos `face_landmarker.task`, `hand_landmarker.task`, `pose_landmarker_lite.task` e os binários WASM em `public/assets/vision/`.
+
+3. **Instalar navegador do Playwright (para testes E2E e validação visual):**
+   ```powershell
+   npx playwright install chromium
+   ```
+
+4. **(Opcional — apenas se quiser reconstruir o Zeca V3 GLB offline):**
+   ```powershell
+   npm run avatar:setup
+   npm run avatar:assets
+   ```
+   - `avatar:setup`: baixa e valida o Blender `4.2.3 LTS` portátil em `.tools/blender/`.
+   - `avatar:assets`: baixa e valida o pacote CC0 *Blender Studio Human Base Meshes v1.4.1* em `assets-source/base-meshes/`.
+
+---
+
+## 3. Como Executar a Aplicação
+
+Inicie o servidor de desenvolvimento Angular:
+
+```powershell
 npm start
 ```
 
-`assets:prepare` needs network access on the first run. For offline machines, copy the manifest-listed files to `public/assets/vision/` and run `npm run assets:verify`. This directory is excluded from Git, so provision it again after a clean clone. The app serves these files same-origin and does not fetch model or WASM assets from a CDN at runtime. See [SPEC-AF-02](docs/specifications/SPEC-AF-02.md) for licensing and integrity details.
+Abra no navegador: `http://localhost:4200`
 
-## Commands
+Principais rotas da aplicação:
+- `/dashboard`: Visão geral do projeto e atalhos dos estúdios.
+- `/head-lab`: **Inspection Studio** para comparar Zeca V3 (GLB Híbrido), Zeca V2, Zeca V1 e Legacy, alternar câmeras, poses de validação, wireframe, esqueleto e imagens de referência locais.
+- `/motion`: **Motion Studio** integrado com webcam, MediaPipe (Face + Hands + Pose), retargeting de braços/dedos/pulsos/cabeça e inspector de rastreamento em tempo real.
+- `/hand-lab`, `/face-lab`, `/pose-lab`, `/scene-studio`, `/recording`, `/diagnostics`, `/settings`.
 
-```sh
+---
+
+## 4. Pipeline Automatizado do Avatar Zeca V3 (Blender + Three.js)
+
+O modelo exportado já fica disponível em `public/assets/avatars/zeca/v3/zeca-v3.glb`. Caso deseje reconstruir, validar ou gerar novos renders em estúdio:
+
+```powershell
+npm run avatar:build:zeca
+npm run avatar:export:zeca
+npm run avatar:validate:zeca
+npm run avatar:render:zeca
+```
+
+- `avatar:build:zeca`: monta `assets-source/zeca-v3.blend` a partir da anatomia CC0 estilizada, materiais PBR, armadura conformada (`Solidify` + `Subsurf`), cabelo escultórico, esqueleto `Bone | *` (51 ossos) e 7 shape keys faciais.
+- `avatar:export:zeca`: exporta `public/assets/avatars/zeca/v3/zeca-v3.glb` e gera os manifestos `zeca-v3.manifest.json`, `zeca-v3.rig-map.json` e `zeca-v3.expression-map.json`.
+- `avatar:validate:zeca`: reimporta o `.glb` no Blender para validar meshes, ossos e morph targets.
+- `avatar:render:zeca`: gera capturas em alta resolução em `docs/reports/screenshots/AF-AUX-09-zeca-v3-*.png`.
+
+---
+
+## 5. Verificações, Testes e Build de Produção
+
+```powershell
 npm run lint
 npm run typecheck
 npm test
-npm run test:assets
-npm run assets:verify
-npm run test:e2e
-npm run build
-npm run build:pages
 npm run check:governance
+npm run build
+npx playwright test --workers=1
 ```
 
-Pull requests run validation only. Tag-based workflows validate release candidates; no publishing or deployment is performed automatically.
+---
 
-## Project map
+## 6. Estrutura do Repositório
 
-- `src/app/engines/`: framework-independent procedural geometry, avatar, rigging, tracking, and rendering algorithms.
-- `src/app/features/`: Angular feature UI and orchestration.
-- `.agents/`: repository rules, skills, and SDD workflow.
-- `docs/`: specifications, architecture, ADRs, reports, audit records, traceability, and pending work.
-- `scripts/`: asset provisioning and governance checks.
-
-The private mascot reference is never published. AF-05's procedural mascot uses locally implemented Three.js geometry. Tracking images are processed on-device and are not uploaded.
+- `src/app/engines/`: motores puros em TypeScript (renderização Three.js, geração procedural V1/V2, loader GLB V3, retargeting e fusão de movimento, pipeline MediaPipe).
+- `src/app/features/`: páginas e componentes standalone Angular (Signals + Zoneless).
+- `tools/avatar-pipeline/`: scripts Node e Blender Python para reconstrução e exportação do Zeca V3.
+- `assets-source/`: fontes locais de base meshes, licenças, manifestos e `.blend` intermediário (binários grandes ignorados no Git).
+- `public/assets/`: assets servidos pela aplicação (`vision/` e `avatars/zeca/v3/`).
+- `docs/`: especificações (`specifications/`), decisões arquiteturais (`adr/`) e relatórios de validação (`reports/`).
+- `referencias/`: referências visuais privadas do usuário (ignoradas no Git e nunca copiadas para `public/`).
