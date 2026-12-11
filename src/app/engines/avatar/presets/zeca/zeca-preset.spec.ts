@@ -33,7 +33,7 @@ describe('Zeca exclusive preset and validation poses', () => {
     });
 
     expect(meshNamesA).toEqual(meshNamesB);
-    expect(meshNamesA).toContain('Torso | anatomical white shell');
+    expect(meshNamesA).toContain('V2 | anatomical torso');
     expect(meshNamesA).toContain('Torso | pelvic metallic shell');
     expect(meshNamesA).toContain('Torso | sculpted cobalt chest plate');
     expect(meshNamesA).toContain('Torso | metallic cervical collar');

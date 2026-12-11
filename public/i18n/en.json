@@ -21,7 +21,8 @@
     "selectionHint": "Select an item in an available workspace to inspect it.",
     "timeline": "Timeline",
     "availableIn": "Available in",
-    "timelineUnavailable": "Recording and timeline controls are not implemented yet."
+    "timelineUnavailable": "Recording and timeline controls are not implemented yet.",
+    "localProcessing": "100% local processing"
   },
   "dashboard": {
     "eyebrow": "Your creative workspace",
@@ -386,6 +387,32 @@
     "profile": "Capture profile",
     "profiles": { "hands": "Hands priority", "face": "Facial expressions", "upper-body": "Upper body", "complete": "Complete" },
     "experimental": "experimental",
+    "startCamera": "Start camera capture",
+    "calibrate": "Calibrate neutral",
+    "resetPose": "Reset pose",
+    "layout": "Layout",
+    "layouts": {
+      "studio": "Studio",
+      "avatarFocus": "Avatar focus",
+      "cameraFocus": "Camera focus",
+      "diagnostics": "Diagnostics",
+      "presenter": "Presenter"
+    },
+    "trackingInspector": "Tracking inspector",
+    "settings": "Capture settings",
+    "smoothing": "Smoothing",
+    "armSensitivity": "Arm sensitivity",
+    "expressionIntensity": "Facial intensity",
+    "mirrorMode": "Mirror mode",
+    "boneInspector": "Bone inspector",
+    "updatedBones": "Updated bones",
+    "denied": "Camera permission denied.",
+    "captureError": "Failed to start local capture.",
+    "guidance": {
+      "showHands": "Show your hands and keep shoulders and elbows framed.",
+      "partial": "Partial tracking: frame elbows for full IK.",
+      "tracking": "Capture active."
+    },
     "replay": "Play deterministic fixture",
     "pause": "Pause",
     "resume": "Resume",

@@ -1,53 +1,200 @@
-<main class="motion-studio">
-  <p class="eyebrow">{{ 'motionStudio.eyebrow' | transloco }}</p>
-  <h1>{{ 'motionStudio.title' | transloco }}</h1>
-  <p>{{ 'motionStudio.description' | transloco }}</p>
+<main class="motion-studio" [attr.data-layout]="layout()">
+  <header class="studio-header">
+    <div>
+      <p class="eyebrow">{{ 'motionStudio.eyebrow' | transloco }}</p>
+      <h1>{{ 'motionStudio.title' | transloco }}</h1>
+      <p>{{ 'motionStudio.description' | transloco }}</p>
+    </div>
+    <div class="layout-switcher" role="group" [attr.aria-label]="'motionStudio.layout' | transloco">
+      @for (mode of layouts; track mode) {
+        <button
+          type="button"
+          [class.is-active]="layout() === mode"
+          (click)="setLayout(mode)"
+        >
+          {{ 'motionStudio.layouts.' + mode | transloco }}
+        </button>
+      }
+    </div>
+  </header>
+
   <section class="session-panel" [attr.data-session-state]="state()">
-    <label
-      >{{ 'motionStudio.profile' | transloco }}
-      <select
-        [value]="profile()"
-        [disabled]="state() !== 'idle'"
-        (change)="onProfileChange($event)"
-      >
-        @for (item of profiles; track item) {
-          <option [value]="item">
-            {{ 'motionStudio.profiles.' + item | transloco
-            }}{{ item === 'complete' ? ' · ' + ('motionStudio.experimental' | transloco) : '' }}
-          </option>
+    <div class="toolbar-row">
+      <label>
+        {{ 'motionStudio.profile' | transloco }}
+        <select
+          [value]="profile()"
+          [disabled]="state() !== 'idle'"
+          (change)="onProfileChange($event)"
+        >
+          @for (item of profiles; track item) {
+            <option [value]="item">
+              {{ 'motionStudio.profiles.' + item | transloco
+              }}{{ item === 'complete' ? ' · ' + ('motionStudio.experimental' | transloco) : '' }}
+            </option>
+          }
+        </select>
+      </label>
+
+      <div class="actions">
+        <button type="button" class="primary-action" [disabled]="state() !== 'idle'" (click)="startLiveCapture()">
+          <i class="pi pi-video" aria-hidden="true"></i>
+          {{ 'motionStudio.startCamera' | transloco }}
+        </button>
+        <button type="button" [disabled]="state() !== 'idle'" (click)="startReplay()">
+          {{ 'motionStudio.replay' | transloco }}
+        </button>
+        <button
+          type="button"
+          [disabled]="state() !== 'running' && state() !== 'paused'"
+          (click)="pause()"
+        >
+          {{ (state() === 'paused' ? 'motionStudio.resume' : 'motionStudio.pause') | transloco }}
+        </button>
+        <button type="button" [disabled]="state() === 'idle'" (click)="stop()">
+          {{ 'motionStudio.stop' | transloco }}
+        </button>
+        <button type="button" (click)="calibrateNeutral()">
+          {{ 'motionStudio.calibrate' | transloco }}
+        </button>
+        <button type="button" (click)="resetPose()">
+          {{ 'motionStudio.resetPose' | transloco }}
+        </button>
+      </div>
+    </div>
+
+    <div class="status-row">
+      <p role="status">
+        {{ 'motionStudio.state.' + state() | transloco
+        }}{{ replay() ? ' · ' + ('motionStudio.replayMode' | transloco) : '' }}
+      </p>
+      @if (guidanceHint()) {
+        <p class="guidance" role="status">{{ guidanceHint() | transloco }}</p>
+      }
+      @if (errorMessage()) {
+        <p class="error-banner" role="alert">{{ errorMessage() | transloco }}</p>
+      }
+    </div>
+
+    @if (activeSources().length) {
+      <div class="sources-row">
+        <span>{{ 'motionStudio.activeSources' | transloco }}:</span>
+        <ul>
+          @for (source of activeSources(); track source) {
+            <li>{{ 'motionStudio.sources.' + source | transloco }}</li>
+          }
+        </ul>
+      </div>
+    }
+    <p class="meta-line">
+      {{ 'motionStudio.frames' | transloco }}: {{ frameCount() }} ·
+      {{ 'motionStudio.validity' | transloco }}: 250 ms ·
+      {{ 'motionStudio.updatedBones' | transloco }}: {{ updatedBonesCount() }}
+    </p>
+  </section>
+
+  <section class="workspace-grid">
+    <div class="stage-card">
+      <div class="stage-toolbar">
+        <button type="button" (click)="setCameraView('fullBodyFront')">
+          {{ 'headLab.fullBodyFront' | transloco }}
+        </button>
+        <button type="button" (click)="setCameraView('fullBodyThreeQuarter')">
+          {{ 'headLab.fullBodyThreeQuarter' | transloco }}
+        </button>
+        <button type="button" (click)="setCameraView('faceCloseUp')">
+          {{ 'headLab.faceCloseUp' | transloco }}
+        </button>
+        <button type="button" (click)="setCameraView('handsCloseUp')">
+          {{ 'headLab.handsCloseUp' | transloco }}
+        </button>
+        <label><input type="checkbox" [checked]="showGrid()" (change)="toggleGrid($event)" /> {{ 'viewport.grid' | transloco }}</label>
+        <label><input type="checkbox" [checked]="showSkeleton()" (change)="toggleSkeleton($event)" /> {{ 'headLab.joints' | transloco }}</label>
+      </div>
+      <div class="canvas-shell" [attr.data-render-state]="rendererStatus()">
+        <canvas #stageCanvas [attr.aria-label]="'viewport.canvas' | transloco"></canvas>
+      </div>
+      <p class="render-metrics">
+        {{ renderMetrics().fps | number: '1.0-0' }} FPS · {{ renderMetrics().drawCalls }} draws ·
+        {{ renderMetrics().triangles }} triangles
+      </p>
+    </div>
+
+    @if (cameraActive()) {
+      <div class="camera-card">
+        <div class="camera-stage">
+          <video #preview autoplay playsinline muted [class.mirrored]="config().mirrorMode"></video>
+          <svg class="landmark-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            @if (showPoseOverlay()) {
+              @for (pt of poseOverlayPoints(); track pt.id) {
+                <circle [attr.cx]="pt.x" [attr.cy]="pt.y" r="1.4" class="pose-dot" />
+              }
+            }
+            @if (showHandOverlay()) {
+              @for (line of handOverlayLines(); track $index) {
+                <line
+                  [attr.x1]="line.x1"
+                  [attr.y1]="line.y1"
+                  [attr.x2]="line.x2"
+                  [attr.y2]="line.y2"
+                  [class]="line.side === 'Left' ? 'hand-line-left' : 'hand-line-right'"
+                />
+              }
+            }
+          </svg>
+        </div>
+      </div>
+    }
+  </section>
+
+  <section class="inspector-grid">
+    <div class="inspector-card">
+      <h2>{{ 'motionStudio.trackingInspector' | transloco }}</h2>
+      <ul class="region-list">
+        <li><span>Face Tracking</span><strong>{{ regionStatus().face }}</strong></li>
+        <li><span>Left Hand</span><strong>{{ regionStatus().leftHand }}</strong></li>
+        <li><span>Right Hand</span><strong>{{ regionStatus().rightHand }}</strong></li>
+        <li><span>Pose Tracking</span><strong>{{ regionStatus().pose }}</strong></li>
+      </ul>
+    </div>
+
+    <div class="inspector-card">
+      <h2>{{ 'motionStudio.settings' | transloco }}</h2>
+      <label class="range-field">
+        <span>{{ 'motionStudio.smoothing' | transloco }} ({{ config().smoothing | number: '1.2-2' }})</span>
+        <input type="range" min="0" max="0.9" step="0.05" [value]="config().smoothing" (input)="updateConfigNumber('smoothing', $event)" />
+      </label>
+      <label class="range-field">
+        <span>{{ 'motionStudio.armSensitivity' | transloco }} ({{ config().armSensitivity | number: '1.2-2' }})</span>
+        <input type="range" min="0.5" max="1.5" step="0.05" [value]="config().armSensitivity" (input)="updateConfigNumber('armSensitivity', $event)" />
+      </label>
+      <label class="range-field">
+        <span>{{ 'motionStudio.expressionIntensity' | transloco }} ({{ config().expressionIntensity | number: '1.2-2' }})</span>
+        <input type="range" min="0.5" max="1.5" step="0.05" [value]="config().expressionIntensity" (input)="updateConfigNumber('expressionIntensity', $event)" />
+      </label>
+      <label class="checkbox-field">
+        <input type="checkbox" [checked]="config().mirrorMode" (change)="toggleMirror($event)" />
+        {{ 'motionStudio.mirrorMode' | transloco }}
+      </label>
+    </div>
+
+    <div class="inspector-card">
+      <h2>{{ 'motionStudio.boneInspector' | transloco }}</h2>
+      <select [value]="selectedBone()" (change)="onBoneSelect($event)">
+        @for (bone of inspectableBones; track bone) {
+          <option [value]="bone">{{ bone }}</option>
         }
       </select>
-    </label>
-    <div class="actions">
-      <button type="button" [disabled]="state() !== 'idle'" (click)="startReplay()">
-        {{ 'motionStudio.replay' | transloco }}
-      </button>
-      <button
-        type="button"
-        [disabled]="state() !== 'running' && state() !== 'paused'"
-        (click)="pause()"
-      >
-        {{ (state() === 'paused' ? 'motionStudio.resume' : 'motionStudio.pause') | transloco }}
-      </button>
-      <button type="button" [disabled]="state() === 'idle'" (click)="stop()">
-        {{ 'motionStudio.stop' | transloco }}
-      </button>
+      @if (boneSnapshot(); as snap) {
+        <p class="bone-meta">
+          {{ snap.name }} ({{ snap.parentName }})<br />
+          q: [{{ snap.quaternion.x | number: '1.2-2' }}, {{ snap.quaternion.y | number: '1.2-2' }},
+          {{ snap.quaternion.z | number: '1.2-2' }}, {{ snap.quaternion.w | number: '1.2-2' }}]
+        </p>
+      }
     </div>
-    <p role="status">
-      {{ 'motionStudio.state.' + state() | transloco
-      }}{{ replay() ? ' · ' + ('motionStudio.replayMode' | transloco) : '' }}
-    </p>
-    @if (activeSources().length) {
-      <p>{{ 'motionStudio.activeSources' | transloco }}:</p>
-      <ul>
-        @for (source of activeSources(); track source) {
-          <li>{{ 'motionStudio.sources.' + source | transloco }}</li>
-        }
-      </ul>
-    }
-    <p>{{ 'motionStudio.frames' | transloco }}: {{ frameCount() }}</p>
-    <p>{{ 'motionStudio.validity' | transloco }}: 250 ms</p>
   </section>
+
   <section class="metrics" [attr.aria-label]="'motionStudio.metrics' | transloco">
     <h2>{{ 'motionStudio.metrics' | transloco }}</h2>
     <dl>

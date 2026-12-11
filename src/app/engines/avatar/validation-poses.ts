@@ -1,4 +1,4 @@
-import { Euler, Group } from 'three';
+import { Bone, Euler, Group } from 'three';
 import { applyFacialPose } from './facial-expressions';
 import type { ValidationPoseDefinition, ValidationPoseId } from './validation-poses.model';
 
@@ -144,7 +144,7 @@ export const VALIDATION_POSES: Readonly<Record<ValidationPoseId, ValidationPoseD
 export function applyValidationPose(mascot: Group, poseId: ValidationPoseId): ValidationPoseDefinition {
   const definition = VALIDATION_POSES[poseId];
   mascot.traverse((node) => {
-    if (node instanceof Group && node.name.startsWith('Bone | ')) {
+    if ((node instanceof Group || node instanceof Bone) && node.name.startsWith('Bone | ')) {
       const rot = definition.bones[node.name];
       if (rot) {
         node.rotation.copy(new Euler(rot.x * DEG, rot.y * DEG, rot.z * DEG, 'XYZ'));

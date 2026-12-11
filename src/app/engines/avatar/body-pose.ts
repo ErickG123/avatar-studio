@@ -1,6 +1,12 @@
-import { Vector3 } from 'three';
-import type { Vector3Value } from './avatar.model';
-import type { BodyPoseOptions, PoseFrame, PoseLandmark, TwoBoneIkResult } from './body-pose.model';
+import { Quaternion, Vector3 } from 'three';
+import type { QuaternionValue, Vector3Value } from './avatar.model';
+import type {
+  BodyPoseOptions,
+  PoseFrame,
+  PoseLandmark,
+  TwoBoneIkResult,
+  UpperBodyBonePose,
+} from './body-pose.model';
 import { DEFAULT_BODY_POSE_OPTIONS } from './body-pose.model';
 
 export const POSE_LANDMARK_INDEX = {
@@ -143,4 +149,136 @@ export function retargetUpperBody(
       : { x: root.x, y: root.y, z: root.z + options.poleDistance };
     return solveTwoBoneIk(root, target, pole, ...options.armLengths);
   });
+}
+
+const REST_DOWN = new Vector3(0, -1, 0);
+const REST_UP = new Vector3(0, 1, 0);
+
+function toQuaternionValue(q: Quaternion): QuaternionValue {
+  return { x: q.x, y: q.y, z: q.z, w: q.w };
+}
+
+function landmarkToDirSpace(point: PoseLandmark, mirrorX: boolean): Vector3 {
+  const x = (mirrorX ? 1 - point.x : point.x) - 0.5;
+  const y = -(point.y - 0.5);
+  const z = -point.z;
+  return new Vector3(x, y, z);
+}
+
+/** Converts MediaPipe Pose landmarks into local bone quaternions for Zeca's upper body and arms. */
+export function retargetUpperBodyBones(
+  frame: PoseFrame,
+  options: BodyPoseOptions = DEFAULT_BODY_POSE_OPTIONS,
+): UpperBodyBonePose {
+  if (validatePoseFrame(frame).length) {
+    return {
+      timestamp: frame.timestamp,
+      leftConfidence: 0,
+      rightConfidence: 0,
+      partialLeft: false,
+      partialRight: false,
+    };
+  }
+  const lm = frame.landmarks;
+  const visible = (index: number, min = options.minimumVisibility): PoseLandmark | undefined => {
+    const p = lm[index];
+    return p && p.visibility >= min && p.presence >= min ? p : undefined;
+  };
+
+  const leftIndices = options.mirrorX ? [11, 13, 15] : [12, 14, 16];
+  const rightIndices = options.mirrorX ? [12, 14, 16] : [11, 13, 15];
+
+  const solveArm = (
+    shoulderIdx: number,
+    elbowIdx: number,
+    wristIdx: number,
+  ): {
+    upper?: QuaternionValue;
+    lower?: QuaternionValue;
+    confidence: number;
+    partial: boolean;
+  } => {
+    const s = visible(shoulderIdx, options.minimumVisibility * 0.8);
+    const e = visible(elbowIdx, options.minimumVisibility * 0.75);
+    const w = visible(wristIdx, options.minimumVisibility * 0.7);
+    if (!s || (!e && !w)) return { confidence: 0, partial: false };
+
+    const sVec = landmarkToDirSpace(s, options.mirrorX);
+    let eVec = e ? landmarkToDirSpace(e, options.mirrorX) : undefined;
+    const wVec = w ? landmarkToDirSpace(w, options.mirrorX) : undefined;
+    let partial = false;
+
+    if (!eVec && wVec) {
+      const ik = solveTwoBoneIk(
+        sVec,
+        wVec,
+        new Vector3(sVec.x, sVec.y - 0.25, sVec.z - 0.2),
+        0.22,
+        0.2,
+      );
+      if (ik) eVec = new Vector3(ik.elbow.x, ik.elbow.y, ik.elbow.z);
+      partial = true;
+    }
+    if (!eVec) return { confidence: 0, partial: false };
+
+    const upperDir = eVec.clone().sub(sVec);
+    if (upperDir.lengthSq() < 1e-6) return { confidence: 0, partial: false };
+    upperDir.normalize();
+    const upperQuat = new Quaternion().setFromUnitVectors(REST_DOWN, upperDir).normalize();
+
+    let lowerQuat: Quaternion | undefined;
+    if (wVec) {
+      const lowerDir = wVec.clone().sub(eVec);
+      if (lowerDir.lengthSq() > 1e-6) {
+        lowerDir.normalize();
+        const lowerWorld = new Quaternion().setFromUnitVectors(REST_DOWN, lowerDir).normalize();
+        lowerQuat = upperQuat.clone().invert().multiply(lowerWorld).normalize();
+      }
+    }
+
+    const conf = Math.min(s.visibility, e?.visibility ?? w?.visibility ?? 0.5);
+    return {
+      upper: toQuaternionValue(upperQuat),
+      ...(lowerQuat ? { lower: toQuaternionValue(lowerQuat) } : {}),
+      confidence: conf,
+      partial,
+    };
+  };
+
+  const left = solveArm(leftIndices[0], leftIndices[1], leftIndices[2]);
+  const right = solveArm(rightIndices[0], rightIndices[1], rightIndices[2]);
+
+  let spine: QuaternionValue | undefined;
+  const sL = visible(11);
+  const sR = visible(12);
+  const hL = visible(23, 0.35);
+  const hR = visible(24, 0.35);
+  if (sL && sR && hL && hR) {
+    const sMid = landmarkToDirSpace(sL, options.mirrorX)
+      .add(landmarkToDirSpace(sR, options.mirrorX))
+      .multiplyScalar(0.5);
+    const hMid = landmarkToDirSpace(hL, options.mirrorX)
+      .add(landmarkToDirSpace(hR, options.mirrorX))
+      .multiplyScalar(0.5);
+    const spineDir = sMid.sub(hMid);
+    if (spineDir.lengthSq() > 1e-5) {
+      spineDir.normalize();
+      const rawSpine = new Quaternion().setFromUnitVectors(REST_UP, spineDir);
+      const clamped = new Quaternion().slerp(rawSpine, 0.35).normalize();
+      spine = toQuaternionValue(clamped);
+    }
+  }
+
+  return {
+    timestamp: frame.timestamp,
+    ...(spine ? { spine } : {}),
+    ...(left.upper ? { upperArmLeft: left.upper } : {}),
+    ...(left.lower ? { lowerArmLeft: left.lower } : {}),
+    ...(right.upper ? { upperArmRight: right.upper } : {}),
+    ...(right.lower ? { lowerArmRight: right.lower } : {}),
+    leftConfidence: left.confidence,
+    rightConfidence: right.confidence,
+    partialLeft: left.partial,
+    partialRight: right.partial,
+  };
 }

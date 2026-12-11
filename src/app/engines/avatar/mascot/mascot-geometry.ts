@@ -11,12 +11,12 @@ import {
   type BufferGeometry,
   type Material,
 } from 'three';
-import type { Group } from 'three';
+import type { Group, Object3D } from 'three';
 import { createFaceGeometry } from '../face-geometry-generator';
 import { DEFAULT_FACIAL_PROPORTIONS } from '../facial-proportions.model';
 
 export function addEllipsoid(
-  parent: Group,
+  parent: Object3D,
   name: string,
   position: Vector3,
   scale: Vector3,

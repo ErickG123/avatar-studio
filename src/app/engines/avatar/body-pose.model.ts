@@ -1,4 +1,4 @@
-import type { Vector3Value } from './avatar.model';
+import type { QuaternionValue, Vector3Value } from './avatar.model';
 
 export interface PoseLandmark {
   readonly x: number;
@@ -60,3 +60,16 @@ export const DEFAULT_BODY_POSE_OPTIONS: BodyPoseOptions = {
   armLengths: [0.29, 0.26],
   poleDistance: 0.25,
 };
+
+export interface UpperBodyBonePose {
+  readonly timestamp: number;
+  readonly spine?: QuaternionValue;
+  readonly upperArmLeft?: QuaternionValue;
+  readonly lowerArmLeft?: QuaternionValue;
+  readonly upperArmRight?: QuaternionValue;
+  readonly lowerArmRight?: QuaternionValue;
+  readonly leftConfidence: number;
+  readonly rightConfidence: number;
+  readonly partialLeft: boolean;
+  readonly partialRight: boolean;
+}

@@ -2,6 +2,7 @@ import {
   AmbientLight,
   ACESFilmicToneMapping,
   AxesHelper,
+  Bone,
   Box3,
   Color,
   DirectionalLight,
@@ -47,6 +48,17 @@ import type { LightingPreset } from './lighting-presets.model';
 import { VertexNormalsHelper } from 'three/addons/helpers/VertexNormalsHelper.js';
 import { applyValidationPose } from '../avatar/validation-poses';
 import type { ValidationPoseId } from '../avatar/validation-poses.model';
+import {
+  applyFusedMotionToMascot,
+  inspectMascotBone,
+  resetMascotBones,
+} from '../avatar/avatar-animation-controller';
+import type {
+  BoneInspectionSnapshot,
+  RigApplyDiagnostics,
+} from '../avatar/avatar-animation-controller';
+import type { FusedAvatarMotion } from '../motion/motion-fusion.model';
+import type { BoneId } from '../avatar/avatar.model';
 
 export type InspectionViewPreset =
   | CameraPreset
@@ -189,6 +201,28 @@ export class SceneHost {
   setCapturePriority(head: boolean, face: boolean): void {
     this.motionCaptureActive = head;
     this.faceCaptureActive = face;
+  }
+
+  setFusedMotion(motion: FusedAvatarMotion): RigApplyDiagnostics {
+    this.motionCaptureActive = !motion.allowIdleForArms || !motion.allowIdleForHead;
+    this.faceCaptureActive = !motion.allowIdleForHead;
+    this.lastFacePose = {
+      weights: { ...motion.facialWeights },
+      lookAt: { ...motion.lookAt },
+      rotation: { ...motion.headRotation },
+    };
+    if (!this.mascot) return { updatedBones: 0, invalidRotations: 0 };
+    return applyFusedMotionToMascot(this.mascot, motion);
+  }
+
+  resetAvatarPose(): void {
+    if (!this.mascot) return;
+    resetMascotBones(this.mascot);
+    this.setFacialPose({}, { yawRadians: 0, pitchRadians: 0 }, { x: 0, y: 0, z: 0, w: 1 });
+  }
+
+  inspectBone(boneId: BoneId): BoneInspectionSnapshot | undefined {
+    return this.mascot ? inspectMascotBone(this.mascot, boneId) : undefined;
   }
 
   setIdleEnabled(enabled: boolean): void {
@@ -334,7 +368,9 @@ export class SceneHost {
       }
       if (!this.headOnly && this.mascot) {
         this.mascot.traverse((node) => {
-          if (node instanceof Group && node.name.startsWith('Bone | ')) jointObjects.push(node);
+          if ((node instanceof Group || node instanceof Bone) && node.name.startsWith('Bone | ')) {
+            jointObjects.push(node);
+          }
         });
       }
       for (const object of jointObjects) {

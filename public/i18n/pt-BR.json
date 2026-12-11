@@ -21,7 +21,8 @@
     "selectionHint": "Selecione um item em um espaço disponível para inspecioná-lo.",
     "timeline": "Timeline",
     "availableIn": "Disponível na fase",
-    "timelineUnavailable": "Os controles de gravação e timeline ainda não foram implementados."
+    "timelineUnavailable": "Os controles de gravação e timeline ainda não foram implementados.",
+    "localProcessing": "Processamento 100% local"
   },
   "dashboard": {
     "eyebrow": "Seu espaço criativo",
@@ -386,6 +387,32 @@
     "profile": "Perfil de captura",
     "profiles": { "hands": "Prioridade mãos", "face": "Expressões faciais", "upper-body": "Parte superior do corpo", "complete": "Completo" },
     "experimental": "experimental",
+    "startCamera": "Iniciar captura com câmera",
+    "calibrate": "Calibrar neutro",
+    "resetPose": "Resetar pose",
+    "layout": "Layout",
+    "layouts": {
+      "studio": "Estúdio",
+      "avatarFocus": "Foco no avatar",
+      "cameraFocus": "Foco na câmera",
+      "diagnostics": "Diagnósticos",
+      "presenter": "Apresentação"
+    },
+    "trackingInspector": "Inspetor de rastreamento",
+    "settings": "Configurações de captura",
+    "smoothing": "Suavização",
+    "armSensitivity": "Sensibilidade dos braços",
+    "expressionIntensity": "Intensidade facial",
+    "mirrorMode": "Modo espelho",
+    "boneInspector": "Inspetor de articulação",
+    "updatedBones": "Ossos atualizados",
+    "denied": "Permissão da câmera negada.",
+    "captureError": "Falha ao iniciar captura local.",
+    "guidance": {
+      "showHands": "Mostre suas mãos e mantenha ombros e cotovelos enquadrados.",
+      "partial": "Rastreamento parcial: enquadre os cotovelos para IK completo.",
+      "tracking": "Captura ativa."
+    },
     "replay": "Reproduzir fixture determinística",
     "pause": "Pausar",
     "resume": "Retomar",

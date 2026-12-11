@@ -8,6 +8,7 @@ import { ZECA_MATERIAL_PALETTE } from './zeca-materials.preset';
 
 /** Preserved AF-AUX-05 baseline preset for side-by-side comparison. */
 export const ZECA_V1_MASCOT_PRESET: MascotParameters = {
+  engineVersion: 'v1',
   seed: 20261211,
   heightMeters: ZECA_V1_BODY_PRESET.heightMeters,
   shoulderWidthMeters: ZECA_V1_BODY_PRESET.shoulderWidthMeters,
@@ -24,6 +25,7 @@ export const ZECA_V1_MASCOT_PRESET: MascotParameters = {
 
 /** Current AF-AUX-06 anatomical & armor-integrated Zeca preset. */
 export const ZECA_MASCOT_PRESET: MascotParameters = {
+  engineVersion: 'v2',
   seed: 20261211,
   heightMeters: ZECA_BODY_PRESET.heightMeters,
   shoulderWidthMeters: ZECA_BODY_PRESET.shoulderWidthMeters,

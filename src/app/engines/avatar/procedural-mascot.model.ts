@@ -5,6 +5,7 @@ import type { BodyProportions } from './presets/zeca/zeca-body.preset';
 import type { MascotMaterialPalette } from './presets/zeca/zeca-materials.preset';
 
 export interface MascotParameters {
+  readonly engineVersion?: 'v1' | 'v2';
   readonly seed: number;
   readonly heightMeters: number;
   readonly shoulderWidthMeters: number;
@@ -20,6 +21,7 @@ export interface MascotParameters {
 }
 
 export const LEGACY_MASCOT_PARAMETERS: MascotParameters = {
+  engineVersion: 'v1',
   seed: 20261211,
   heightMeters: 1.82,
   shoulderWidthMeters: 0.56,
@@ -45,6 +47,7 @@ export const LEGACY_MASCOT_PARAMETERS: MascotParameters = {
 };
 
 export const DEFAULT_MASCOT_PARAMETERS: MascotParameters = {
+  engineVersion: 'v2',
   seed: 20261211,
   heightMeters: 1.82,
   shoulderWidthMeters: 0.52,

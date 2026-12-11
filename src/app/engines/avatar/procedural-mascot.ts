@@ -6,6 +6,7 @@ import { buildMascotLimbs } from './mascot/mascot-limbs';
 import { createMascotMaterials } from './mascot/mascot-materials';
 import { buildMascotTorso } from './mascot/mascot-torso';
 import { disposeMascotResources } from './mascot/mascot-geometry';
+import { createProceduralMascotV2 } from './v2/modeling-engine-v2';
 
 export function createProceduralMascot(parameters: Partial<MascotParameters> = {}): Group {
   const config = {
@@ -52,6 +53,10 @@ export function createProceduralMascot(parameters: Partial<MascotParameters> = {
     config.hair.strandThickness <= 0
   )
     throw new RangeError('Hair parameters must be finite and positive where applicable.');
+
+  if (config.engineVersion === 'v2') {
+    return createProceduralMascotV2(config);
+  }
 
   const root = new Group();
   root.name = 'Corporate Tech Mascot v2';
